@@ -630,6 +630,11 @@ class Daily extends React.Component {
     this.setState({ tooltip: null })
   }
 
+  // The hover handlers also fire on mouseover: keep tooltips when a mouse is available (e.g. narrow desktop window)
+  shouldOpenDrawer = () => {
+    return this.props.isMobile && window.matchMedia('(hover: none)').matches
+  }
+
   handleDrawerClose = () => {
     this.setState({ drawer: null })
   }
@@ -639,6 +644,7 @@ class Daily extends React.Component {
     const drawer = (
       <DrawerComponent
         {...props}
+        datum={datum.data}
         timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
         onClose={this.handleDrawerClose}
       />)
@@ -657,6 +663,14 @@ class Daily extends React.Component {
         timePrefs={datum.timePrefs}
       />)
     this.setState({ tooltip })
+  }
+
+  openTooltipOrDrawer = (metricName, TooltipComponent, DrawerComponent, datum, props) => {
+    if (this.shouldOpenDrawer()) {
+      this.openDrawer(metricName, DrawerComponent, datum, props)
+      return
+    }
+    this.openTooltip(metricName, TooltipComponent, datum, props)
   }
 
   handleBasalHover = (datum) => {
@@ -688,57 +702,27 @@ class Daily extends React.Component {
   }
 
   handleReservoirHover = (datum) => {
-    const metricName = 'daily-reservoir-change'
-    if (this.props.isMobile) {
-      this.openDrawer(metricName, ReservoirChangeDrawer, datum, { datum: datum.data })
-      return
-    }
-    this.openTooltip(metricName, ReservoirTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-reservoir-change', ReservoirTooltip, ReservoirChangeDrawer, datum, {})
   }
 
   handlePhysicalHover = (datum) => {
-    const metricName = 'daily-physical-activity'
-    if (this.props.isMobile) {
-      this.openDrawer(metricName, PhysicalActivityDrawer, datum, { datum: datum.data })
-      return
-    }
-    this.openTooltip(metricName, PhysicalTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    this.openTooltipOrDrawer('daily-physical-activity', PhysicalTooltip, PhysicalActivityDrawer, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleParameterHover = (datum) => {
-    const metricName = 'daily-parameter'
-    if (this.props.isMobile) {
-      this.openDrawer(metricName, ParameterDrawer, datum, { datum: datum.data })
-      return
-    }
-    this.openTooltip(metricName, ParameterTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-parameter', ParameterTooltip, ParameterDrawer, datum, {})
   }
 
   handleWarmUpHover = (datum) => {
-    const metricName = 'daily-warmup'
-    if (this.props.isMobile) {
-      this.openDrawer(metricName, WarmUpDrawer, datum, { datum: datum.data })
-      return
-    }
-    this.openTooltip(metricName, WarmUpTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-warmup', WarmUpTooltip, WarmUpDrawer, datum, {})
   }
 
   handleAlarmEventHover = (datum) => {
-    const metricName = 'daily-alarm-event'
-    if (this.props.isMobile) {
-      this.openDrawer(metricName, AlarmEventDrawer, datum, { datum: datum.data, bgPrefs: this.props.bgPrefs, device: this.props.device })
-      return
-    }
-    this.openTooltip(metricName, AlarmEventTooltip, datum, { bgPrefs: this.props.bgPrefs, device: this.props.device })
+    this.openTooltipOrDrawer('daily-alarm-event', AlarmEventTooltip, AlarmEventDrawer, datum, { bgPrefs: this.props.bgPrefs, device: this.props.device })
   }
 
   handleNightModeHover = (datum) => {
-    const metricName = 'daily-night-mode'
-    if (this.props.isMobile) {
-      this.openDrawer(metricName, NightModeDrawer, datum, { datum: datum.data })
-      return
-    }
-    this.openTooltip(metricName, NightModeTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-night-mode', NightModeTooltip, NightModeDrawer, datum, {})
   }
 
   handleNoteHover = (datum) => {
@@ -760,12 +744,7 @@ class Daily extends React.Component {
   }
 
   handleZenModeHover = (datum) => {
-    const metricName = 'daily-zen-mode'
-    if (this.props.isMobile) {
-      this.openDrawer(metricName, ZenModeDrawer, datum, { datum: datum.data })
-      return
-    }
-    this.openTooltip(metricName, ZenModeTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-zen-mode', ZenModeTooltip, ZenModeDrawer, datum, {})
   }
 
   handleConfidentialHover = (datum) => {
