@@ -47,7 +47,7 @@ export const DailyDrawer: FunctionComponent<PropsWithChildren<DailyDrawerProps>>
       onClose={onClose}
       disableSwipeToOpen
       sx={{ zIndex: (theme) => theme.zIndex.modal }}
-      slotProps={{ paper: { sx: { borderTopLeftRadius: 24, borderTopRightRadius: 24 } } }}
+      slotProps={{ paper: { sx: { borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: 2 } } }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'flex-end', paddingX: 1, paddingTop: 1 }}>
         <IconButton data-testid="daily-drawer-close-button" onClick={onClose}>
