@@ -70,12 +70,16 @@ export const EventsSuperpositionDrawer: FunctionComponent<EventsSuperpositionDra
     }
   }
 
+  const sections = superpositionEvent.events
+    .map((event: DatumWithSubType) => ({ id: event.id, section: getSection(event) }))
+    .filter(({ section }) => section !== null)
+
   return (
     <DailyDrawer onClose={onClose}>
-      {superpositionEvent.events.map((event: DatumWithSubType, index: number) => (
-        <React.Fragment key={event.id}>
+      {sections.map(({ id, section }, index: number) => (
+        <React.Fragment key={id}>
           {index > 0 && <Divider sx={{ marginBottom: 2 }} />}
-          {getSection(event)}
+          {section}
         </React.Fragment>
       ))}
     </DailyDrawer>

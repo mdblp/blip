@@ -352,7 +352,7 @@ class Daily extends React.Component {
     const { title } = this.state
 
     if (isMobile !== prevProps.isMobile) {
-      this.setState({ atMostRecent: this.isAtMostRecent() })
+      this.setState({ atMostRecent: this.isAtMostRecent(), drawer: null })
     }
     if (loading && !prevProps.loading) {
       this.setState({ title: i18next.t('Loading...') })
@@ -752,8 +752,8 @@ class Daily extends React.Component {
   }
 
   handleReservoirHover = (datum) => {
-    AnalyticsApi.trackHover('daily-reservoir-change')
     if (this.props.isMobile) {
+      AnalyticsApi.trackClick('daily-reservoir-change', ElementType.Button)
       const drawer = (
         <ReservoirChangeDrawer
           datum={datum.data}
@@ -763,6 +763,7 @@ class Daily extends React.Component {
       this.setState({ drawer })
       return
     }
+    AnalyticsApi.trackHover('daily-reservoir-change')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <ReservoirTooltip
@@ -778,8 +779,8 @@ class Daily extends React.Component {
   }
 
   handlePhysicalHover = (datum) => {
-    AnalyticsApi.trackHover('daily-physical-activity')
     if (this.props.isMobile) {
+      AnalyticsApi.trackClick('daily-physical-activity', ElementType.Button)
       const drawer = (
         <PhysicalActivityDrawer
           datum={datum.data}
@@ -789,6 +790,7 @@ class Daily extends React.Component {
       this.setState({ drawer })
       return
     }
+    AnalyticsApi.trackHover('daily-physical-activity')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <PhysicalTooltip
@@ -805,8 +807,8 @@ class Daily extends React.Component {
   }
 
   handleParameterHover = (datum) => {
-    AnalyticsApi.trackHover('daily-parameter')
     if (this.props.isMobile) {
+      AnalyticsApi.trackClick('daily-parameter', ElementType.Button)
       const drawer = (
         <ParameterDrawer
           datum={datum.data}
@@ -816,6 +818,7 @@ class Daily extends React.Component {
       this.setState({ drawer })
       return
     }
+    AnalyticsApi.trackHover('daily-parameter')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <ParameterTooltip
@@ -831,8 +834,8 @@ class Daily extends React.Component {
   }
 
   handleWarmUpHover = (datum) => {
-    AnalyticsApi.trackHover('daily-warmup')
     if (this.props.isMobile) {
+      AnalyticsApi.trackClick('daily-warmup', ElementType.Button)
       const drawer = (
         <WarmUpDrawer
           datum={datum.data}
@@ -842,6 +845,7 @@ class Daily extends React.Component {
       this.setState({ drawer })
       return
     }
+    AnalyticsApi.trackHover('daily-warmup')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <WarmUpTooltip
@@ -856,8 +860,8 @@ class Daily extends React.Component {
   }
 
   handleAlarmEventHover = (datum) => {
-    AnalyticsApi.trackHover('daily-alarm-event')
     if (this.props.isMobile) {
+      AnalyticsApi.trackClick('daily-alarm-event', ElementType.Button)
       const drawer = (
         <AlarmEventDrawer
           datum={datum.data}
@@ -869,6 +873,7 @@ class Daily extends React.Component {
       this.setState({ drawer })
       return
     }
+    AnalyticsApi.trackHover('daily-alarm-event')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <AlarmEventTooltip
@@ -886,8 +891,8 @@ class Daily extends React.Component {
   }
 
   handleNightModeHover = (datum) => {
-    AnalyticsApi.trackHover('daily-night-mode')
     if (this.props.isMobile) {
+      AnalyticsApi.trackClick('daily-night-mode', ElementType.Button)
       const drawer = (
         <NightModeDrawer
           datum={datum.data}
@@ -897,6 +902,7 @@ class Daily extends React.Component {
       this.setState({ drawer })
       return
     }
+    AnalyticsApi.trackHover('daily-night-mode')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <NightModeTooltip
@@ -954,8 +960,8 @@ class Daily extends React.Component {
   }
 
   handleZenModeHover = (datum) => {
-    AnalyticsApi.trackHover('daily-zen-mode')
     if (this.props.isMobile) {
+      AnalyticsApi.trackClick('daily-zen-mode', ElementType.Button)
       const drawer = (
         <ZenModeDrawer
           datum={datum.data}
@@ -965,6 +971,7 @@ class Daily extends React.Component {
       this.setState({ drawer })
       return
     }
+    AnalyticsApi.trackHover('daily-zen-mode')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <ZenModeTooltip

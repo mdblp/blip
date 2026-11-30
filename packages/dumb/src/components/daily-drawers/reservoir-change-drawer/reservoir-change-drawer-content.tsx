@@ -26,7 +26,7 @@
  */
 
 import Box from '@mui/material/Box'
-import { type ReservoirChange, type TimePrefs } from 'medical-domain'
+import { PumpManufacturer, type ReservoirChange, type TimePrefs } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getReservoirChangeIcon, getReservoirChangeTitle } from '../../../utils/reservoir-change/reservoir-change.util'
@@ -46,7 +46,7 @@ export const ReservoirChangeDrawerContent: FunctionComponent<ReservoirChangeDraw
 
   return (
     <DailyDrawerSection
-      icon={<DailyDrawerIcon src={getReservoirChangeIcon(reservoirChange.pump.manufacturer)} />}
+      icon={<DailyDrawerIcon src={getReservoirChangeIcon(reservoirChange.pump?.manufacturer || PumpManufacturer.Default)} />}
       title={t('Pump')}
       dateTitle={getDateTitleForBaseDatum(reservoirChange, timePrefs)}
       content={<Box sx={{ fontWeight: 'bold' }}>{getReservoirChangeTitle(reservoirChange)}</Box>}
