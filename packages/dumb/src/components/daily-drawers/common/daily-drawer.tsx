@@ -30,6 +30,7 @@ import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import SwipeableDrawer from '@mui/material/SwipeableDrawer'
 import React, { type FunctionComponent, type PropsWithChildren } from 'react'
+import { t } from 'i18next'
 
 interface DailyDrawerProps {
   onClose: () => void
@@ -50,7 +51,7 @@ export const DailyDrawer: FunctionComponent<PropsWithChildren<DailyDrawerProps>>
       slotProps={{ paper: { sx: { borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: 2 } } }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'flex-end', paddingX: 1, paddingTop: 1 }}>
-        <IconButton data-testid="daily-drawer-close-button" onClick={onClose}>
+        <IconButton data-testid="daily-drawer-close-button" aria-label={t('button-close')} onClick={onClose}>
           <CloseIcon />
         </IconButton>
       </Box>
