@@ -688,51 +688,57 @@ class Daily extends React.Component {
   }
 
   handleReservoirHover = (datum) => {
+    const metricName = 'daily-reservoir-change'
     if (this.props.isMobile) {
-      this.openDrawer('daily-reservoir-change', ReservoirChangeDrawer, datum, { datum: datum.data })
+      this.openDrawer(metricName, ReservoirChangeDrawer, datum, { datum: datum.data })
       return
     }
-    this.openTooltip('daily-reservoir-change', ReservoirTooltip, datum, {})
+    this.openTooltip(metricName, ReservoirTooltip, datum, {})
   }
 
   handlePhysicalHover = (datum) => {
+    const metricName = 'daily-physical-activity'
     if (this.props.isMobile) {
-      this.openDrawer('daily-physical-activity', PhysicalActivityDrawer, datum, { datum: datum.data })
+      this.openDrawer(metricName, PhysicalActivityDrawer, datum, { datum: datum.data })
       return
     }
-    this.openTooltip('daily-physical-activity', PhysicalTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    this.openTooltip(metricName, PhysicalTooltip, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleParameterHover = (datum) => {
+    const metricName = 'daily-parameter'
     if (this.props.isMobile) {
-      this.openDrawer('daily-parameter', ParameterDrawer, datum, { datum: datum.data })
+      this.openDrawer(metricName, ParameterDrawer, datum, { datum: datum.data })
       return
     }
-    this.openTooltip('daily-parameter', ParameterTooltip, datum, {})
+    this.openTooltip(metricName, ParameterTooltip, datum, {})
   }
 
   handleWarmUpHover = (datum) => {
+    const metricName = 'daily-warmup'
     if (this.props.isMobile) {
-      this.openDrawer('daily-warmup', WarmUpDrawer, datum, { datum: datum.data })
+      this.openDrawer(metricName, WarmUpDrawer, datum, { datum: datum.data })
       return
     }
-    this.openTooltip('daily-warmup', WarmUpTooltip, datum, {})
+    this.openTooltip(metricName, WarmUpTooltip, datum, {})
   }
 
   handleAlarmEventHover = (datum) => {
+    const metricName = 'daily-alarm-event'
     if (this.props.isMobile) {
-      this.openDrawer('daily-alarm-event', AlarmEventDrawer, datum, { datum: datum.data, bgPrefs: this.props.bgPrefs, device: this.props.device })
+      this.openDrawer(metricName, AlarmEventDrawer, datum, { datum: datum.data, bgPrefs: this.props.bgPrefs, device: this.props.device })
       return
     }
-    this.openTooltip('daily-alarm-event', AlarmEventTooltip, datum, { bgPrefs: this.props.bgPrefs, device: this.props.device })
+    this.openTooltip(metricName, AlarmEventTooltip, datum, { bgPrefs: this.props.bgPrefs, device: this.props.device })
   }
 
   handleNightModeHover = (datum) => {
+    const metricName = 'daily-night-mode'
     if (this.props.isMobile) {
-      this.openDrawer('daily-night-mode', NightModeDrawer, datum, { datum: datum.data })
+      this.openDrawer(metricName, NightModeDrawer, datum, { datum: datum.data })
       return
     }
-    this.openTooltip('daily-night-mode', NightModeTooltip, datum, {})
+    this.openTooltip(metricName, NightModeTooltip, datum, {})
   }
 
   handleNoteHover = (datum) => {
@@ -754,11 +760,12 @@ class Daily extends React.Component {
   }
 
   handleZenModeHover = (datum) => {
+    const metricName = 'daily-zen-mode'
     if (this.props.isMobile) {
-      this.openDrawer('daily-zen-mode', ZenModeDrawer, datum, { datum: datum.data })
+      this.openDrawer(metricName, ZenModeDrawer, datum, { datum: datum.data })
       return
     }
-    this.openTooltip('daily-zen-mode', ZenModeTooltip, datum, {})
+    this.openTooltip(metricName, ZenModeTooltip, datum, {})
   }
 
   handleConfidentialHover = (datum) => {
@@ -776,11 +783,12 @@ class Daily extends React.Component {
   }
 
   handleEventSuperpositionClick = (datum) => {
+    const metricName = 'daily-event-superposition'
     if (this.props.isMobile) {
-      this.openDrawer('daily-event-superposition', EventsSuperpositionDrawer, datum, { superpositionEvent: datum.data, bgPrefs: this.props.bgPrefs, device: this.props.device })
+      this.openDrawer(metricName, EventsSuperpositionDrawer, datum, { superpositionEvent: datum.data, bgPrefs: this.props.bgPrefs, device: this.props.device })
       return
     }
-    AnalyticsApi.trackClick('daily-event-superposition', ElementType.Button)
+    AnalyticsApi.trackClick(metricName, ElementType.Button)
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <EventsSuperpositionPopover
