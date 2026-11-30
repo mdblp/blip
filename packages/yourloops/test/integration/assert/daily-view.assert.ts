@@ -448,7 +448,7 @@ const checkDailyViewMobileDrawer = async (testId: string, expectedContent: strin
   expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
   expect(screen.getByTestId('daily-drawer')).toHaveTextContent(expectedContent)
 
-  // Tapping elsewhere does not close the drawer
+  // Leaving the element (mouseout after the tap) does not close the drawer
   await userEvent.unhover(element)
   expect(screen.getByTestId('daily-drawer')).toBeVisible()
 

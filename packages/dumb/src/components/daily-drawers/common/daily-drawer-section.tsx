@@ -27,7 +27,7 @@
 
 import Box from '@mui/material/Box'
 import Divider from '@mui/material/Divider'
-import React, { type FunctionComponent, useMemo } from 'react'
+import React, { type FunctionComponent } from 'react'
 import { computeDateValue } from '../../../utils/tooltip/tooltip.util'
 import { type DateTitle } from '../../tooltips/common/tooltip/tooltip'
 
@@ -42,14 +42,12 @@ interface DailyDrawerSectionProps {
 export const DailyDrawerSection: FunctionComponent<DailyDrawerSectionProps> = (props) => {
   const { icon, title, dateTitle, content, hasHeaderDivider } = props
 
-  const dateValue = useMemo(() => computeDateValue(dateTitle), [dateTitle])
-
   return (
     <>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, paddingX: 3, paddingBottom: 2 }}>
         {icon}
         <Box component="span" sx={{ fontWeight: 'bold', flexGrow: 1 }}>{title}</Box>
-        <span data-testid="daily-drawer-date">{dateValue}</span>
+        <span data-testid="daily-drawer-date">{computeDateValue(dateTitle)}</span>
       </Box>
       {hasHeaderDivider && <Divider />}
       <Box sx={{ paddingX: 3, paddingTop: hasHeaderDivider ? 2 : 0, paddingBottom: 2 }}>

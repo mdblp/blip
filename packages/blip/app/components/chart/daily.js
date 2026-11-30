@@ -634,303 +634,109 @@ class Daily extends React.Component {
     this.setState({ drawer: null })
   }
 
-  handleBasalHover = (datum) => {
-    AnalyticsApi.trackHover('daily-basal')
+  openDrawer = (metricName, DrawerComponent, datum, props) => {
+    AnalyticsApi.trackClick(metricName, ElementType.Button)
+    const drawer = (
+      <DrawerComponent
+        {...props}
+        timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
+        onClose={this.handleDrawerClose}
+      />)
+    this.setState({ drawer })
+  }
+
+  openTooltip = (metricName, TooltipComponent, datum, props) => {
+    AnalyticsApi.trackHover(metricName)
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
-      <BasalTooltip
+      <TooltipComponent
+        {...props}
         datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
+        position={{ top: datum.top, left: datum.left }}
         side={datum.side}
-        bgPrefs={datum.bgPrefs}
         timePrefs={datum.timePrefs}
       />)
     this.setState({ tooltip })
+  }
+
+  handleBasalHover = (datum) => {
+    this.openTooltip('daily-basal', BasalTooltip, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleBolusHover = (datum) => {
-    AnalyticsApi.trackHover('daily-bolus')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <BolusTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        bgPrefs={datum.bgPrefs}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-bolus', BolusTooltip, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleSMBGHover = (datum) => {
-    AnalyticsApi.trackHover('daily-smbg')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <BloodGlucoseTooltip
-        isSmbg={true}
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        bgPrefs={datum.bgPrefs}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-smbg', BloodGlucoseTooltip, datum, { isSmbg: true, bgPrefs: this.props.bgPrefs })
   }
 
   handleCBGHover = (datum) => {
-    AnalyticsApi.trackHover('daily-cbg')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <BloodGlucoseTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        bgPrefs={datum.bgPrefs}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-cbg', BloodGlucoseTooltip, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleCarbHover = (datum) => {
-    AnalyticsApi.trackHover('daily-carb')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <RescueCarbsTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-carb', RescueCarbsTooltip, datum, {})
   }
 
   handleEatingShortlyHover = (datum) => {
-    AnalyticsApi.trackHover('daily-eating-shortly')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <EatingShortlyTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-eating-shortly', EatingShortlyTooltip, datum, {})
   }
 
   handleIobHover = (datum) => {
-    AnalyticsApi.trackHover('daily-iob')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <IobTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-iob', IobTooltip, datum, {})
   }
 
   handleReservoirHover = (datum) => {
     if (this.props.isMobile) {
-      AnalyticsApi.trackClick('daily-reservoir-change', ElementType.Button)
-      const drawer = (
-        <ReservoirChangeDrawer
-          datum={datum.data}
-          timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
-          onClose={this.handleDrawerClose}
-        />)
-      this.setState({ drawer })
+      this.openDrawer('daily-reservoir-change', ReservoirChangeDrawer, datum, { datum: datum.data })
       return
     }
-    AnalyticsApi.trackHover('daily-reservoir-change')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <ReservoirTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-reservoir-change', ReservoirTooltip, datum, {})
   }
 
   handlePhysicalHover = (datum) => {
     if (this.props.isMobile) {
-      AnalyticsApi.trackClick('daily-physical-activity', ElementType.Button)
-      const drawer = (
-        <PhysicalActivityDrawer
-          datum={datum.data}
-          timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
-          onClose={this.handleDrawerClose}
-        />)
-      this.setState({ drawer })
+      this.openDrawer('daily-physical-activity', PhysicalActivityDrawer, datum, { datum: datum.data })
       return
     }
-    AnalyticsApi.trackHover('daily-physical-activity')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <PhysicalTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        bgPrefs={datum.bgPrefs}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-physical-activity', PhysicalTooltip, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleParameterHover = (datum) => {
     if (this.props.isMobile) {
-      AnalyticsApi.trackClick('daily-parameter', ElementType.Button)
-      const drawer = (
-        <ParameterDrawer
-          datum={datum.data}
-          timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
-          onClose={this.handleDrawerClose}
-        />)
-      this.setState({ drawer })
+      this.openDrawer('daily-parameter', ParameterDrawer, datum, { datum: datum.data })
       return
     }
-    AnalyticsApi.trackHover('daily-parameter')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <ParameterTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-parameter', ParameterTooltip, datum, {})
   }
 
   handleWarmUpHover = (datum) => {
     if (this.props.isMobile) {
-      AnalyticsApi.trackClick('daily-warmup', ElementType.Button)
-      const drawer = (
-        <WarmUpDrawer
-          datum={datum.data}
-          timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
-          onClose={this.handleDrawerClose}
-        />)
-      this.setState({ drawer })
+      this.openDrawer('daily-warmup', WarmUpDrawer, datum, { datum: datum.data })
       return
     }
-    AnalyticsApi.trackHover('daily-warmup')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <WarmUpTooltip
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-        datum={datum.data} />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-warmup', WarmUpTooltip, datum, {})
   }
 
   handleAlarmEventHover = (datum) => {
     if (this.props.isMobile) {
-      AnalyticsApi.trackClick('daily-alarm-event', ElementType.Button)
-      const drawer = (
-        <AlarmEventDrawer
-          datum={datum.data}
-          bgPrefs={this.props.bgPrefs}
-          device={this.props.device}
-          timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
-          onClose={this.handleDrawerClose}
-        />)
-      this.setState({ drawer })
+      this.openDrawer('daily-alarm-event', AlarmEventDrawer, datum, { datum: datum.data, bgPrefs: this.props.bgPrefs, device: this.props.device })
       return
     }
-    AnalyticsApi.trackHover('daily-alarm-event')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <AlarmEventTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        bgPrefs={datum.bgPrefs}
-        timePrefs={datum.timePrefs}
-        device={this.props.device}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-alarm-event', AlarmEventTooltip, datum, { bgPrefs: this.props.bgPrefs, device: this.props.device })
   }
 
   handleNightModeHover = (datum) => {
     if (this.props.isMobile) {
-      AnalyticsApi.trackClick('daily-night-mode', ElementType.Button)
-      const drawer = (
-        <NightModeDrawer
-          datum={datum.data}
-          timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
-          onClose={this.handleDrawerClose}
-        />)
-      this.setState({ drawer })
+      this.openDrawer('daily-night-mode', NightModeDrawer, datum, { datum: datum.data })
       return
     }
-    AnalyticsApi.trackHover('daily-night-mode')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <NightModeTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-night-mode', NightModeTooltip, datum, {})
   }
 
   handleNoteHover = (datum) => {
-    AnalyticsApi.trackHover('daily-note')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <NoteTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-note', NoteTooltip, datum, {})
   }
 
   handleNewNoteHover = (datum) => {
@@ -944,46 +750,15 @@ class Daily extends React.Component {
   }
 
   handleTimeChangeHover = (datum) => {
-    AnalyticsApi.trackHover('daily-time-change')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <TimeChangeTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-time-change', TimeChangeTooltip, datum, {})
   }
 
   handleZenModeHover = (datum) => {
     if (this.props.isMobile) {
-      AnalyticsApi.trackClick('daily-zen-mode', ElementType.Button)
-      const drawer = (
-        <ZenModeDrawer
-          datum={datum.data}
-          timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
-          onClose={this.handleDrawerClose}
-        />)
-      this.setState({ drawer })
+      this.openDrawer('daily-zen-mode', ZenModeDrawer, datum, { datum: datum.data })
       return
     }
-    AnalyticsApi.trackHover('daily-zen-mode')
-    this.updateDatumHoverForTooltip(datum)
-    const tooltip = (
-      <ZenModeTooltip
-        datum={datum.data}
-        position={{
-          top: datum.top,
-          left: datum.left
-        }}
-        side={datum.side}
-        timePrefs={datum.timePrefs}
-      />)
-    this.setState({ tooltip })
+    this.openTooltip('daily-zen-mode', ZenModeTooltip, datum, {})
   }
 
   handleConfidentialHover = (datum) => {
@@ -1001,19 +776,11 @@ class Daily extends React.Component {
   }
 
   handleEventSuperpositionClick = (datum) => {
-    AnalyticsApi.trackClick('daily-event-superposition', ElementType.Button)
     if (this.props.isMobile) {
-      const drawer = (
-        <EventsSuperpositionDrawer
-          superpositionEvent={datum.data}
-          bgPrefs={this.props.bgPrefs}
-          device={this.props.device}
-          timePrefs={{ timezoneAware: true, timezoneName: datum.timezone }}
-          onClose={this.handleDrawerClose}
-        />)
-      this.setState({ drawer })
+      this.openDrawer('daily-event-superposition', EventsSuperpositionDrawer, datum, { superpositionEvent: datum.data, bgPrefs: this.props.bgPrefs, device: this.props.device })
       return
     }
+    AnalyticsApi.trackClick('daily-event-superposition', ElementType.Button)
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
       <EventsSuperpositionPopover

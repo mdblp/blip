@@ -49,8 +49,6 @@ export const DailyDrawer: FunctionComponent<PropsWithChildren<DailyDrawerProps>>
       sx={{ zIndex: (theme) => theme.zIndex.modal }}
       slotProps={{ paper: { sx: { borderTopLeftRadius: 24, borderTopRightRadius: 24 } } }}
     >
-      {/* TODO To remove or uncomment */}
-      {/*<Box sx={{ width: 40, height: 4, borderRadius: 2, backgroundColor: 'var(--grey-color-50)', marginX: 'auto', marginTop: 1 }} />*/}
       <Box sx={{ display: 'flex', justifyContent: 'flex-end', paddingX: 1, paddingTop: 1 }}>
         <IconButton data-testid="daily-drawer-close-button" onClick={onClose}>
           <CloseIcon />
