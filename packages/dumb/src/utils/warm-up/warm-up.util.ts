@@ -25,12 +25,10 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import i18next from 'i18next'
+import { t } from 'i18next'
 import moment from 'moment-timezone'
 import { CGMName, type WarmUp } from 'medical-domain'
 import { getHourMinuteFormat } from '../datetime/datetime.util'
-
-const t = i18next.t.bind(i18next)
 
 export interface WarmUpTooltipContent {
   title: string

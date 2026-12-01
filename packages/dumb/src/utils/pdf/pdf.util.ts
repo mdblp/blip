@@ -28,7 +28,7 @@
 import { FOOTER_FONT_SIZE, HEIGHT, MARGINS } from '../../models/constants/pdf.constants'
 import { getFonts } from '../../modules/print/print-view/print-view.util'
 import { type Margins } from '../../models/print/margins.model'
-import i18next from 'i18next'
+import { t } from 'i18next'
 
 interface PageNumbersParams {
   footerFontSize: number
@@ -38,8 +38,6 @@ interface PageNumbersParams {
 
 const ALIGN_RIGHT = 'right'
 const LIGHT_GREY = '#979797'
-
-const t = i18next.t.bind(i18next)
 
 export const renderPageNumbers = (doc: PDFKit.PDFDocument, params: PageNumbersParams): void => {
   const footerFontSize = params.footerFontSize ?? FOOTER_FONT_SIZE

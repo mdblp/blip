@@ -25,7 +25,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import i18next from 'i18next'
+import { t } from 'i18next'
 import {
   DurationUnit,
   type DurationValue,
@@ -36,8 +36,6 @@ import {
 import { type DailyDatumInfo, type DailyDatumLine } from '../../models/daily-datum-info.model'
 import { convertValueToMinutes } from '../datetime/datetime.util'
 import { formatInputTime } from '../format/format.util'
-
-const t = i18next.t.bind(i18next)
 
 const getPhysicalActivityDurationInMinutes = (physicalActivity: PhysicalActivity): DurationValue => {
   const units = physicalActivity.duration.units

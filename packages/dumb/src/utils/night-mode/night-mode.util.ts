@@ -25,12 +25,10 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import i18next from 'i18next'
 import { type NightMode } from 'medical-domain'
 import { type DailyDatumInfo } from '../../models/daily-datum-info.model'
 import { getDuration } from '../datetime/datetime.util'
-
-const t = i18next.t.bind(i18next)
+import { t } from 'i18next'
 
 export const getNightModeInfo = (nightMode: NightMode): DailyDatumInfo => {
   const duration = getDuration(nightMode)
