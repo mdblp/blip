@@ -50,7 +50,17 @@ export const DailyDrawerSection: FunctionComponent<DailyDrawerSectionProps> = (p
         <span data-testid="daily-drawer-date">{computeDateValue(dateTitle)}</span>
       </Box>
       {hasHeaderDivider && <Divider />}
-      <Box sx={{ paddingX: 3, paddingTop: hasHeaderDivider ? 2 : 0, paddingBottom: 2 }}>
+      <Box
+        sx={{
+          paddingX: 3,
+          paddingTop: hasHeaderDivider ? 2 : 0,
+          paddingBottom: 2,
+          // Single-event drawers: only the content scrolls, so the close button and header stay visible.
+          // minHeight: 0 lets this flex child shrink to the drawer's max height, overflowY makes it scroll.
+          // The superposition drawer (no hasHeaderDivider) keeps scrolling as a whole.
+          ...(hasHeaderDivider && { overflowY: 'auto', minHeight: 0 })
+        }}
+      >
         {content}
       </Box>
     </>
