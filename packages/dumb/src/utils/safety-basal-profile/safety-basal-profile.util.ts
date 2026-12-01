@@ -26,16 +26,14 @@
  */
 
 
-
 import { SecurityBasalConfig, SecurityBasalRate } from 'medical-domain'
 import moment from 'moment-timezone'
-import i18next from 'i18next'
+import { t } from 'i18next'
 import { SafetyBasalItem } from '../../models/safety-basal-item.model'
 
 const MINUTES_IN_ONE_HOUR = 60
 const TWENTY_FOUR_HOURS_IN_MINUTES = 24 * MINUTES_IN_ONE_HOUR
 
-const t = i18next.t.bind(i18next)
 
 const getRatesSortedByStartTime = (rates: SecurityBasalRate[]): SecurityBasalRate[] => {
   return rates.sort((a: SecurityBasalRate, b: SecurityBasalRate) => {

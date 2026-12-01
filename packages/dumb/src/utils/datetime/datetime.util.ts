@@ -27,12 +27,10 @@
 
 import _ from 'lodash'
 import moment from 'moment-timezone'
-import i18next from 'i18next'
+import { t } from 'i18next'
 import { DurationUnit, type DurationValue, type TimePrefs } from 'medical-domain'
 import * as d3 from 'd3'
 import Duration from 'medical-domain/dist/src/domains/models/medical/datum/basics/duration.model'
-
-const t = i18next.t.bind(i18next)
 
 export const ONE_HOUR_MS = 3600000
 export const HOURS_IN_DAY = 24
@@ -328,13 +326,13 @@ export const formatClocktimeFromMsPer24 = (milliseconds: number, format?: string
 
 export const getDateTimeFormat = (previousTime: moment.Moment, newTime: moment.Moment): string => {
   if (previousTime.year() !== newTime.year()) {
-    return i18next.t('MMM D, YYYY h:mm a')
+    return t('MMM D, YYYY h:mm a')
   }
   if (previousTime.month() !== newTime.month()) {
-    return i18next.t('MMM D, h:mm a')
+    return t('MMM D, h:mm a')
   }
   if (previousTime.date() !== newTime.date()) {
-    return i18next.t('dddd, h:mm a')
+    return t('dddd, h:mm a')
   }
-  return i18next.t('h:mm a')
+  return t('h:mm a')
 }
