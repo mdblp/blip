@@ -33,7 +33,7 @@ import MedicalFilesApi from '../../lib/medical-files/medical-files.api'
 import AnalyticsApi, { ElementType } from '../../lib/analytics/analytics.api'
 import { useAuth } from '../../lib/auth'
 import { OverridableStringUnion } from '@mui/types'
-import { ButtonPropsSizeOverrides } from '@mui/material/Button/Button'
+import { ButtonPropsSizeOverrides } from '@mui/material/Button'
 
 interface DownloadDocumentButtonProps {
   documentName: string
