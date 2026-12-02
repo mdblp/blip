@@ -27,6 +27,8 @@
 
 import {
   checkContentForPatientMmol,
+  checkLimitsErrorMessagesInMgdl,
+  checkLimitsErrorMessagesInMmol,
   checkTeamValuesButtonMgdl,
   checkDiscardButtonForPatient,
   checkSaveButtonForMmolForPatient,
@@ -43,10 +45,12 @@ export const testMonitoringAlertsParametersConfigurationForPatientMmol = async (
   await checkContentForPatientMmol()
   await checkDiscardButtonForPatient()
   await checkSaveButtonForMmolForPatient()
+  await checkLimitsErrorMessagesInMmol()
 }
 
 export const testMonitoringAlertsParametersTeamAdmin = async (): Promise<void> => {
   await checkMonitoringAlertsParametersTeamAdmin()
+  await checkLimitsErrorMessagesInMgdl()
 }
 
 export const testMonitoringAlertsParametersTeamMember = async (): Promise<void> => {

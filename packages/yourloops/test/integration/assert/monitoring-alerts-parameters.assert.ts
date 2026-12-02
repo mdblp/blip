@@ -346,3 +346,53 @@ export const checkUnsavedChangesOnNavigation = async (): Promise<void> => {
   expect(dialog).toHaveTextContent(getTranslation('close-without-saving'))
   expect(dialog).toHaveTextContent('This page has unsaved changes, they will be lost if you close without saving. Are you sure you want to leave ?')
 }
+
+interface LimitErrorMessagesCase {
+  testId: string
+  inputName: string
+  invalidTypeValue: string
+  invalidTypeMessage: string
+  belowRangeValue: string
+  aboveRangeValue: string
+  rangeMessage: string
+}
+
+const checkLimitsErrorMessages = async (section: HTMLElement, cases: LimitErrorMessagesCase[]): Promise<void> => {
+  for (const limitCase of cases) {
+    const input = within(section).getByRole('spinbutton', { name: limitCase.inputName })
+    const textField = within(section.querySelector(`[data-testid="${limitCase.testId}"]`))
+
+    await userEvent.clear(input)
+    await userEvent.type(input, limitCase.invalidTypeValue)
+    expect(textField.getByText(limitCase.invalidTypeMessage)).toBeInTheDocument()
+
+    await userEvent.clear(input)
+    await userEvent.type(input, limitCase.belowRangeValue)
+    expect(textField.getByText(limitCase.rangeMessage)).toBeInTheDocument()
+
+    await userEvent.clear(input)
+    await userEvent.type(input, limitCase.aboveRangeValue)
+    expect(textField.getByText(limitCase.rangeMessage)).toBeInTheDocument()
+  }
+}
+
+// Expected messages are written in full on purpose: swapping the bounds of two limits must fail these tests.
+export const checkLimitsErrorMessagesInMgdl = async (): Promise<void> => {
+  const section = await screen.findByTestId('team-monitoring-alerts-configuration')
+  await checkLimitsErrorMessages(section, [
+    { testId: 'low-bg-text-field-id', inputName: 'Low blood glucose input', invalidTypeValue: '50.5', invalidTypeMessage: 'Value must be an integer', belowRangeValue: '49', aboveRangeValue: '101', rangeMessage: 'Enter a number between 50 and 100' },
+    { testId: 'high-bg-text-field-id', inputName: 'High blood glucose input', invalidTypeValue: '140.5', invalidTypeMessage: 'Value must be an integer', belowRangeValue: '139', aboveRangeValue: '251', rangeMessage: 'Enter a number between 140 and 250' },
+    { testId: 'very-low-bg-text-field-id', inputName: 'Very low blood glucose input', invalidTypeValue: '40.5', invalidTypeMessage: 'Value must be an integer', belowRangeValue: '39', aboveRangeValue: '91', rangeMessage: 'Enter a number between 40 and 90' },
+    { testId: 'very-high-bg-text-field-id', inputName: 'Very high blood glucose input', invalidTypeValue: '180.5', invalidTypeMessage: 'Value must be an integer', belowRangeValue: '179', aboveRangeValue: '401', rangeMessage: 'Enter a number between 180 and 400' }
+  ])
+}
+
+export const checkLimitsErrorMessagesInMmol = async (): Promise<void> => {
+  const section = screen.getByTestId('monitoring-alerts-configuration-section')
+  await checkLimitsErrorMessages(section, [
+    { testId: 'low-bg-text-field-id', inputName: 'Low blood glucose input', invalidTypeValue: '3.55', invalidTypeMessage: 'Value must be a number', belowRangeValue: '2.7', aboveRangeValue: '5.7', rangeMessage: 'Enter a number between 2.8 and 5.6' },
+    { testId: 'high-bg-text-field-id', inputName: 'High blood glucose input', invalidTypeValue: '8.55', invalidTypeMessage: 'Value must be a number', belowRangeValue: '7.7', aboveRangeValue: '14', rangeMessage: 'Enter a number between 7.8 and 13.9' },
+    { testId: 'very-low-bg-text-field-id', inputName: 'Very low blood glucose input', invalidTypeValue: '3.55', invalidTypeMessage: 'Value must be a number', belowRangeValue: '2.1', aboveRangeValue: '5.1', rangeMessage: 'Enter a number between 2.2 and 5' },
+    { testId: 'very-high-bg-text-field-id', inputName: 'Very high blood glucose input', invalidTypeValue: '13.55', invalidTypeMessage: 'Value must be a number', belowRangeValue: '9.9', aboveRangeValue: '22.3', rangeMessage: 'Enter a number between 10 and 22.2' }
+  ])
+}
