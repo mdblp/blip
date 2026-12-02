@@ -73,6 +73,7 @@ import {
   CARB_ID,
   CBG_ID,
   CONFIDENTIAL_MODE_ID,
+  CORRECTION_BOLUS_ID,
   DUBLIN_TIMEZONE,
   EATING_SHORTLY_BOLUS_ID,
   EATING_SHORTLY_EVENT_ID,
@@ -140,6 +141,7 @@ export const checkDailyTidelineContainerTooltipsMgdl = async () => {
   await checkTidelineContainerElementTooltip(`wizard_group_${WIZARD_LOW_OVERRIDE_ID}`, `Meal9:05 pmCarbs100gEntered at${moment(WIZARD_INPUT_TIME).format('h:mm a')}IOB3.06ULoop modeBolus TypeStandardDelivered10.05U`)
   await checkTidelineContainerElementTooltip(`bolus_pen_${PEN_BOLUS_ID}`, 'Pen9:55 pmDelivered4.05U')
   await checkTidelineContainerElementTooltip(`bolus_manual_${MANUAL_BOLUS_ID}`, 'Manual10:55 pmBolus TypeStandardDelivered5.05U')
+  await checkTidelineContainerElementTooltip(`bolus_correction_${CORRECTION_BOLUS_ID}`, 'Correction6:15 pmIOB5.63ULoop modeBolus TypeStandardDelivered1.54U')
   await checkTidelineContainerElementTooltip(`carb_group_${CARB_ID}`, '2:00 pmRecommended16gConfirmed15g')
   await checkTidelineContainerElementTooltip(`pa_group_${PHYSICAL_ACTIVITY_ID}`, `Physical Activity3:00 pmNameRunningIntensitymoderateDuration30 minutesEntered at${moment(PHYSICAL_ACTIVITY_CREATE_TIME).format('h')}:00 pmUpdated at${moment(PHYSICAL_ACTIVITY_UPDATE_TIME).format('h')}:10 pm`)
   await checkTidelineContainerElementTooltip(`pa_group_${PHYSICAL_ACTIVITY_WITHOUT_NAME_ID}`, `Physical Activity4:00 pmIntensitymoderateDuration30 minutesEntered at${moment(PHYSICAL_ACTIVITY_WITHOUT_NAME_TIME).format('h')}:00 pm`)
@@ -487,6 +489,7 @@ export const checkDailyViewMobileZenModeDrawers = async () => {
 
 export const checkDailyViewMobileBolusDrawers = async () => {
   await checkDailyViewMobileDrawer(`bolus_pen_${PEN_BOLUS_ID}`, 'Pen9:55 pmDelivered4.05 U')
+  await checkDailyViewMobileDrawer(`bolus_correction_${CORRECTION_BOLUS_ID}`, 'Correction6:15 pmIOB5.63 ULoop modeBolus TypeStandardDelivered1.54 U')
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_UNDELIVERED_ID}`, `Meal8:25 pmCarbs45 gHigh fat mealEntered at${moment(WIZARD_UNDELIVERED_INPUT_TIME).format('h:mm a')}IOB3.18 ULoop modeBolus TypeStandardRecommended25.0 UUndelivered2.70 UDelivered22.3 U`)
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_POSITIVE_OVERRIDE_ID}`, `Meal8:45 pmCarbs100 gEntered at${moment(WIZARD_POSITIVE_OVERRIDE_INPUT_TIME).format('h:mm a')}IOB3.12 ULoop modeBolus TypeStandardRecommended14.35 UOverride+5.00 UDelivered19.35 U`)
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_WITHOUT_BOLUS_ID}`, `Meal9:10 pmCarbs30 gEntered at${moment(WIZARD_INPUT_TIME).format('h:mm a')}No bolus recommended`)
@@ -596,7 +599,7 @@ const MOST_RECENT_DAILY_STATS = {
   'time-in-range-chart': 'Time In Range10m13%5m7%15m20%20m27%25m33%<5454-7070-180180-250>250mg/dL',
   'time-in-tight-range-chart': 'Time In Tight Range15m20%70-140mg/dL',
   'total-carbs-stat': 'Total of declared carbs360gMeal carbs345gRescue carbs15g',
-  'container-insulin-stats': 'Total Delivered Insulin71.2UMeal bolus85.4 %60.8UBasal & correction bolus1.8 %1.3UManual bolus7.2 %5.1UPen bolus5.8 %4.1U',
+  'container-insulin-stats': 'Total Delivered Insulin72.7UMeal bolus83.6 %60.8UBasal & correction bolus4 %2.9UManual bolus7 %5.1UPen bolus5.6 %4.1U',
   'loop-mode-stat': 'Time In Loop ModeONOFF0%1s100%6m',
   'average-glucose-stat': 'Avg. Glucose (CGM)mg/dL101',
   'cbg-standard-deviation-stat': 'Standard Deviation (22-180)mg/dL79',

@@ -65,6 +65,9 @@ const getDataTestId = (d: Bolus): string => {
   if (d.prescriptor === Prescriptor.EatingShortlyManagement) {
     return `bolus_eating_shortly_${d.id}`
   }
+  if (getBolusType(d) === BolusType.Correction) {
+    return `bolus_correction_${d.id}`
+  }
   return 'd3-bolus-group'
 }
 

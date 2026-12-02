@@ -174,7 +174,7 @@ export const testDailyViewTooltipsAndValuesMgdl = async (nowDate: Date) => {
 
   await checkAverageGlucoseStatWidget('Avg. Glucose (CGM)mg/dL101')
   await checkStandardDeviationStatWidget('Standard Deviation (22-180)mg/dL79')
-  await checkTotalInsulinStatWidget('Total Delivered Insulin71.2UMeal bolus85.4 %60.8UBasal & correction bolus1.8 %1.3UManual bolus7.2 %5.1UPen bolus5.8 %4.1U')
+  await checkTotalInsulinStatWidget('Total Delivered Insulin72.7UMeal bolus83.6 %60.8UBasal & correction bolus4 %2.9UManual bolus7 %5.1UPen bolus5.6 %4.1U')
 }
 
 export const testDailyViewChartsDblg1 = () => {

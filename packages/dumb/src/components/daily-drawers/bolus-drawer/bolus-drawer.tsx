@@ -26,6 +26,7 @@
  */
 
 import EditIcon from '@mui/icons-material/Edit'
+import SyncIcon from '@mui/icons-material/Sync'
 import Avatar from '@mui/material/Avatar'
 import Box from '@mui/material/Box'
 import eatingShortlyIcon from 'eating-shortly.svg'
@@ -47,6 +48,12 @@ interface BolusDrawerProps {
 
 const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
   switch (bolusType) {
+    case BolusType.Correction:
+      return (
+        <Avatar sx={{ bgcolor: 'var(--bolus-correction)', width: 48, height: 48 }}>
+          <SyncIcon />
+        </Avatar>
+      )
     case BolusType.Pen:
       return (
         <Avatar sx={{ bgcolor: colors.bolusPen, width: 48, height: 48 }}>
