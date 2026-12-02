@@ -26,7 +26,7 @@
  */
 
 import { AlarmCode, AlarmEvent, AlarmEventType, AlarmLevel, BgUnit, convertBG, MGDL_UNITS } from 'medical-domain'
-import i18next from 'i18next'
+import { t } from 'i18next'
 import { isDBLG1, isDBLG2, isDeviceVersionHigherOrEqual } from '../device/device.util'
 import { Device } from '../../models/device.model'
 import alarmEventDeviceIcon from 'device-event.svg'
@@ -34,8 +34,6 @@ import alarmEventHyperIcon from 'hyperglycemia-event.svg'
 import alarmEventHypoIcon from 'hypoglycemia-event.svg'
 import { BgPrefs } from '../../models/blood-glucose.model'
 import colors from '../../styles/colors.css'
-
-const t = i18next.t.bind(i18next)
 
 const DEFAULT_UNIT = MGDL_UNITS
 const INSIGHT_HYPOGLYCEMIA_DEFAULT_VALUE_MGDL = 70

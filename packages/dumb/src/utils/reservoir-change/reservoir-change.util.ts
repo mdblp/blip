@@ -26,14 +26,12 @@
  */
 
 import { PumpManufacturer, ReservoirChange } from 'medical-domain'
-import i18next from 'i18next'
+import { t } from 'i18next'
 import { ReservoirChangeType } from '../../models/enums/reservoir-change-type.enum'
 import danaPumpIcon from 'dana-pump.svg'
 import insightPumpIcon from 'insight-pump.svg'
 import kaleidoPumpIcon from 'kaleido-pump.svg'
 import medisafePumpIcon from 'medisafe-pump.svg'
-
-const t = i18next.t.bind(i18next)
 
 export const getChangeTypeByManufacturer = (manufacturer: PumpManufacturer): ReservoirChangeType => {
   const manufacturerUpperCase = manufacturer.toUpperCase()

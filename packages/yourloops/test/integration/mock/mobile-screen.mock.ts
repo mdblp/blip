@@ -4,7 +4,7 @@ const DEFAULT_MOBILE_WIDTH_PX = 400
 
 export const mockMobileScreen = () => {
   globalThis.matchMedia = (query: string): MediaQueryList => ({
-    matches: mediaQuery.match(query, { width: DEFAULT_MOBILE_WIDTH_PX }),
+    matches: mediaQuery.match(query, { width: DEFAULT_MOBILE_WIDTH_PX, hover: 'none' }),
     media: query,
     onchange: null,
     addListener: () => {},

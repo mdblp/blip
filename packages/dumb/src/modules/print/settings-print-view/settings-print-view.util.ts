@@ -42,7 +42,7 @@ import {
   type TimePrefs,
   CGMName
 } from 'medical-domain'
-import i18next from 'i18next'
+import { t } from 'i18next'
 import {
   type AlignType,
   type ParameterSettingsTable,
@@ -56,8 +56,6 @@ import { formatParameterValue } from '../../../utils/format/format.util'
 import { PdfSettingsDataType } from '../../../models/enums/pdf-settings-data-type.enum'
 import { type PdfSettingsData } from '../../../models/print/pdf-data.model'
 import { type DeviceMetadata } from '../../../models/device-metadata.model'
-
-const t = i18next.t.bind(i18next)
 
 const TABLE_COLUMNS: SettingsTableColumn[] = [
   {
