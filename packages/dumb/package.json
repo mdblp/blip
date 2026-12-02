@@ -42,6 +42,7 @@
   },
   "dependencies": {
     "@mui/icons-material": "^7.0.0",
-    "react-resize-detector": "^8.0.4"
+    "react-resize-detector": "^8.0.4",
+    "react-router-dom": "^7.18.7"
   }
 }

@@ -28,6 +28,7 @@
 import * as authHookMock from '../../../../lib/auth'
 import * as patientsHookMock from '../../../../lib/patient/patients.provider'
 import * as router from 'react-router'
+import { MemoryRouter } from 'react-router-dom'
 import type User from '../../../../lib/auth/models/user.model'
 import { act, renderHook } from '@testing-library/react'
 import { usePatientData } from '../../../../components/patient-data/patient-data.hook'
@@ -68,7 +69,7 @@ describe('usePatientData hook', () => {
 
   describe('changePatientView', () => {
     it('should change currentPatientView to Daily', async () => {
-      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }))
+      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }), { wrapper: MemoryRouter })
       expect(result.current.currentPatientView).toEqual(PatientView.Dashboard)
       expect(result.current.msRange).toEqual(DEFAULT_MS_RANGE)
 
@@ -81,7 +82,7 @@ describe('usePatientData hook', () => {
     })
 
     it('should change currentPatientView to Trends', async () => {
-      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }))
+      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }), { wrapper: MemoryRouter })
       expect(result.current.currentPatientView).toEqual(PatientView.Dashboard)
       expect(result.current.msRange).toEqual(DEFAULT_MS_RANGE)
 
@@ -123,7 +124,7 @@ describe('usePatientData hook', () => {
         }
       }
 
-      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }))
+      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }), { wrapper: MemoryRouter })
       expect(result.current.chartPrefs).toEqual(defaultChartPrefs)
 
       act(() => {
@@ -136,7 +137,7 @@ describe('usePatientData hook', () => {
   describe('goToDailySpecificDate', () => {
     it('should go to a specific date in daily chart', () => {
       const currentDate = new Date().getTime()
-      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }))
+      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }), { wrapper: MemoryRouter })
       expect(result.current.dailyDate).toBeNull()
 
       act(() => {
