@@ -28,6 +28,7 @@ import {
   EventsSuperpositionDrawer,
   EventsSuperpositionPopover,
   IobTooltip,
+  MealDrawer,
   NewNoteTooltip,
   NightModeDrawer,
   NightModeTooltip,
@@ -47,7 +48,7 @@ import {
 } from 'dumb'
 import i18next from 'i18next'
 import _ from 'lodash'
-import { TimeService } from 'medical-domain'
+import { DatumType, TimeService } from 'medical-domain'
 import moment from 'moment-timezone'
 import PropTypes from 'prop-types'
 import React from 'react'
@@ -678,7 +679,12 @@ class Daily extends React.Component {
   }
 
   handleBolusHover = (datum) => {
-    this.openTooltip('daily-bolus', BolusTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    const props = { bgPrefs: this.props.bgPrefs }
+    if (datum.data.type === DatumType.Wizard) {
+      this.openTooltipOrDrawer('daily-bolus', BolusTooltip, MealDrawer, datum, props)
+      return
+    }
+    this.openTooltip('daily-bolus', BolusTooltip, datum, props)
   }
 
   handleSMBGHover = (datum) => {

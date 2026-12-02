@@ -25,10 +25,22 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { type Bolus, BolusSubtype, DatumType, Prescriptor, type Wizard, WizardInputMealSource } from 'medical-domain'
+import { t } from 'i18next'
+import {
+  type Bolus,
+  BolusSubtype,
+  DatumType,
+  Prescriptor,
+  type TimePrefs,
+  type Wizard,
+  WizardInputMealFat,
+  WizardInputMealSource
+} from 'medical-domain'
+import { type DailyDatumLine } from '../../models/daily-datum-info.model'
 import { BolusType } from '../../models/enums/bolus-type.enum'
+import { TooltipColor } from '../../models/enums/tooltip-color.enum'
 import { inRange } from 'lodash'
-import { formatDecimalNumber } from '../format/format.util'
+import { formatDecimalNumber, formatInputTime, formatInsulin } from '../format/format.util'
 
 const DEFAULT_PROGRAMMED_VALUE = 0
 const MINIMAL_OVERRIDE = 0.1 // Minimum override value to be considered an override
@@ -174,4 +186,107 @@ export const isMealWithUndelivered = (meal: Wizard): boolean => {
 
 const fixFloatingPoint = (value: number): number => {
   return Number.parseFloat(formatDecimalNumber(value, 3))
+}
+
+const getTitleByBolusType = (bolusType: BolusType): string => {
+  switch (bolusType) {
+    case BolusType.Manual:
+      return t('Manual Bolus')
+    case BolusType.Meal:
+    case BolusType.EatingShortly:
+      return t('Meal Bolus')
+    case BolusType.Correction:
+      return t('Correction')
+    case BolusType.Pen:
+      return t('bolus_pen')
+    default:
+      return ''
+  }
+}
+
+export const getBolusInfo = (bolus: Bolus | Wizard, timePrefs: TimePrefs): { title: string, lineGroups: DailyDatumLine[][] } => {
+  const isWizard = bolus.type === DatumType.Wizard
+  const bolusData = getBolusFromInsulinEvent(bolus)
+  const bolusType = getBolusType(bolus)
+  const insulinUnitLabel = t('U')
+
+  // Common properties
+  const prescriptor = bolusData?.prescriptor
+  const shouldDisplayPrescriptor = prescriptor && prescriptor !== Prescriptor.Manual
+  const bolusSubType = bolusData?.subType
+  const iob = bolusData?.insulinOnBoard
+  const delivered = getDelivered(bolusData)
+  const isInterrupted = isInterruptedBolus(bolusData as Bolus)
+  const programmed = getProgrammed(bolusData as Bolus) ?? 0
+
+  // Wizard-specific properties
+  const carbs = (bolus as Wizard).carbInput
+  const isFatMeal = (bolus as Wizard).inputMeal?.fat === WizardInputMealFat.Yes
+  const inputTime = (bolus as Wizard).inputTime
+  const recommended = getRecommended(bolus as Wizard)
+  const isMealWithoutBolus = isWizard && carbs && !bolusData
+
+  const rawOverride = programmed - recommended
+  const override = formatInsulin(rawOverride)
+  const overrideValue = programmed > recommended ? `+${override}` : override.toString()
+  const shouldDisplayOverride = isWizard && !isMealWithoutBolus && Number.isFinite(programmed) && Number.isFinite(recommended) && Math.abs(rawOverride) >= MINIMAL_OVERRIDE
+  const shouldDisplayRecommended = isWizard && !isMealWithoutBolus && (isInterrupted || shouldDisplayOverride) && Number.isFinite(recommended)
+
+  // Each group is separated by a divider in the tooltip
+  const lineGroups: DailyDatumLine[][] = [[]]
+  const addLine = (line: DailyDatumLine): void => {
+    lineGroups[lineGroups.length - 1].push(line)
+  }
+  const addDivider = (): void => {
+    lineGroups.push([])
+  }
+
+  if (isWizard && carbs) {
+    addLine({ label: t('Carbs'), value: carbs, units: t('g') })
+  }
+  if (isWizard && isFatMeal) {
+    addLine({ label: t('High fat meal') })
+  }
+  if (bolusType === BolusType.EatingShortly) {
+    addLine({ label: t('meal-without-carb-counting') })
+  }
+  if (isWizard && inputTime) {
+    addLine({ label: t('Entered at'), value: formatInputTime(inputTime, timePrefs) })
+  }
+  if (iob) {
+    addLine({ label: t('IOB'), value: formatInsulin(iob), units: insulinUnitLabel })
+  }
+  if (isWizard && (shouldDisplayPrescriptor ?? bolusSubType)) {
+    addDivider()
+  }
+  if (shouldDisplayPrescriptor) {
+    addLine({ label: t('Prescribed by Loop Mode') })
+  }
+  if (bolusSubType && bolusSubType !== BolusSubtype.Pen) {
+    addLine({ label: t('bolus_type'), value: t(`bolus_${bolusSubType}`) })
+  }
+  if (shouldDisplayOverride || shouldDisplayRecommended) {
+    addDivider()
+  }
+  if (shouldDisplayRecommended) {
+    addLine({ label: t('Recommended'), value: formatInsulin(recommended), units: insulinUnitLabel, isBold: true })
+  }
+  if (shouldDisplayOverride) {
+    addLine({ label: t('Override'), value: overrideValue, units: insulinUnitLabel, isBold: true, customColor: TooltipColor.Undelivered })
+  }
+  if (isInterrupted) {
+    addLine({ label: t('Undelivered'), value: formatInsulin(programmed - delivered), units: insulinUnitLabel, isBold: true, customColor: TooltipColor.Undelivered })
+  }
+  if (Number.isFinite(delivered)) {
+    addLine({ label: t('Delivered'), value: formatInsulin(delivered), units: insulinUnitLabel, isBold: true })
+  }
+  if (isMealWithoutBolus) {
+    addDivider()
+    addLine({ label: t('no-bolus-recommended'), isBold: true })
+  }
+
+  return {
+    title: getTitleByBolusType(bolusType),
+    lineGroups: lineGroups.filter((lines) => lines.length > 0)
+  }
 }
