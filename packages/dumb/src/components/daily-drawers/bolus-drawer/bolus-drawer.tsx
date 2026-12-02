@@ -25,39 +25,54 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+import EditIcon from '@mui/icons-material/Edit'
 import Avatar from '@mui/material/Avatar'
 import Box from '@mui/material/Box'
 import eatingShortlyIcon from 'eating-shortly.svg'
-import { type TimePrefs, type Wizard } from 'medical-domain'
+import { type Bolus, type TimePrefs, type Wizard } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
+import { BolusType } from '../../../models/enums/bolus-type.enum'
 import colors from '../../../styles/colors.css'
-import { getBolusInfo } from '../../../utils/bolus/bolus.util'
+import { getBolusInfo, getBolusType } from '../../../utils/bolus/bolus.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { DailyDrawer } from '../common/daily-drawer'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
 import { DailyDrawerLine } from '../common/daily-drawer-line'
 
-interface MealDrawerProps {
-  datum: Wizard
+interface BolusDrawerProps {
+  datum: Bolus | Wizard
   timePrefs: TimePrefs
   onClose: () => void
 }
 
-export const MealDrawer: FunctionComponent<MealDrawerProps> = (props) => {
-  const { datum: meal, timePrefs, onClose } = props
+const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
+  switch (bolusType) {
+    case BolusType.Pen:
+      return (
+        <Avatar sx={{ bgcolor: colors.bolusPen, width: 48, height: 48 }}>
+          <EditIcon />
+        </Avatar>
+      )
+    default:
+      return (
+        <Avatar sx={{ bgcolor: colors.bolusMeal, width: 48, height: 48 }}>
+          <img src={eatingShortlyIcon} alt="" height={32} />
+        </Avatar>
+      )
+  }
+}
 
-  const { title, lineGroups } = getBolusInfo(meal, timePrefs)
+export const BolusDrawer: FunctionComponent<BolusDrawerProps> = (props) => {
+  const { datum: bolus, timePrefs, onClose } = props
+
+  const { title, lineGroups } = getBolusInfo(bolus, timePrefs)
 
   return (
     <DailyDrawer onClose={onClose}>
       <DailyDrawerSection
-        icon={
-          <Avatar sx={{ bgcolor: colors.bolusMeal, width: 48, height: 48 }}>
-            <img src={eatingShortlyIcon} alt="" height={32} />
-          </Avatar>
-        }
+        icon={getIconByBolusType(getBolusType(bolus))}
         title={title}
-        dateTitle={getDateTitleForBaseDatum(meal, timePrefs)}
+        dateTitle={getDateTitleForBaseDatum(bolus, timePrefs)}
         content={
           <>
             {lineGroups.map((lines, index) => (
