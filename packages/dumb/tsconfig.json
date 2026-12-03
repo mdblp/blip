@@ -3,6 +3,7 @@
   "compilerOptions": {
     "strictNullChecks": true,
     "outDir": "./dist",
+    "moduleResolution": "Bundler",
     "baseUrl": ".",
     "types": [
       "jest"
