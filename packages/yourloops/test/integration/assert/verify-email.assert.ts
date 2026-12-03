@@ -94,7 +94,7 @@ export const checkVerifyEmailResultSuccessContinueButton = async () => {
   const continueButton = pageContent.getByRole('button', { name: 'Continue' })
 
   await userEvent.click(continueButton)
-  expect(screen.getByText('Register')).toBeVisible()
+  expect(await screen.findByText('Register')).toBeVisible()
   expect(screen.getByText('Connect')).toBeVisible()
 }
 

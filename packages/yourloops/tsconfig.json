@@ -8,7 +8,7 @@
     "diagnostics": true,
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "strict": false,
