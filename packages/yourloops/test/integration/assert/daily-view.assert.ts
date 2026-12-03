@@ -107,7 +107,7 @@ import {
   ZEN_MODE_ID,
   ZEN_MODE_ID_WITH_GLY
 } from '../mock/data.api.mock'
-import { checkStatTooltip } from './stats.assert'
+import { checkStatTooltip, checkTotalInsulinStatWidget } from './stats.assert'
 
 const TIME_IN_RANGE_TOOLTIP = 'Time In Range: Time spent in range, based on CGM readings.How we calculate this: (%) is the number of readings in range divided by all readings for this time period. (time) is 24 hours multiplied by % in range.'
 const AVG_GLUCOSE_TOOLTIP = 'Avg. Glucose (CGM): All CGM glucose values added together, divided by the number of readings.'
@@ -623,6 +623,10 @@ const MOST_RECENT_DAILY_STATS = {
   'average-glucose-stat': 'Avg. Glucose (CGM)mg/dL101',
   'cbg-standard-deviation-stat': 'Standard Deviation (22-180)mg/dL79',
   'coefficient-of-variation-stat': 'CV (CGM)78%'
+}
+
+export const checkDailyViewTotalInsulinStatWidget = async () => {
+  await checkTotalInsulinStatWidget(MOST_RECENT_DAILY_STATS['container-insulin-stats'])
 }
 
 export const checkDailyViewMobileStats = async (router: Router) => {

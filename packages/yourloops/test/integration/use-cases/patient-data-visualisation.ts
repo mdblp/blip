@@ -44,6 +44,7 @@ import {
   checkDailyViewChartsDblg1,
   checkDailyViewChartsDblg2,
   checkDailyViewMobileAlarmEventDrawers,
+  checkDailyViewTotalInsulinStatWidget,
   checkDailyViewMobileBolusDrawers,
   checkDailyViewMobileCalendarSelection,
   checkDailyViewMobileDateBeyondMostRecent,
@@ -103,8 +104,7 @@ import { checkShowParametersButtonIsNotDisplayed } from '../assert/show-paramete
 import {
   checkAverageGlucoseStatWidget,
   checkStandardDeviationStatWidget,
-  checkTimeInRangeStatsTitle,
-  checkTotalInsulinStatWidget
+  checkTimeInRangeStatsTitle
 } from '../assert/stats.assert'
 import { checkTrendsStatsWidgetsTooltips } from '../assert/trends-view.assert'
 import { type Router } from '../models/router.model'
@@ -176,7 +176,7 @@ export const testDailyViewTooltipsAndValuesMgdl = async (nowDate: Date) => {
 
   await checkAverageGlucoseStatWidget('Avg. Glucose (CGM)mg/dL101')
   await checkStandardDeviationStatWidget('Standard Deviation (22-180)mg/dL79')
-  await checkTotalInsulinStatWidget('Total Delivered Insulin72.7UMeal bolus83.6 %60.8UBasal & correction bolus4 %2.9UManual bolus7 %5.1UPen bolus5.6 %4.1U')
+  await checkDailyViewTotalInsulinStatWidget()
 }
 
 export const testDailyViewChartsDblg1 = () => {

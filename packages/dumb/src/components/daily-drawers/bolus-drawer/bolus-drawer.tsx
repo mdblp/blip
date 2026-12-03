@@ -52,7 +52,7 @@ const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
   switch (bolusType) {
     case BolusType.Correction:
       return (
-        <DailyDrawerAvatar backgroundColor="var(--bolus-correction)">
+        <DailyDrawerAvatar backgroundColor={colors.bolusCorrection}>
           <SyncIcon />
         </DailyDrawerAvatar>
       )
