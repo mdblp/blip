@@ -27,7 +27,6 @@
 
 import EditIcon from '@mui/icons-material/Edit'
 import SyncIcon from '@mui/icons-material/Sync'
-import Avatar from '@mui/material/Avatar'
 import Box from '@mui/material/Box'
 import manualBolusIcon from 'manual-bolus.svg'
 import { type Bolus, type TimePrefs, type Wizard } from 'medical-domain'
@@ -37,6 +36,7 @@ import colors from '../../../styles/colors.css'
 import { getBolusInfo, getBolusType } from '../../../utils/bolus/bolus.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { DailyDrawer } from '../common/daily-drawer'
+import { DailyDrawerAvatar } from '../common/daily-drawer-avatar'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
 import { DailyDrawerLine } from '../common/daily-drawer-line'
 import { EatingShortlyIcon } from '../common/eating-shortly-icon'
@@ -52,21 +52,21 @@ const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
   switch (bolusType) {
     case BolusType.Correction:
       return (
-        <Avatar sx={{ bgcolor: 'var(--bolus-correction)', width: 48, height: 48 }}>
+        <DailyDrawerAvatar backgroundColor="var(--bolus-correction)">
           <SyncIcon />
-        </Avatar>
+        </DailyDrawerAvatar>
       )
     case BolusType.Manual:
       return (
-        <Avatar sx={{ bgcolor: colors.bolusManual, width: 48, height: 48 }}>
+        <DailyDrawerAvatar backgroundColor={colors.bolusManual}>
           <img src={manualBolusIcon} alt="" height={48} />
-        </Avatar>
+        </DailyDrawerAvatar>
       )
     case BolusType.Pen:
       return (
-        <Avatar sx={{ bgcolor: colors.bolusPen, width: 48, height: 48 }}>
+        <DailyDrawerAvatar backgroundColor={colors.bolusPen}>
           <EditIcon />
-        </Avatar>
+        </DailyDrawerAvatar>
       )
     case BolusType.EatingShortly:
       return <EatingShortlyIcon />

@@ -25,7 +25,6 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import Avatar from '@mui/material/Avatar'
 import { type Meal, type TimePrefs } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
 import rescueCarbsIcon from 'rescue-carbs.svg'
@@ -33,6 +32,7 @@ import colors from '../../../styles/colors.css'
 import { getRescueCarbsInfo } from '../../../utils/rescue-carbs/rescue-carbs.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { DailyDrawer } from '../common/daily-drawer'
+import { DailyDrawerAvatar } from '../common/daily-drawer-avatar'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
 import { DailyDrawerLine } from '../common/daily-drawer-line'
 
@@ -51,9 +51,9 @@ export const RescueCarbsDrawer: FunctionComponent<RescueCarbsDrawerProps> = (pro
     <DailyDrawer onClose={onClose}>
       <DailyDrawerSection
         icon={
-          <Avatar sx={{ bgcolor: colors.rescuecarbs, width: 48, height: 48 }}>
+          <DailyDrawerAvatar backgroundColor={colors.rescuecarbs}>
             <img src={rescueCarbsIcon} alt="" height={40} />
-          </Avatar>
+          </DailyDrawerAvatar>
         }
         title={title}
         dateTitle={getDateTitleForBaseDatum(rescueCarbs, timePrefs)}

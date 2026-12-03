@@ -25,9 +25,9 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import Avatar from '@mui/material/Avatar'
 import eatingShortlyIcon from 'eating-shortly.svg'
 import React, { type FunctionComponent } from 'react'
+import { DailyDrawerAvatar } from './daily-drawer-avatar'
 
 interface MealIconProps {
   backgroundColor: string
@@ -37,8 +37,8 @@ export const MealIcon: FunctionComponent<MealIconProps> = (props) => {
   const { backgroundColor } = props
 
   return (
-    <Avatar sx={{ bgcolor: backgroundColor, width: 48, height: 48 }}>
+    <DailyDrawerAvatar backgroundColor={backgroundColor}>
       <img src={eatingShortlyIcon} alt="" height={32} />
-    </Avatar>
+    </DailyDrawerAvatar>
   )
 }

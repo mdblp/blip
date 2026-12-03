@@ -25,13 +25,13 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import Avatar from '@mui/material/Avatar'
 import { type NightMode, type TimePrefs } from 'medical-domain'
 import nightModeIcon from 'night-mode.svg'
 import React, { type FunctionComponent } from 'react'
 import { getNightModeInfo } from '../../../utils/night-mode/night-mode.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { DailyDrawer } from '../common/daily-drawer'
+import { DailyDrawerAvatar } from '../common/daily-drawer-avatar'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
 import { DailyDrawerLine } from '../common/daily-drawer-line'
 
@@ -50,10 +50,10 @@ export const NightModeDrawer: FunctionComponent<NightModeDrawerProps> = (props) 
     <DailyDrawer onClose={onClose}>
       <DailyDrawerSection
         icon={
-          <Avatar sx={{ bgcolor: 'var(--dark-blue-main)', width: 48, height: 48 }}>
+          <DailyDrawerAvatar backgroundColor="var(--dark-blue-main)">
             {/* Getting the night mode icon and converting it to white */}
             <img src={nightModeIcon} alt="" height={24} style={{ filter: 'brightness(0) invert(1)' }} />
-          </Avatar>
+          </DailyDrawerAvatar>
         }
         title={title}
         dateTitle={getDateTitleForBaseDatum(nightMode, timePrefs)}
