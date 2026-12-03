@@ -490,6 +490,7 @@ export const checkDailyViewMobileZenModeDrawers = async () => {
 export const checkDailyViewMobileBolusDrawers = async () => {
   await checkDailyViewMobileDrawer(`bolus_pen_${PEN_BOLUS_ID}`, 'Pen9:55 pmDelivered4.05 U')
   await checkDailyViewMobileDrawer(`bolus_correction_${CORRECTION_BOLUS_ID}`, 'Correction6:15 pmIOB5.63 ULoop modeBolus TypeStandardDelivered1.54 U')
+  await checkDailyViewMobileDrawer(`bolus_manual_${MANUAL_BOLUS_ID}`, 'Manual10:55 pmBolus TypeStandardDelivered5.05 U')
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_UNDELIVERED_ID}`, `Meal8:25 pmCarbs45 gHigh fat mealEntered at${moment(WIZARD_UNDELIVERED_INPUT_TIME).format('h:mm a')}IOB3.18 ULoop modeBolus TypeStandardRecommended25.0 UUndelivered2.70 UDelivered22.3 U`)
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_POSITIVE_OVERRIDE_ID}`, `Meal8:45 pmCarbs100 gEntered at${moment(WIZARD_POSITIVE_OVERRIDE_INPUT_TIME).format('h:mm a')}IOB3.12 ULoop modeBolus TypeStandardRecommended14.35 UOverride+5.00 UDelivered19.35 U`)
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_WITHOUT_BOLUS_ID}`, `Meal9:10 pmCarbs30 gEntered at${moment(WIZARD_INPUT_TIME).format('h:mm a')}No bolus recommended`)

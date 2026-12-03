@@ -683,7 +683,7 @@ class Daily extends React.Component {
 
   handleBolusHover = (datum) => {
     const props = { bgPrefs: this.props.bgPrefs }
-    const shouldOpenDrawer = datum.data.type === DatumType.Wizard || [BolusType.Pen, BolusType.Correction].includes(getBolusType(datum.data))
+    const shouldOpenDrawer = datum.data.type === DatumType.Wizard || [BolusType.Pen, BolusType.Correction, BolusType.Manual].includes(getBolusType(datum.data))
     if (shouldOpenDrawer) {
       this.openTooltipOrDrawer('daily-bolus', BolusTooltip, BolusDrawer, datum, props)
       return

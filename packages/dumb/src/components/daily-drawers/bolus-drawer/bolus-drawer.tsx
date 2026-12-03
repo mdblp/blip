@@ -30,6 +30,7 @@ import SyncIcon from '@mui/icons-material/Sync'
 import Avatar from '@mui/material/Avatar'
 import Box from '@mui/material/Box'
 import eatingShortlyIcon from 'eating-shortly.svg'
+import manualBolusIcon from 'manual-bolus.svg'
 import { type Bolus, type TimePrefs, type Wizard } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
 import { BolusType } from '../../../models/enums/bolus-type.enum'
@@ -52,6 +53,12 @@ const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
       return (
         <Avatar sx={{ bgcolor: 'var(--bolus-correction)', width: 48, height: 48 }}>
           <SyncIcon />
+        </Avatar>
+      )
+    case BolusType.Manual:
+      return (
+        <Avatar sx={{ bgcolor: colors.bolusManual, width: 48, height: 48 }}>
+          <img src={manualBolusIcon} alt="" height={48} />
         </Avatar>
       )
     case BolusType.Pen:
