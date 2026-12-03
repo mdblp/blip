@@ -280,11 +280,12 @@ export const plotBolus = (
 
       // Step 6: Set up event handlers
       bolusGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: Bolus) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Bolus) {
           highlight.on(d3.select(this))
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

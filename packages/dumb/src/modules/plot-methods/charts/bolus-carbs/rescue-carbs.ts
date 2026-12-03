@@ -179,10 +179,11 @@ export const plotRescueCarbs = (
 
       // Step 5: Set up event handlers
       carbGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: Meal) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Meal) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

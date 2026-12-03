@@ -407,11 +407,12 @@ const setupMealEventHandlers = (
   const highlight = pool.highlight('.d3-wizard-group, .d3-bolus-group')
 
   mealGroup
-    .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: Wizard) {
+    .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Wizard) {
       highlight.on(d3.select(this))
       options.onElementHover({
         data: d,
-        rect: getTooltipContainer(this)
+        rect: getTooltipContainer(this),
+        eventType: event.type
       })
     })
     .on('mouseout', function (this: SVGGElement) {

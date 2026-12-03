@@ -446,7 +446,12 @@ export const checkDailyViewMobileDateBeyondMostRecent = async (router: Router) =
 
 const checkDailyViewMobileDrawer = async (testId: string, expectedContent: string) => {
   const element = await screen.findByTestId(testId, {}, { timeout: 3000 })
+  // A hover without a tap (emulated by touch browsers, e.g. after a pan) does not open the drawer
   await userEvent.hover(element)
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+  expect(screen.queryByTestId('daily-drawer')).not.toBeInTheDocument()
+
+  fireEvent.click(element)
   expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
   expect(screen.getByTestId('daily-drawer')).toHaveTextContent(expectedContent)
 
@@ -458,6 +463,10 @@ const checkDailyViewMobileDrawer = async (testId: string, expectedContent: strin
   await waitFor(() => {
     expect(screen.queryByTestId('daily-drawer')).not.toBeInTheDocument()
   })
+
+  // Hovering the element again after closing the drawer does not reopen it
+  await userEvent.hover(element)
+  expect(screen.queryByTestId('daily-drawer')).not.toBeInTheDocument()
 }
 
 export const checkDailyViewMobileNightModeDrawer = async () => {

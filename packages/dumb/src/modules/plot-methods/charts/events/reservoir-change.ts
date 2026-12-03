@@ -160,10 +160,11 @@ export const plotReservoirChange = (
 
       // Step 4: Set up event handlers
       reservoirGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: ReservoirChange) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: ReservoirChange) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

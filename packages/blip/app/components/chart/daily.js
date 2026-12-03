@@ -668,12 +668,19 @@ class Daily extends React.Component {
     this.setState({ tooltip })
   }
 
+  // On touch screens, mouseover is emulated by the browser at the last touch position, and can be fired without a tap
+  // (e.g. when the content under that position changes after a pan or when closing a drawer): only a click opens a drawer
   openTooltipOrDrawer = (metricName, TooltipComponent, DrawerComponent, datum, props) => {
+    const isClick = datum.eventType === 'click'
     if (this.shouldOpenDrawer()) {
-      this.openDrawer(metricName, DrawerComponent, datum, props)
+      if (isClick) {
+        this.openDrawer(metricName, DrawerComponent, datum, props)
+      }
       return
     }
-    this.openTooltip(metricName, TooltipComponent, datum, props)
+    if (!isClick) {
+      this.openTooltip(metricName, TooltipComponent, datum, props)
+    }
   }
 
   handleBasalHover = (datum) => {
