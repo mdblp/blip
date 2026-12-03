@@ -28,9 +28,7 @@
 import EditIcon from '@mui/icons-material/Edit'
 import SyncIcon from '@mui/icons-material/Sync'
 import Avatar from '@mui/material/Avatar'
-import Badge from '@mui/material/Badge'
 import Box from '@mui/material/Box'
-import eatingShortlyIcon from 'eating-shortly.svg'
 import manualBolusIcon from 'manual-bolus.svg'
 import { type Bolus, type TimePrefs, type Wizard } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
@@ -41,20 +39,14 @@ import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { DailyDrawer } from '../common/daily-drawer'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
 import { DailyDrawerLine } from '../common/daily-drawer-line'
+import { EatingShortlyIcon } from '../common/eating-shortly-icon'
+import { MealIcon } from '../common/meal-icon'
 
 interface BolusDrawerProps {
   datum: Bolus | Wizard
   timePrefs: TimePrefs
   onClose: () => void
 }
-
-const EATING_SHORTLY_COLOR = 'var(--bolus-eating-shortly)'
-
-const getMealAvatar = (bgcolor: string): JSX.Element => (
-  <Avatar sx={{ bgcolor, width: 48, height: 48 }}>
-    <img src={eatingShortlyIcon} alt="" height={32} />
-  </Avatar>
-)
 
 const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
   switch (bolusType) {
@@ -77,30 +69,9 @@ const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
         </Avatar>
       )
     case BolusType.EatingShortly:
-      return (
-        <Badge
-          overlap="circular"
-          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-          badgeContent="A"
-          sx={(theme) => ({
-            '& .MuiBadge-badge': {
-              bgcolor: EATING_SHORTLY_COLOR,
-              color: theme.palette.common.white,
-              border: `2px solid ${theme.palette.common.white}`,
-              fontWeight: 'bold',
-              width: 20,
-              height: 20,
-              minWidth: 0,
-              padding: 0,
-              borderRadius: '50%'
-            }
-          })}
-        >
-          {getMealAvatar(EATING_SHORTLY_COLOR)}
-        </Badge>
-      )
+      return <EatingShortlyIcon />
     case BolusType.Meal:
-      return getMealAvatar(colors.bolusMeal)
+      return <MealIcon backgroundColor={colors.bolusMeal} />
     default:
       return <></>
   }

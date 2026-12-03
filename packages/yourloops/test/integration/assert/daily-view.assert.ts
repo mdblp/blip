@@ -497,6 +497,10 @@ export const checkDailyViewMobileBolusDrawers = async () => {
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_WITHOUT_BOLUS_ID}`, `Meal9:10 pmCarbs30 gEntered at${moment(WIZARD_INPUT_TIME).format('h:mm a')}No bolus recommended`)
 }
 
+export const checkDailyViewMobileEatingShortlyDrawer = async () => {
+  await checkDailyViewMobileDrawer(`eatingShortly_group_${EATING_SHORTLY_EVENT_ID}`, 'Meal5:30 pmMeal without carb counting')
+}
+
 export const checkDailyViewMobileRescueCarbsDrawers = async () => {
   await checkDailyViewMobileDrawer(`carb_group_${CARB_ID}`, 'Rescue carbs2:00 pmRecommended16 gConfirmed15 g')
 }

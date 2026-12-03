@@ -25,6 +25,7 @@ import {
   BolusTooltip,
   ChartFooter,
   ConfidentialTooltip,
+  EatingShortlyDrawer,
   EatingShortlyTooltip,
   EventsSuperpositionDrawer,
   EventsSuperpositionPopover,
@@ -696,7 +697,7 @@ class Daily extends React.Component {
   }
 
   handleEatingShortlyHover = (datum) => {
-    this.openTooltip('daily-eating-shortly', EatingShortlyTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-eating-shortly', EatingShortlyTooltip, EatingShortlyDrawer, datum, {})
   }
 
   handleIobHover = (datum) => {
