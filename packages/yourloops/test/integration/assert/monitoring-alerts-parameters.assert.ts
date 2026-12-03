@@ -357,23 +357,32 @@ interface LimitErrorMessagesCase {
   rangeMessage: string
 }
 
+const checkLimitErrorMessages = async (section: HTMLElement, limitCase: LimitErrorMessagesCase): Promise<void> => {
+  const input = within(section).getByRole('spinbutton', { name: limitCase.inputName })
+  const textField = within(section.querySelector(`[data-testid="${limitCase.testId}"]`))
+
+  await userEvent.clear(input)
+  await userEvent.type(input, limitCase.invalidTypeValue)
+  expect(textField.getByText(limitCase.invalidTypeMessage)).toBeInTheDocument()
+
+  await userEvent.clear(input)
+  await userEvent.type(input, limitCase.belowRangeValue)
+  expect(textField.getByText(limitCase.rangeMessage)).toBeInTheDocument()
+
+  await userEvent.clear(input)
+  await userEvent.type(input, limitCase.aboveRangeValue)
+  expect(textField.getByText(limitCase.rangeMessage)).toBeInTheDocument()
+}
+
+// Cases must run one after the other: user events act on the shared DOM
 const checkLimitsErrorMessages = async (section: HTMLElement, cases: LimitErrorMessagesCase[]): Promise<void> => {
-  for (const limitCase of cases) {
-    const input = within(section).getByRole('spinbutton', { name: limitCase.inputName })
-    const textField = within(section.querySelector(`[data-testid="${limitCase.testId}"]`))
-
-    await userEvent.clear(input)
-    await userEvent.type(input, limitCase.invalidTypeValue)
-    expect(textField.getByText(limitCase.invalidTypeMessage)).toBeInTheDocument()
-
-    await userEvent.clear(input)
-    await userEvent.type(input, limitCase.belowRangeValue)
-    expect(textField.getByText(limitCase.rangeMessage)).toBeInTheDocument()
-
-    await userEvent.clear(input)
-    await userEvent.type(input, limitCase.aboveRangeValue)
-    expect(textField.getByText(limitCase.rangeMessage)).toBeInTheDocument()
-  }
+  await cases.reduce(
+    async (previous, limitCase) => {
+      await previous
+      await checkLimitErrorMessages(section, limitCase)
+    },
+    Promise.resolve()
+  )
 }
 
 // Expected messages are written in full on purpose: swapping the bounds of two limits must fail these tests.
