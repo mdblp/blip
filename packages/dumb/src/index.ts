@@ -31,7 +31,6 @@ export { Device } from './models/device.model'
 export { type Guideline } from './models/plot-methods/guideline.model'
 export { type BgPoolLabelOptions, type PoolLabelOptions } from './models/plot-methods/pool-label.model'
 export { type BolusPoolLegendOptions, type PoolLegendOptions } from './models/plot-methods/pool-legend.model'
-export { BolusType } from './models/enums/bolus-type.enum'
 export { LayoutColumnType } from './models/enums/layout-column-type.enum'
 export { SafetyBasalItem } from './models/safety-basal-item.model'
 
@@ -162,7 +161,6 @@ export {
   getSimpleHourFormatSpace,
   TIMEZONE_UTC
 } from './utils/datetime/datetime.util'
-export { getBolusType } from './utils/bolus/bolus.util'
 export { buildDevice, isDBLG2, getParametersAtDate, getTargetValueAtDate } from './utils/device/device.util'
 export { formatBgValue } from './utils/format/format.util'
 export { getDataWithoutSuperpositionEvents, getSuperpositionEvents } from './utils/events/events.util'

@@ -28,6 +28,7 @@
 import EditIcon from '@mui/icons-material/Edit'
 import SyncIcon from '@mui/icons-material/Sync'
 import Avatar from '@mui/material/Avatar'
+import Badge from '@mui/material/Badge'
 import Box from '@mui/material/Box'
 import eatingShortlyIcon from 'eating-shortly.svg'
 import manualBolusIcon from 'manual-bolus.svg'
@@ -46,6 +47,14 @@ interface BolusDrawerProps {
   timePrefs: TimePrefs
   onClose: () => void
 }
+
+const EATING_SHORTLY_COLOR = 'var(--bolus-eating-shortly)'
+
+const getMealAvatar = (bgcolor: string): JSX.Element => (
+  <Avatar sx={{ bgcolor, width: 48, height: 48 }}>
+    <img src={eatingShortlyIcon} alt="" height={32} />
+  </Avatar>
+)
 
 const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
   switch (bolusType) {
@@ -67,12 +76,33 @@ const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
           <EditIcon />
         </Avatar>
       )
-    default:
+    case BolusType.EatingShortly:
       return (
-        <Avatar sx={{ bgcolor: colors.bolusMeal, width: 48, height: 48 }}>
-          <img src={eatingShortlyIcon} alt="" height={32} />
-        </Avatar>
+        <Badge
+          overlap="circular"
+          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+          badgeContent="A"
+          sx={(theme) => ({
+            '& .MuiBadge-badge': {
+              bgcolor: EATING_SHORTLY_COLOR,
+              color: theme.palette.common.white,
+              border: `2px solid ${theme.palette.common.white}`,
+              fontWeight: 'bold',
+              width: 20,
+              height: 20,
+              minWidth: 0,
+              padding: 0,
+              borderRadius: '50%'
+            }
+          })}
+        >
+          {getMealAvatar(EATING_SHORTLY_COLOR)}
+        </Badge>
       )
+    case BolusType.Meal:
+      return getMealAvatar(colors.bolusMeal)
+    default:
+      return <></>
   }
 }
 

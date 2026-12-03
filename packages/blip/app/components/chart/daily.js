@@ -23,13 +23,11 @@ import {
   BloodGlucoseTooltip,
   BolusDrawer,
   BolusTooltip,
-  BolusType,
   ChartFooter,
   ConfidentialTooltip,
   EatingShortlyTooltip,
   EventsSuperpositionDrawer,
   EventsSuperpositionPopover,
-  getBolusType,
   IobTooltip,
   NewNoteTooltip,
   NightModeDrawer,
@@ -51,7 +49,7 @@ import {
 } from 'dumb'
 import i18next from 'i18next'
 import _ from 'lodash'
-import { DatumType, TimeService } from 'medical-domain'
+import { TimeService } from 'medical-domain'
 import moment from 'moment-timezone'
 import PropTypes from 'prop-types'
 import React from 'react'
@@ -682,13 +680,7 @@ class Daily extends React.Component {
   }
 
   handleBolusHover = (datum) => {
-    const props = { bgPrefs: this.props.bgPrefs }
-    const shouldOpenDrawer = datum.data.type === DatumType.Wizard || [BolusType.Pen, BolusType.Correction, BolusType.Manual].includes(getBolusType(datum.data))
-    if (shouldOpenDrawer) {
-      this.openTooltipOrDrawer('daily-bolus', BolusTooltip, BolusDrawer, datum, props)
-      return
-    }
-    this.openTooltip('daily-bolus', BolusTooltip, datum, props)
+    this.openTooltipOrDrawer('daily-bolus', BolusTooltip, BolusDrawer, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleSMBGHover = (datum) => {
