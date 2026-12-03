@@ -39,6 +39,7 @@ import {
   ParameterTooltip,
   PhysicalActivityDrawer,
   PhysicalTooltip,
+  RescueCarbsDrawer,
   RescueCarbsTooltip,
   ReservoirChangeDrawer,
   ReservoirTooltip,
@@ -699,7 +700,7 @@ class Daily extends React.Component {
   }
 
   handleCarbHover = (datum) => {
-    this.openTooltip('daily-carb', RescueCarbsTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-carb', RescueCarbsTooltip, RescueCarbsDrawer, datum, {})
   }
 
   handleEatingShortlyHover = (datum) => {
