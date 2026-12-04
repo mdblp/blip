@@ -27,13 +27,12 @@
 
 import React, { type FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import Button from '@mui/material/Button'
+import Button, { type ButtonPropsSizeOverrides } from '@mui/material/Button'
 import CloudDownloadOutlined from '@mui/icons-material/CloudDownloadOutlined'
 import MedicalFilesApi from '../../lib/medical-files/medical-files.api'
 import AnalyticsApi, { ElementType } from '../../lib/analytics/analytics.api'
 import { useAuth } from '../../lib/auth'
 import { OverridableStringUnion } from '@mui/types'
-import { ButtonPropsSizeOverrides } from '@mui/material/Button/Button'
 
 interface DownloadDocumentButtonProps {
   documentName: string
