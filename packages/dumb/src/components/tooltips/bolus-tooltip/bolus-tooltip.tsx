@@ -69,7 +69,7 @@ export const BolusTooltip: FC<DailyTooltipProps<Bolus | Wizard>> = (props) => {
       content={
         <div className={commonStyles.containerFlexLarge} id="bolus-tooltip-content">
           {lineGroups.map((lines, index) => (
-            <Fragment key={index}>
+            <Fragment key={lines[0].label}>
               {index > 0 && <div className={styles.dividerSmall} />}
               {lines.map((line) => <TooltipLine key={line.label} {...line} />)}
             </Fragment>

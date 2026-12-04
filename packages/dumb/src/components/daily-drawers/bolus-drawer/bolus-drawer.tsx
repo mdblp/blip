@@ -91,7 +91,7 @@ export const BolusDrawer: FunctionComponent<BolusDrawerProps> = (props) => {
         content={
           <>
             {lineGroups.map((lines, index) => (
-              <Box key={index} sx={{ marginTop: index > 0 ? 2 : 0 }}>
+              <Box key={lines[0].label} sx={{ marginTop: index > 0 ? 2 : 0 }}>
                 {lines.map((line) => <DailyDrawerLine key={line.label} {...line} />)}
               </Box>
             ))}
