@@ -59,6 +59,7 @@ export const WIZARD_BOLUS_POSITIVE_OVERRIDE_ID = 'carbBolusId3'
 export const WIZARD_BOLUS_NEGATIVE_OVERRIDE_ID = 'carbBolusId4'
 export const WIZARD_BOLUS_LOW_OVERRIDE_ID = 'carbBolusId5'
 export const PEN_BOLUS_ID = 'penBolusId'
+export const CORRECTION_BOLUS_ID = 'correctionBolusId'
 export const MANUAL_BOLUS_ID = 'manualBolusId'
 export const EATING_SHORTLY_BOLUS_ID = 'eatingShortlyBolusId'
 

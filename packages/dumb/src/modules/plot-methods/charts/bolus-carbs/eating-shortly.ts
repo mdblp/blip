@@ -175,10 +175,11 @@ export const plotEatingShortly = (
 
       // Step 4: Set up event handlers
       eatingShortlyGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: EatingShortlyEvent) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: EatingShortlyEvent) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

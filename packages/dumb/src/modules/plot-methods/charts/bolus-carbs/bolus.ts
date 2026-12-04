@@ -65,6 +65,9 @@ const getDataTestId = (d: Bolus): string => {
   if (d.prescriptor === Prescriptor.EatingShortlyManagement) {
     return `bolus_eating_shortly_${d.id}`
   }
+  if (getBolusType(d) === BolusType.Correction) {
+    return `bolus_correction_${d.id}`
+  }
   return 'd3-bolus-group'
 }
 
@@ -277,12 +280,16 @@ export const plotBolus = (
 
       // Step 6: Set up event handlers
       bolusGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: Bolus) {
-          highlight.on(d3.select(this))
-          options.onElementHover({
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Bolus) {
+          // false when nothing is opened (e.g. emulated mouseover on touch screens), so the element is not highlighted
+          const isOpened = options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
+          if (isOpened !== false) {
+            highlight.on(d3.select(this))
+          }
         })
         .on('mouseout', function (this: SVGGElement) {
           highlight.off()

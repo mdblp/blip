@@ -160,10 +160,11 @@ export const plotDeviceParameterChange = (
 
       // Step 4: Set up event handlers
       parameterGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: DeviceParameterChange) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: DeviceParameterChange) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

@@ -25,10 +25,22 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { type Bolus, BolusSubtype, DatumType, Prescriptor, type Wizard, WizardInputMealSource } from 'medical-domain'
+import { t } from 'i18next'
+import {
+  type Bolus,
+  BolusSubtype,
+  DatumType,
+  Prescriptor,
+  type TimePrefs,
+  type Wizard,
+  WizardInputMealFat,
+  WizardInputMealSource
+} from 'medical-domain'
+import { type DailyDatumLine } from '../../models/daily-datum-info.model'
 import { BolusType } from '../../models/enums/bolus-type.enum'
+import { TooltipColor } from '../../models/enums/tooltip-color.enum'
 import { inRange } from 'lodash'
-import { formatDecimalNumber } from '../format/format.util'
+import { formatDecimalNumber, formatInputTime, formatInsulin } from '../format/format.util'
 
 const DEFAULT_PROGRAMMED_VALUE = 0
 const MINIMAL_OVERRIDE = 0.1 // Minimum override value to be considered an override
@@ -174,4 +186,119 @@ export const isMealWithUndelivered = (meal: Wizard): boolean => {
 
 const fixFloatingPoint = (value: number): number => {
   return Number.parseFloat(formatDecimalNumber(value, 3))
+}
+
+const getTitleByBolusType = (bolusType: BolusType): string => {
+  switch (bolusType) {
+    case BolusType.Manual:
+      return t('Manual Bolus')
+    case BolusType.Meal:
+    case BolusType.EatingShortly:
+      return t('Meal Bolus')
+    case BolusType.Correction:
+      return t('Correction')
+    case BolusType.Pen:
+      return t('bolus_pen')
+    default:
+      return ''
+  }
+}
+
+const getMealLines = (bolus: Bolus | Wizard, bolusType: BolusType, timePrefs: TimePrefs): DailyDatumLine[] => {
+  const wizard = bolus.type === DatumType.Wizard ? bolus : undefined
+  const iob = getBolusFromInsulinEvent(bolus)?.insulinOnBoard
+  const lines: DailyDatumLine[] = []
+
+  if (wizard?.carbInput) {
+    lines.push({ label: t('Carbs'), value: wizard.carbInput, units: t('g') })
+  }
+  if (wizard?.inputMeal?.fat === WizardInputMealFat.Yes) {
+    lines.push({ label: t('High fat meal') })
+  }
+  if (bolusType === BolusType.EatingShortly) {
+    lines.push({ label: t('meal-without-carb-counting') })
+  }
+  if (wizard?.inputTime) {
+    lines.push({ label: t('Entered at'), value: formatInputTime(wizard.inputTime, timePrefs) })
+  }
+  if (iob) {
+    lines.push({ label: t('IOB'), value: formatInsulin(iob), units: t('U') })
+  }
+  return lines
+}
+
+const getBolusTypeLines = (shouldDisplayPrescriptor: boolean, bolusSubType?: BolusSubtype): DailyDatumLine[] => {
+  const lines: DailyDatumLine[] = []
+
+  if (shouldDisplayPrescriptor) {
+    lines.push({ label: t('Prescribed by Loop Mode') })
+  }
+  if (bolusSubType && bolusSubType !== BolusSubtype.Pen) {
+    lines.push({ label: t('bolus_type'), value: t(`bolus_${bolusSubType}`) })
+  }
+  return lines
+}
+
+const getRecommendationLines = (wizard: Wizard, programmed: number, isInterrupted: boolean): DailyDatumLine[] => {
+  const recommended = getRecommended(wizard)
+  const rawOverride = programmed - recommended
+  const shouldDisplayOverride = Number.isFinite(programmed) && Number.isFinite(recommended) && Math.abs(rawOverride) >= MINIMAL_OVERRIDE
+  const lines: DailyDatumLine[] = []
+
+  if ((isInterrupted || shouldDisplayOverride) && Number.isFinite(recommended)) {
+    lines.push({ label: t('Recommended'), value: formatInsulin(recommended), units: t('U'), isBold: true })
+  }
+  if (shouldDisplayOverride) {
+    const override = formatInsulin(rawOverride)
+    const overrideValue = programmed > recommended ? `+${override}` : override
+    lines.push({ label: t('Override'), value: overrideValue, units: t('U'), isBold: true, customColor: TooltipColor.Undelivered })
+  }
+  return lines
+}
+
+const getDeliveryLines = (bolusData: Bolus | null, programmed: number, isInterrupted: boolean): DailyDatumLine[] => {
+  const delivered = getDelivered(bolusData)
+  const lines: DailyDatumLine[] = []
+
+  if (isInterrupted) {
+    lines.push({ label: t('Undelivered'), value: formatInsulin(programmed - delivered), units: t('U'), isBold: true, customColor: TooltipColor.Undelivered })
+  }
+  if (Number.isFinite(delivered)) {
+    lines.push({ label: t('Delivered'), value: formatInsulin(delivered), units: t('U'), isBold: true })
+  }
+  return lines
+}
+
+export const getBolusInfo = (bolus: Bolus | Wizard, timePrefs: TimePrefs): { title: string, lineGroups: DailyDatumLine[][] } => {
+  const isWizard = bolus.type === DatumType.Wizard
+  const bolusData = getBolusFromInsulinEvent(bolus)
+  const bolusType = getBolusType(bolus)
+  const prescriptor = bolusData?.prescriptor
+  const shouldDisplayPrescriptor = prescriptor && prescriptor !== Prescriptor.Manual
+  const bolusSubType = bolusData?.subType
+  const isInterrupted = isInterruptedBolus(bolusData as Bolus)
+  const programmed = getProgrammed(bolusData as Bolus) ?? 0
+  const isMealWithoutBolus = isWizard && (bolus as Wizard).carbInput && !bolusData
+  const recommendationLines = isWizard && !isMealWithoutBolus ? getRecommendationLines(bolus as Wizard, programmed, isInterrupted) : []
+
+  // Each group is separated by a divider in the tooltip
+  const lineGroups: DailyDatumLine[][] = [getMealLines(bolus, bolusType, timePrefs)]
+  const addLines = (lines: DailyDatumLine[], withDivider: boolean): void => {
+    if (withDivider) {
+      lineGroups.push([])
+    }
+    lineGroups[lineGroups.length - 1].push(...lines)
+  }
+
+  addLines(getBolusTypeLines(Boolean(shouldDisplayPrescriptor), bolusSubType), Boolean(isWizard && (shouldDisplayPrescriptor ?? bolusSubType)))
+  addLines(recommendationLines, recommendationLines.length > 0)
+  addLines(getDeliveryLines(bolusData, programmed, isInterrupted), false)
+  if (isMealWithoutBolus) {
+    addLines([{ label: t('no-bolus-recommended'), isBold: true }], true)
+  }
+
+  return {
+    title: getTitleByBolusType(bolusType),
+    lineGroups: lineGroups.filter((lines) => lines.length > 0)
+  }
 }
