@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Diabeloop
+ * Copyright (c) 2023-2026, Diabeloop
  *
  * All rights reserved.
  *
@@ -27,7 +27,7 @@
 
 import i18next from 'i18next'
 
-const NUMERIC_STRING_REGEX = /^[+-]?\d+(\.\d+)?$/
+const NUMERIC_STRING_REGEX = /^[+\-−]?\d+(\.\d+)?$/
 
 export const ensureNumeric = (value: number | undefined | null): number => {
   return !value || isNaN(value) ? 0 : value
