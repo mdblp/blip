@@ -28,6 +28,7 @@
 import * as authHookMock from '../../../../lib/auth'
 import * as patientsHookMock from '../../../../lib/patient/patients.provider'
 import * as router from 'react-router'
+import * as routerDom from 'react-router-dom'
 import { MemoryRouter } from 'react-router-dom'
 import type User from '../../../../lib/auth/models/user.model'
 import { act, renderHook } from '@testing-library/react'
@@ -37,6 +38,7 @@ import { TimeService } from 'medical-domain'
 import { type ChartPrefs } from '../../../../components/dashboard-cards/models/chart-prefs.model'
 import { createPatient } from '../../common/utils'
 import { AppUserRoute } from '../../../../models/enums/routes.enum'
+import { PatientDataUtils } from '../../../../components/patient-data/patient-data.utils'
 
 jest.mock('../../../../lib/auth')
 jest.mock('../../../../lib/patient/patients.provider')
@@ -145,6 +147,59 @@ describe('usePatientData hook', () => {
       })
       expect(result.current.dailyDate).toEqual(currentDate)
       expect(useNavigateMock).toHaveBeenCalledWith(expect.stringContaining(`${AppUserRoute.Daily}?date=${new Date(currentDate).toISOString()}`))
+    })
+  })
+
+  describe('handleDatetimeLocationChange', () => {
+    const epochLocation = new Date('2020-01-11T08:00:00.000Z').valueOf()
+    const setSearchParamsMock = jest.fn()
+    let resolveDataLoading: (value: null) => void
+
+    beforeEach(() => {
+      setSearchParamsMock.mockClear()
+      jest.spyOn(routerDom, 'useSearchParams').mockReturnValue([new URLSearchParams(), setSearchParamsMock])
+      jest.spyOn(PatientDataUtils.prototype, 'getDateRange').mockReturnValue({ start: epochLocation, end: epochLocation })
+      jest.spyOn(PatientDataUtils.prototype, 'loadDataRange').mockReturnValue(new Promise((resolve) => {
+        resolveDataLoading = resolve
+      }))
+      useLocationMock.mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Daily}` })
+    })
+
+    afterAll(() => {
+      useLocationMock.mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Dashboard}` })
+    })
+
+    it('should update the date in the url when the user is still on the Daily view after loading the data', async () => {
+      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }), { wrapper: MemoryRouter })
+
+      let dataLoading: Promise<boolean>
+      act(() => {
+        dataLoading = result.current.handleDatetimeLocationChange(epochLocation, TimeService.MS_IN_DAY)
+      })
+      await act(async () => {
+        resolveDataLoading(null)
+        await dataLoading
+      })
+
+      expect(setSearchParamsMock).toHaveBeenCalledWith({ date: new Date(epochLocation).toISOString() }, { replace: true })
+    })
+
+    it('should not update the url when the user left the Daily view while the data was loading', async () => {
+      const { result, rerender } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }), { wrapper: MemoryRouter })
+
+      let dataLoading: Promise<boolean>
+      act(() => {
+        dataLoading = result.current.handleDatetimeLocationChange(epochLocation, TimeService.MS_IN_DAY)
+      })
+      useLocationMock.mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Devices}` })
+      rerender()
+      await act(async () => {
+        resolveDataLoading(null)
+        await dataLoading
+      })
+
+      expect(result.current.currentPatientView).toEqual(PatientView.Devices)
+      expect(setSearchParamsMock).not.toHaveBeenCalled()
     })
   })
 })
