@@ -46,7 +46,7 @@ export const AccountSection: FC = () => {
     <>
       {!isMobile && <CardHeader title={t('user-account')} data-testid="user-account-title" />}
 
-      <CardContent sx={isMobile ? { px: 1, py: 0 } : undefined}>
+      <CardContent sx={isMobile ? { px: 1, py: 0, '&:last-child': { pb: 1 } } : undefined}>
         <UserAccountPageContextProvider>
           <UserAccountForm />
         </UserAccountPageContextProvider>
