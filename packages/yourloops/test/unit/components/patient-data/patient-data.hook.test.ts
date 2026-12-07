@@ -27,7 +27,6 @@
 
 import * as authHookMock from '../../../../lib/auth'
 import * as patientsHookMock from '../../../../lib/patient/patients.provider'
-import * as router from 'react-router'
 import { MemoryRouter } from 'react-router-dom'
 import type User from '../../../../lib/auth/models/user.model'
 import { act, renderHook } from '@testing-library/react'
@@ -41,19 +40,28 @@ import { PatientDataUtils } from '../../../../components/patient-data/patient-da
 
 jest.mock('../../../../lib/auth')
 jest.mock('../../../../lib/patient/patients.provider')
+
+// The router hooks are mocked at module level: spying on the react-router exports depends on how the modules are resolved
+const mockNavigate = jest.fn()
+const mockSetSearchParams = jest.fn()
+const mockUseLocation = jest.fn()
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'),
+  useNavigate: () => mockNavigate,
+  useLocation: () => mockUseLocation(),
+  useSearchParams: () => [new URLSearchParams(), mockSetSearchParams]
+}))
+
 describe('usePatientData hook', () => {
   const patientId = 'fakeId'
   const DEFAULT_MS_RANGE = TimeService.MS_IN_DAY
   const getUrlPrefixForHcp = (id = patientId) => `/patient/${id}`
-  const useNavigateMock = jest.fn()
-  const useParamHookMock = jest.fn().mockReturnValue({ patientId })
-  const useLocationMock = jest.fn().mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Dashboard}` })
+  const useNavigateMock = mockNavigate
+  const useLocationMock = mockUseLocation
   const patient = createPatient()
 
   beforeAll(() => {
-    jest.spyOn(router, 'useNavigate').mockImplementation(() => useNavigateMock)
-    jest.spyOn(router, 'useLocation').mockImplementation(useLocationMock)
-    jest.spyOn(router, 'useParams').mockImplementation(useParamHookMock);
+    useLocationMock.mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Dashboard}` });
 
     (authHookMock.useAuth as jest.Mock).mockImplementation(() => {
       return {
@@ -177,8 +185,7 @@ describe('usePatientData hook', () => {
         await dataLoading
       })
 
-      // setSearchParams navigates to the new query params
-      expect(useNavigateMock).toHaveBeenCalledWith(`?date=${encodeURIComponent(new Date(epochLocation).toISOString())}`, { replace: true })
+      expect(mockSetSearchParams).toHaveBeenCalledWith({ date: new Date(epochLocation).toISOString() }, { replace: true })
     })
 
     it('should not update the url when the user left the Daily view while the data was loading', async () => {
@@ -196,7 +203,7 @@ describe('usePatientData hook', () => {
       })
 
       expect(result.current.currentPatientView).toEqual(PatientView.Devices)
-      expect(useNavigateMock).not.toHaveBeenCalled()
+      expect(mockSetSearchParams).not.toHaveBeenCalled()
     })
   })
 })
