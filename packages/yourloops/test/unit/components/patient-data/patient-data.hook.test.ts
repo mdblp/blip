@@ -28,7 +28,6 @@
 import * as authHookMock from '../../../../lib/auth'
 import * as patientsHookMock from '../../../../lib/patient/patients.provider'
 import * as router from 'react-router'
-import * as routerDom from 'react-router-dom'
 import { MemoryRouter } from 'react-router-dom'
 import type User from '../../../../lib/auth/models/user.model'
 import { act, renderHook } from '@testing-library/react'
@@ -152,12 +151,9 @@ describe('usePatientData hook', () => {
 
   describe('handleDatetimeLocationChange', () => {
     const epochLocation = new Date('2020-01-11T08:00:00.000Z').valueOf()
-    const setSearchParamsMock = jest.fn()
     let resolveDataLoading: (value: null) => void
 
     beforeEach(() => {
-      setSearchParamsMock.mockClear()
-      jest.spyOn(routerDom, 'useSearchParams').mockReturnValue([new URLSearchParams(), setSearchParamsMock])
       jest.spyOn(PatientDataUtils.prototype, 'getDateRange').mockReturnValue({ start: epochLocation, end: epochLocation })
       jest.spyOn(PatientDataUtils.prototype, 'loadDataRange').mockReturnValue(new Promise((resolve) => {
         resolveDataLoading = resolve
@@ -181,7 +177,8 @@ describe('usePatientData hook', () => {
         await dataLoading
       })
 
-      expect(setSearchParamsMock).toHaveBeenCalledWith({ date: new Date(epochLocation).toISOString() }, { replace: true })
+      // setSearchParams navigates to the new query params
+      expect(useNavigateMock).toHaveBeenCalledWith(`?date=${encodeURIComponent(new Date(epochLocation).toISOString())}`, { replace: true })
     })
 
     it('should not update the url when the user left the Daily view while the data was loading', async () => {
@@ -199,7 +196,7 @@ describe('usePatientData hook', () => {
       })
 
       expect(result.current.currentPatientView).toEqual(PatientView.Devices)
-      expect(setSearchParamsMock).not.toHaveBeenCalled()
+      expect(useNavigateMock).not.toHaveBeenCalled()
     })
   })
 })
