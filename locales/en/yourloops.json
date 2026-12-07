@@ -754,6 +754,7 @@
   "time-spent-without-uploaded-data": "Time spent without uploaded data",
   "today": "Today",
   "too-many-clinicians-tooltip": "A patient can only have up to {{maxCliniciansCount}} clinicians",
+  "tool": "Tool",
   "tooltip-avg-daily-week-carbs": "**Total Carbs**: All carb entries added together (meals and rescue carbs), then divided by the number of days in this view.",
   "tooltip-declared-derived-carbs": "Derived from {{total}} carb entries, including rescue carbs.",
   "tooltip-empty-stat": "**Why is this stat empty?**\n\nThere is not enough data present in this view to calculate it.",
