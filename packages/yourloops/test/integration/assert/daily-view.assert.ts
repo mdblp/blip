@@ -572,6 +572,65 @@ export const checkDailyViewMobileNavigation = async (router: Router) => {
 }
 
 /**
+ * @param touches The fingers at the start of the swipe, each one then moves by dx and dy
+ * @returns false if the page scroll was blocked (touchmove default prevented)
+ */
+const swipeDailyChart = (dx: number, dy: number, touches = [{ clientX: 200, clientY: 200 }]): boolean => {
+  const chart = document.getElementById('tidelineMainSVG')
+  fireEvent.touchStart(chart, { touches })
+  const isPageScrollAllowed = fireEvent.touchMove(chart, {
+    touches: touches.map(({ clientX, clientY }) => ({ clientX: clientX + dx, clientY: clientY + dy }))
+  })
+  fireEvent.touchEnd(chart, { touches: [] })
+  return isPageScrollAllowed
+}
+
+export const checkDailyViewMobileSwipe = async (router: Router) => {
+  // A vertical swipe scrolls the page, the chart doesn't move
+  expect(swipeDailyChart(5, 100)).toBe(true)
+  // A swipe with 2 fingers is ignored
+  expect(swipeDailyChart(100, 0, [{ clientX: 100, clientY: 200 }, { clientX: 300, clientY: 200 }])).toBe(true)
+  await checkDailyViewCenterDate(router, '2022-08-08T17:30:00.000Z')
+  checkDailyViewAtMostRecentData()
+
+  // A horizontal swipe to the right pans the chart to earlier hours, and the page doesn't scroll
+  expect(swipeDailyChart(100, 5)).toBe(false)
+  await checkDailyViewCenterDate(router, '2022-08-08T16:30:00.000Z')
+  checkDailyViewXAxisVisibleTicks('5:00 pm6:00 pm7:00 pm8:00 pm')
+  expect(screen.getByTestId('button-nav-next')).toBeEnabled()
+
+  // A swipe to the left past the most recent hours stops on them
+  expect(swipeDailyChart(-1000, 0)).toBe(false)
+  await checkDailyViewCenterDate(router, '2022-08-08T17:30:00.000Z')
+  checkDailyViewAtMostRecentData()
+
+  const chart = document.getElementById('tidelineMainSVG')
+  // A horizontal swipe is ignored if the browser already scrolls the page (touchmove not cancelable)
+  fireEvent.touchStart(chart, { touches: [{ clientX: 200, clientY: 200 }] })
+  fireEvent.touchMove(chart, { touches: [{ clientX: 300, clientY: 200 }], cancelable: false })
+  fireEvent.touchMove(chart, { touches: [{ clientX: 350, clientY: 200 }] })
+  fireEvent.touchEnd(chart, { touches: [] })
+  await checkDailyViewCenterDate(router, '2022-08-08T17:30:00.000Z')
+  checkDailyViewAtMostRecentData()
+
+  // A second finger during a horizontal swipe ends the pan
+  fireEvent.touchStart(chart, { touches: [{ clientX: 200, clientY: 200 }] })
+  fireEvent.touchMove(chart, { touches: [{ clientX: 300, clientY: 200 }] })
+  expect(screen.getByTestId('button-nav-back')).toBeDisabled()
+  fireEvent.touchStart(chart, { touches: [{ clientX: 300, clientY: 200 }, { clientX: 100, clientY: 200 }] })
+  await checkDailyViewCenterDate(router, '2022-08-08T16:30:00.000Z')
+  expect(screen.getByTestId('button-nav-back')).toBeEnabled()
+  // The fingers moving after that don't pan the chart
+  expect(fireEvent.touchMove(chart, { touches: [{ clientX: 400, clientY: 200 }, { clientX: 200, clientY: 200 }] })).toBe(true)
+  fireEvent.touchEnd(chart, { touches: [] })
+  await checkDailyViewCenterDate(router, '2022-08-08T16:30:00.000Z')
+
+  expect(swipeDailyChart(-1000, 0)).toBe(false)
+  await checkDailyViewCenterDate(router, '2022-08-08T17:30:00.000Z')
+  checkDailyViewAtMostRecentData()
+}
+
+/**
  * @param expectedStats The expected text content of each stat widget, by test id
  */
 const checkDailyStats = async (expectedStats: Record<string, string>) => {

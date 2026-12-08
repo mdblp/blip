@@ -55,6 +55,7 @@ import {
   checkDailyViewMobileWarmUpDrawers,
   checkDailyViewMobileZenModeDrawers,
   checkDailyViewMobileStats,
+  checkDailyViewMobileSwipe,
   checkDailyViewPoolBackgroundMobile,
   checkDailyViewXAxisMobile,
   checkDailyViewXAxisMobileTimezoneChange,
@@ -188,6 +189,7 @@ export const testDailyViewChartMobile = async (router: Router) => {
   checkDailyViewXAxisMobileVisibleTicks()
   checkDailyViewPoolBackgroundMobile()
   checkDailyViewAtMostRecentData()
+  await checkDailyViewMobileSwipe(router)
   await checkDailyViewMobileStats(router)
   await checkDailyViewMobileNavigation(router)
   await checkDailyViewMobileCalendarSelection(router)
