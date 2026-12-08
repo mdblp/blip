@@ -118,8 +118,8 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
             <TableHead className={classes.tableHeader}>
               <TableRow>
                 {!isMobile && <TableCell padding="checkbox"></TableCell>}
-                <TableCell>{isMobile ? t('tool') : t('remote-monitoring-tool')}</TableCell>
-                <TableCell sx={isMobile ? { px: 1 } : undefined}>{isMobile ? t('date') : t('activation-date')}</TableCell>
+                <TableCell>{isMobile ? t('remote-monitoring-tool-short-label') : t('remote-monitoring-tool')}</TableCell>
+                <TableCell sx={isMobile ? { px: 1 } : undefined}>{isMobile ? t('activation-date-short-label') : t('activation-date')}</TableCell>
                 <TableCell></TableCell>
               </TableRow>
             </TableHead>
