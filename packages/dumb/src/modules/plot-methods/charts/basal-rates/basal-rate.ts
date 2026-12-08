@@ -180,14 +180,17 @@ function setupBasalEventHandlers(
   options: BasalOptions
 ): void {
   selection.selectAll<SVGGElement, Basal>(`.d3-basal-group`)
-    .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: Basal) {
-      d3.select(this).selectAll('.d3-basal.d3-rect-basal')
-        .attr('opacity', DEFAULT_OPACITY + DEFAULT_OPACITY_DELTA)
-
-      options.onElementHover({
+    .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Basal) {
+      // false when nothing is opened (e.g. emulated mouseover on touch screens), so the element is not highlighted
+      const isOpened = options.onElementHover({
         data: d,
-        rect: getTooltipContainer(this)
+        rect: getTooltipContainer(this),
+        eventType: event.type
       })
+      if (isOpened !== false) {
+        d3.select(this).selectAll('.d3-basal.d3-rect-basal')
+          .attr('opacity', DEFAULT_OPACITY + DEFAULT_OPACITY_DELTA)
+      }
     })
     .on('mouseout', function (this: SVGGElement, _event: MouseEvent, d: Basal) {
       d3.select(this).selectAll('.d3-basal.d3-rect-basal')

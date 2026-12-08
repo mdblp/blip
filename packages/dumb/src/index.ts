@@ -65,6 +65,7 @@ export {
 
 // Drawers
 export { AlarmEventDrawer } from './components/daily-drawers/alarm-event-drawer/alarm-event-drawer'
+export { BasalDrawer } from './components/daily-drawers/basal-drawer/basal-drawer'
 export { BolusDrawer } from './components/daily-drawers/bolus-drawer/bolus-drawer'
 export { EatingShortlyDrawer } from './components/daily-drawers/eating-shortly-drawer/eating-shortly-drawer'
 export { EventsSuperpositionDrawer } from './components/daily-drawers/events-superposition-drawer/events-superposition-drawer'

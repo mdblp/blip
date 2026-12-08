@@ -19,6 +19,7 @@ import bows from 'bows'
 import {
   AlarmEventDrawer,
   AlarmEventTooltip,
+  BasalDrawer,
   BasalTooltip,
   BloodGlucoseTooltip,
   BolusDrawer,
@@ -687,7 +688,7 @@ class Daily extends React.Component {
   }
 
   handleBasalHover = (datum) => {
-    this.openTooltip('daily-basal', BasalTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    return this.openTooltipOrDrawer('daily-basal', BasalTooltip, BasalDrawer, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleBolusHover = (datum) => {

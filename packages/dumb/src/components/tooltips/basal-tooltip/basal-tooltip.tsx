@@ -25,46 +25,34 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { Basal, BasalDeliveryType } from 'medical-domain'
-import moment from 'moment-timezone'
+import { Basal } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
-import { useTranslation } from 'react-i18next'
 import { DailyTooltipProps } from '../../../models/daily-tooltip-props.model'
 import colors from '../../../styles/colors.css'
 import commonStyles from '../../../styles/tooltip-common.css'
+import { getBasalInfo, isBasalLoopModeOn } from '../../../utils/basal/basal.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { TooltipLine } from '../common/tooltip-line/tooltip-line'
 import { DEFAULT_TOOLTIP_OFFSET, Tooltip } from '../common/tooltip/tooltip'
 
 export const BasalTooltip: FunctionComponent<DailyTooltipProps<Basal>> = (props) => {
   const { datum: basal, position, side, timePrefs } = props
-  const { t } = useTranslation('main')
 
-  const endTime = moment.tz(basal.epochEnd, basal.timezone).format(t('h:mm a'))
-  const rateValue = Number(basal.rate).toFixed(2)
+  const { title, lines } = getBasalInfo(basal)
 
-  const isTemp = basal.deliveryType === BasalDeliveryType.Temporary
-  const isLoopModeOn = basal.deliveryType === BasalDeliveryType.Automated
-  const loopModeLabel = isLoopModeOn ? t('wheel-label-on') : t('wheel-label-off')
-
-  const backgroundColor = isLoopModeOn ? colors.blueBackground : colors.greyBackground
+  const backgroundColor = isBasalLoopModeOn(basal) ? colors.blueBackground : colors.greyBackground
 
   return (
     <Tooltip
       position={position}
       side={side}
       backgroundColor={backgroundColor}
-      title={t('basal-rate')}
+      title={title}
       dateTitle={getDateTitleForBaseDatum(basal, timePrefs)}
       offset={DEFAULT_TOOLTIP_OFFSET}
       content={
         <div className={commonStyles.containerFlexLarge}>
-          <TooltipLine label={t('end-time')} value={endTime} />
-          {isTemp
-            ? <TooltipLine label={t('temp-basal')} />
-            : <TooltipLine label={t('Loop mode status')} value={loopModeLabel} />
-          }
-          <TooltipLine label={t('Delivered')} value={rateValue} units={t('basal-rate-unit')} isBold />
+          {lines.map((line) => <TooltipLine key={line.label} {...line} />)}
         </div>
       }
     />
