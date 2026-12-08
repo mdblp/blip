@@ -54,6 +54,7 @@ import {
   checkDailyViewMobileIobDrawer,
   checkDailyViewMobileNavigation,
   checkDailyViewMobileNightModeDrawer,
+  checkDailyViewMobileNote,
   checkDailyViewMobileParameterDrawer,
   checkDailyViewMobilePhysicalActivityDrawers,
   checkDailyViewMobileRescueCarbsDrawers,
@@ -219,6 +220,7 @@ export const testDailyViewMobileDrawers = async () => {
   await checkDailyViewMobileIobDrawer()
   await checkDailyViewMobileBasalDrawers()
   await checkDailyViewMobileEventsSuperpositionDrawer()
+  await checkDailyViewMobileNote()
 }
 
 export const testDailyViewXAxisMobileTimezoneChange = async () => {

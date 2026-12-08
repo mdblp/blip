@@ -516,6 +516,20 @@ export const checkDailyViewMobileBasalDrawers = async () => {
   await checkDailyViewMobileDrawer(`basal_group_${BASAL_TEMP_ID}`, 'Basal rate6:32 pmEnd time6:32 pmTemp basalDelivered0.30 U/h')
 }
 
+export const checkDailyViewMobileNote = async () => {
+  const note = await screen.findByTestId(`note_group_${NOTE_ID}`, {}, { timeout: 3000 })
+  // A tap opens the note dialog only: no tooltip on mouseover or click
+  await userEvent.hover(note)
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+
+  fireEvent.click(note)
+  const dialog = await screen.findByTestId('view-note-dialog')
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+
+  await userEvent.click(within(dialog).getByTestId('close-button'))
+  expect(screen.queryByTestId('view-note-dialog')).not.toBeInTheDocument()
+}
+
 export const checkDailyViewMobileTimeChangeDrawers = async () => {
   await checkDailyViewMobileDrawer(`timechange_${PARIS_TIMEZONE}_${PARIS_TIMEZONE}`, 'Time Change2:59 amPrevious time2:00 amNew time2:59 am')
   await checkDailyViewMobileDrawer(`timechange_${PARIS_TIMEZONE}_${DUBLIN_TIMEZONE}`, 'Timezone Change10:30 pmPrevious time11:30 pmEurope/ParisNew time10:30 pmEurope/Dublin')

@@ -741,6 +741,10 @@ class Daily extends React.Component {
   }
 
   handleNoteHover = (datum) => {
+    // On touch screens, a tap opens the note modal: no tooltip behind it
+    if (this.shouldOpenDrawer()) {
+      return
+    }
     this.openTooltip('daily-note', NoteTooltip, datum, {})
   }
 
