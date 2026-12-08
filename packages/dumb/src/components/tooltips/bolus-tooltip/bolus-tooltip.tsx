@@ -26,7 +26,7 @@
  */
 
 import { type Bolus, type Wizard } from 'medical-domain'
-import React, { FC, Fragment } from 'react'
+import React, { type FC, Fragment } from 'react'
 import { DailyTooltipProps } from '../../../models/daily-tooltip-props.model'
 import { BolusType } from '../../../models/enums/bolus-type.enum'
 import colors from '../../../styles/colors.css'
