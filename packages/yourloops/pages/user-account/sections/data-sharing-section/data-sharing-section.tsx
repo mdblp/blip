@@ -51,12 +51,12 @@ export const DataSharingSection: FC = () => {
     <>
       <CardHeader
         title={t('data-sharing')}
-        sx={isMobile ? { px: 1, pt: 0, pb: 1 } : undefined}
+        sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
         data-testid="data-sharing-title"
       />
 
-      <CardContent sx={isMobile ? { px: 1, py: 0 } : undefined}>
-        <Typography variant="h6" sx={{ marginBottom: isMobile ? 0 : 2 }}>{t('remote-monitoring-tools')}</Typography>
+      <CardContent sx={isMobile ? { px: 2, py: 0 } : undefined}>
+        <Typography variant="h6" sx={{ marginBottom: isMobile ? 1 : 2 }}>{t('remote-monitoring-tools')}</Typography>
 
         {refreshInProgress
           ? <SpinningLoader className="centered-spinning-loader" />

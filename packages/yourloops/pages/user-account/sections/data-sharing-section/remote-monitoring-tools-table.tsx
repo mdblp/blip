@@ -41,6 +41,7 @@ import Typography from '@mui/material/Typography'
 import Box from '@mui/material/Box'
 import { RevokeConsentDialog } from './revoke-consent-dialog'
 import { formatDate } from 'dumb'
+import moment from 'moment-timezone'
 import { RemoteMonitoringAvatar } from '../../remote-monitoring-avatar'
 import { useDataSharingHook } from './data-sharing.hook'
 import { useTheme } from '@mui/material/styles'
@@ -82,7 +83,7 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
       return t('N/A')
     }
 
-    return formatDate(date)
+    return isMobile ? moment.utc(date).format('DD/MM/YY') : formatDate(date)
   }
 
   const onClickRevoke = (consent: ExternalConsent) => {
@@ -108,17 +109,16 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
         >{t('remote-monitoring-description')}</Typography>
       </Box>
 
-      <Card variant="outlined" sx={isMobile ? { border: 0 } : undefined} data-testid="remote-monitoring-tools-table">
+      <Card variant="outlined" data-testid="remote-monitoring-tools-table">
         <TableContainer>
           <Table
             data-testid="remote-monitoring-tools-table"
-            aria-label={t('aria-table-remote-monitoring-tools')}
-          >
+            aria-label={t('aria-table-remote-monitoring-tools')}          >
             <TableHead className={classes.tableHeader}>
               <TableRow>
                 {!isMobile && <TableCell padding="checkbox"></TableCell>}
                 <TableCell>{isMobile ? t('tool') : t('remote-monitoring-tool')}</TableCell>
-                <TableCell>{isMobile ? t('date') : t('activation-date')}</TableCell>
+                <TableCell sx={isMobile ? { px: 1 } : undefined}>{isMobile ? t('date') : t('activation-date')}</TableCell>
                 <TableCell></TableCell>
               </TableRow>
             </TableHead>
@@ -137,16 +137,17 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
                     }
                     <TableCell>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        {isMobile && <RemoteMonitoringAvatar partnerName={consent.partnerName} />}
+                        {isMobile && <RemoteMonitoringAvatar partnerName={consent.partnerName} size={24} />}
                         <span className={classes.toolName}>
                           {getRemoteMonitoringToolLabel(consent.partnerName)}
                         </span>
                       </Box>
                     </TableCell>
-                    <TableCell>{getFormattedDate(consent.consentDate)}</TableCell>
+                    <TableCell sx={isMobile ? { px: 1 } : undefined}>{getFormattedDate(consent.consentDate)}</TableCell>
                     <TableCell align="right" sx={{ py: 0 }}>
                       <Button
                         variant="outlined"
+                        sx={isMobile ? { whiteSpace: 'nowrap', px: 1.5 } : undefined}
                         onClick={() => onClickRevoke(consent)}
                         data-testid="revoke-consent-button"
                       >
