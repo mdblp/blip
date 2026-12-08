@@ -516,6 +516,11 @@ export const checkDailyViewMobileBasalDrawers = async () => {
   await checkDailyViewMobileDrawer(`basal_group_${BASAL_TEMP_ID}`, 'Basal rate6:32 pmEnd time6:32 pmTemp basalDelivered0.30 U/h')
 }
 
+export const checkDailyViewMobileTimeChangeDrawers = async () => {
+  await checkDailyViewMobileDrawer(`timechange_${PARIS_TIMEZONE}_${PARIS_TIMEZONE}`, 'Time Change2:59 amPrevious time2:00 amNew time2:59 am')
+  await checkDailyViewMobileDrawer(`timechange_${PARIS_TIMEZONE}_${DUBLIN_TIMEZONE}`, 'Timezone Change10:30 pmPrevious time11:30 pmEurope/ParisNew time10:30 pmEurope/Dublin')
+}
+
 export const checkDailyViewMobileIobDrawer = async () => {
   await checkDailyViewMobileDrawer(`iob_group_${IOB_ID}`, 'Active insulin5:30 pmInsulin on board (IOB)Insulin25.00 U')
 }

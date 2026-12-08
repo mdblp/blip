@@ -156,10 +156,11 @@ export const plotTimeZoneChange = (
 
       // Step 4: Set up event handlers
       timeChangeGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: TimeZoneChange) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: TimeZoneChange) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

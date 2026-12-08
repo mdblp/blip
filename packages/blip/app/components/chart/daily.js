@@ -44,6 +44,7 @@ import {
   RescueCarbsTooltip,
   ReservoirChangeDrawer,
   ReservoirTooltip,
+  TimeChangeDrawer,
   TimeChangeTooltip,
   WarmUpDrawer,
   WarmUpTooltip,
@@ -754,7 +755,7 @@ class Daily extends React.Component {
   }
 
   handleTimeChangeHover = (datum) => {
-    this.openTooltip('daily-time-change', TimeChangeTooltip, datum, {})
+    return this.openTooltipOrDrawer('daily-time-change', TimeChangeTooltip, TimeChangeDrawer, datum, {})
   }
 
   handleZenModeHover = (datum) => {

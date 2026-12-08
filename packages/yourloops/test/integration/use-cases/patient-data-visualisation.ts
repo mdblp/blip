@@ -58,6 +58,7 @@ import {
   checkDailyViewMobilePhysicalActivityDrawers,
   checkDailyViewMobileRescueCarbsDrawers,
   checkDailyViewMobileReservoirChangeDrawer,
+  checkDailyViewMobileTimeChangeDrawers,
   checkDailyViewMobileWarmUpDrawers,
   checkDailyViewMobileZenModeDrawers,
   checkDailyViewMobileStats,
@@ -223,6 +224,7 @@ export const testDailyViewMobileDrawers = async () => {
 export const testDailyViewXAxisMobileTimezoneChange = async () => {
   await checkDailyViewChartMobileLayout()
   checkDailyViewXAxisMobileTimezoneChange()
+  await checkDailyViewMobileTimeChangeDrawers()
 }
 
 export const testDailyViewChartsDblg2 = () => {
