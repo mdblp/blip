@@ -33,7 +33,7 @@ import { type PlotFunction } from '../../../../models/plot-methods/plot-function
 import { type PlotOptions } from '../../../../models/plot-methods/plot-options.model'
 import { type PlotSelection } from '../../../../models/plot-methods/plot-selection.model'
 import { type Pool } from '../../../../models/plot-methods/pool.model'
-import { getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
+import { bindElementHoverOrTap } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 
 // ID generator for consistent element identification
@@ -179,19 +179,10 @@ function setupBasalEventHandlers(
   selection: PlotSelection<Basal>,
   options: BasalOptions
 ): void {
-  selection.selectAll<SVGGElement, Basal>(`.d3-basal-group`)
-    .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Basal) {
-      // false when nothing is opened (e.g. emulated mouseover on touch screens), so the element is not highlighted
-      const isOpened = options.onElementHover({
-        data: d,
-        rect: getTooltipContainer(this),
-        eventType: event.type
-      })
-      if (isOpened !== false) {
-        d3.select(this).selectAll('.d3-basal.d3-rect-basal')
-          .attr('opacity', DEFAULT_OPACITY + DEFAULT_OPACITY_DELTA)
-      }
-    })
+  bindElementHoverOrTap(selection.selectAll<SVGGElement, Basal>(`.d3-basal-group`), options.onElementHover, (element) => {
+    d3.select(element).selectAll('.d3-basal.d3-rect-basal')
+      .attr('opacity', DEFAULT_OPACITY + DEFAULT_OPACITY_DELTA)
+  })
     .on('mouseout', function (this: SVGGElement, _event: MouseEvent, d: Basal) {
       d3.select(this).selectAll('.d3-basal.d3-rect-basal')
         .attr('opacity', getMouseOutOpacity(d))

@@ -39,7 +39,7 @@ import {
   drawCircle,
   drawText,
   drawZoneRectangle,
-  getTooltipContainer,
+  bindElementHoverOrTap,
   xPos
 } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
@@ -172,14 +172,7 @@ export const plotZenMode = (
       )
 
       // Step 4: Set up event handlers
-      zenModeGroup
-        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: ZenMode) {
-          options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this),
-            eventType: event.type
-          })
-        })
+      bindElementHoverOrTap(zenModeGroup, options.onElementHover)
         .on('mouseout', function (this: SVGGElement) {
           options.onElementOut()
         })

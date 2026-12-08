@@ -37,7 +37,7 @@ import { type PlotOptions } from '../../../../models/plot-methods/plot-options.m
 import { type PlotSelection } from '../../../../models/plot-methods/plot-selection.model'
 import { type Pool } from '../../../../models/plot-methods/pool.model'
 import { getBolusType, getMaxProgrammedBolusAmount, isBolusWithDelivered, isBolusWithUndelivered } from '../../../../utils/bolus/bolus.util'
-import { drawVerticalRectangle, getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
+import { drawVerticalRectangle, bindElementHoverOrTap } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 
 // ID generator for consistent element identification
@@ -279,18 +279,7 @@ export const plotBolus = (
       const highlight = pool.highlight('.d3-wizard-group, .d3-bolus-group')
 
       // Step 6: Set up event handlers
-      bolusGroup
-        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Bolus) {
-          // false when nothing is opened (e.g. emulated mouseover on touch screens), so the element is not highlighted
-          const isOpened = options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this),
-            eventType: event.type
-          })
-          if (isOpened !== false) {
-            highlight.on(d3.select(this))
-          }
-        })
+      bindElementHoverOrTap(bolusGroup, options.onElementHover, (element) => highlight.on(d3.select(element)))
         .on('mouseout', function (this: SVGGElement) {
           highlight.off()
           options.onElementOut()

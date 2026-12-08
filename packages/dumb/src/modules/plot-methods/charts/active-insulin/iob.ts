@@ -35,7 +35,7 @@ import { type PlotFunction } from '../../../../models/plot-methods/plot-function
 import { type PlotOptions } from '../../../../models/plot-methods/plot-options.model'
 import { type PlotSelection } from '../../../../models/plot-methods/plot-selection.model'
 import { type Pool } from '../../../../models/plot-methods/pool.model'
-import { getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
+import { bindElementHoverOrTap } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 
 
@@ -155,21 +155,12 @@ export const plotIob = (pool: Pool<Iob>, opts: Partial<IobOptions> = {}): IobPlo
       const highlight = pool.highlight(allIobPoints)
 
       // Step 5: Set up event handlers
-      selection.selectAll<SVGCircleElement, Iob>('.d3-iob')
-        .on('mouseover click', function (this: SVGCircleElement, event: MouseEvent, d: Iob) {
-          // false when nothing is opened (e.g. emulated mouseover on touch screens), so the element is not highlighted
-          const isOpened = options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this),
-            eventType: event.type
-          })
-          if (isOpened !== false) {
-            const d3Select = d3.select(this)
-            highlight.on(d3Select)
-            // Increase radius on hover for visual feedback
-            d3Select.attr('r', PLOT_DIMENSIONS.CBG_IOB_RADIUS + PLOT_DIMENSIONS.HOVER_RADIUS_INCREASE)
-          }
-        })
+      bindElementHoverOrTap(selection.selectAll<SVGCircleElement, Iob>('.d3-iob'), options.onElementHover, (element) => {
+        const d3Select = d3.select(element)
+        highlight.on(d3Select)
+        // Increase radius on hover for visual feedback
+        d3Select.attr('r', PLOT_DIMENSIONS.CBG_IOB_RADIUS + PLOT_DIMENSIONS.HOVER_RADIUS_INCREASE)
+      })
         .on('mouseout', function (this: SVGCircleElement) {
           highlight.off()
           // Restore default radius

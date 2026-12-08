@@ -39,7 +39,7 @@ import {
   calculateWidth,
   drawImage,
   drawZoneRectangle,
-  getTooltipContainer,
+  bindElementHoverOrTap,
   xPos
 } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
@@ -165,14 +165,7 @@ export const plotNightMode = (pool: Pool<NightMode>, opts: Partial<NightModeOpti
       )
 
       // Step 4: Set up event handlers
-      nightModeGroup
-        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: NightMode) {
-          options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this),
-            eventType: event.type
-          })
-        })
+      bindElementHoverOrTap(nightModeGroup, options.onElementHover)
         .on('mouseout', function (this: SVGGElement) {
           options.onElementOut()
         })
