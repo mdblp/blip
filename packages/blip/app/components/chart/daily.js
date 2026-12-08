@@ -29,6 +29,7 @@ import {
   EatingShortlyTooltip,
   EventsSuperpositionDrawer,
   EventsSuperpositionPopover,
+  IobDrawer,
   IobTooltip,
   NewNoteTooltip,
   NightModeDrawer,
@@ -710,7 +711,7 @@ class Daily extends React.Component {
   }
 
   handleIobHover = (datum) => {
-    this.openTooltip('daily-iob', IobTooltip, datum, {})
+    return this.openTooltipOrDrawer('daily-iob', IobTooltip, IobDrawer, datum, {})
   }
 
   handleReservoirHover = (datum) => {

@@ -50,6 +50,7 @@ import {
   checkDailyViewMobileDateBeyondMostRecent,
   checkDailyViewMobileEatingShortlyDrawer,
   checkDailyViewMobileEventsSuperpositionDrawer,
+  checkDailyViewMobileIobDrawer,
   checkDailyViewMobileNavigation,
   checkDailyViewMobileNightModeDrawer,
   checkDailyViewMobileParameterDrawer,
@@ -213,6 +214,7 @@ export const testDailyViewMobileDrawers = async () => {
   await checkDailyViewMobileBolusDrawers()
   await checkDailyViewMobileEatingShortlyDrawer()
   await checkDailyViewMobileRescueCarbsDrawers()
+  await checkDailyViewMobileIobDrawer()
   await checkDailyViewMobileEventsSuperpositionDrawer()
 }
 

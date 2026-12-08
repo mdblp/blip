@@ -156,16 +156,19 @@ export const plotIob = (pool: Pool<Iob>, opts: Partial<IobOptions> = {}): IobPlo
 
       // Step 5: Set up event handlers
       selection.selectAll<SVGCircleElement, Iob>('.d3-iob')
-        .on('mouseover', function (this: SVGCircleElement, event: MouseEvent, d: Iob) {
-          const d3Select = d3.select(this)
-          highlight.on(d3Select)
-          // Increase radius on hover for visual feedback
-          d3Select.attr('r', PLOT_DIMENSIONS.CBG_IOB_RADIUS + PLOT_DIMENSIONS.HOVER_RADIUS_INCREASE)
-
-          options.onElementHover({
+        .on('mouseover click', function (this: SVGCircleElement, event: MouseEvent, d: Iob) {
+          // false when nothing is opened (e.g. emulated mouseover on touch screens), so the element is not highlighted
+          const isOpened = options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
+          if (isOpened !== false) {
+            const d3Select = d3.select(this)
+            highlight.on(d3Select)
+            // Increase radius on hover for visual feedback
+            d3Select.attr('r', PLOT_DIMENSIONS.CBG_IOB_RADIUS + PLOT_DIMENSIONS.HOVER_RADIUS_INCREASE)
+          }
         })
         .on('mouseout', function (this: SVGCircleElement) {
           highlight.off()

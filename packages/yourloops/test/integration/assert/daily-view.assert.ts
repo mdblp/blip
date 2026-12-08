@@ -510,6 +510,10 @@ export const checkDailyViewMobileEatingShortlyDrawer = async () => {
   await checkDailyViewMobileDrawer(`eatingShortly_group_${EATING_SHORTLY_EVENT_ID}`, 'Meal5:30 pmMeal without carb counting')
 }
 
+export const checkDailyViewMobileIobDrawer = async () => {
+  await checkDailyViewMobileDrawer(`iob_group_${IOB_ID}`, 'Active insulin5:30 pmInsulin on board (IOB)Insulin25.00 U')
+}
+
 export const checkDailyViewMobileRescueCarbsDrawers = async () => {
   await checkDailyViewMobileDrawer(`carb_group_${CARB_ID}`, 'Rescue carbs2:00 pmRecommended16 gConfirmed15 g')
 }
