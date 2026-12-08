@@ -56,7 +56,7 @@ export const DataSharingSection: FC = () => {
       />
 
       <CardContent sx={isMobile ? { px: 2, py: 0 } : undefined}>
-        <Typography variant="h6" sx={{ marginBottom: isMobile ? 1 : 2 }}>{t('remote-monitoring-tools')}</Typography>
+        <Typography variant="h6" sx={{ marginBottom: 2 }}>{t('remote-monitoring-tools')}</Typography>
 
         {refreshInProgress
           ? <SpinningLoader className="centered-spinning-loader" />

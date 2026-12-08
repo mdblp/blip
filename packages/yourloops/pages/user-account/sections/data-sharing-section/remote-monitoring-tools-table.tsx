@@ -113,7 +113,8 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
         <TableContainer>
           <Table
             data-testid="remote-monitoring-tools-table"
-            aria-label={t('aria-table-remote-monitoring-tools')}          >
+            aria-label={t('aria-table-remote-monitoring-tools')}
+          >
             <TableHead className={classes.tableHeader}>
               <TableRow>
                 {!isMobile && <TableCell padding="checkbox"></TableCell>}
