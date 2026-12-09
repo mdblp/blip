@@ -97,6 +97,7 @@ const contentSecurityPolicy = {
   baseUri: ["'none'"],
   formAction: ["'none'"],
   defaultSrc: ["'none'"],
+  manifestSrc: ["'self'"],
   // remove unsafe-inline and unsafe-eval when pdfkit will be replaced by a more secure library
   // eslint-disable-next-line quotes
   scriptSrc: ["'strict-dynamic'", "'nonce-${nonce}'", "'unsafe-inline'", "'unsafe-eval'", "http:", "https:"],

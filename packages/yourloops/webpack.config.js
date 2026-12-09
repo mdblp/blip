@@ -156,7 +156,7 @@ for (const branding of brandings) {
   })
 }
 plugins.push(
-  new CopyWebpackPlugin({ patterns: [...patterns, { from: '../../branding/palette.css', to: 'palette.css' },  { from: '../../branding/palette.css', to: 'palette.[contenthash].css' }] })
+  new CopyWebpackPlugin({ patterns: [...patterns, { from: '../../branding/palette.css', to: 'palette.css' },  { from: '../../branding/palette.css', to: 'palette.[contenthash].css' }, { from: '../../branding/mobile', to: '[name][ext]' }] })
 )
 
 /** @type {webpack.Configuration & { devServer: { [index: string]: any; }}} */
