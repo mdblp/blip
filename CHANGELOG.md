@@ -4,6 +4,7 @@ It is based on Tidepool Blip 1.27.
 
 ## 3.12.0-beta - 2026-10-23
 ### Changed
+- YLP-4027 User Account Content for mobile
 - YLP-4155 Update Daily Y axis to use guidelines + chips
 - YLP-4207 ESM is configured by default
 - YLP-4221 Remove the ability for a caregiver to switch to a HCP account

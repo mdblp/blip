@@ -32,10 +32,11 @@ import Avatar from '@mui/material/Avatar'
 
 interface ConsentAvatarProps {
   partnerName: PartnerName,
+  size?: number
 }
 
 export const RemoteMonitoringAvatar: FC<ConsentAvatarProps> = (props) => {
-  const { partnerName } = props
+  const { partnerName, size } = props
   const { getRemoteMonitoringToolLogo, getRemoteMonitoringToolLabel } = useDataSharingHook()
 
   return (
@@ -43,6 +44,7 @@ export const RemoteMonitoringAvatar: FC<ConsentAvatarProps> = (props) => {
       variant="square"
       src={getRemoteMonitoringToolLogo(partnerName)}
       alt={getRemoteMonitoringToolLabel(partnerName)}
+      sx={size ? { width: size, height: size } : undefined}
     />
   )
 }
