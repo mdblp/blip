@@ -346,7 +346,6 @@ export const PatientData: FunctionComponent<PatientDataProps> = ({ patient }: Pa
                              element={<AlertsSection patient={patient} />} />
                     </Route>
                   }
-                  <Route path="/" element={<Navigate to={AppUserRoute.Dashboard} replace />} />
                   <Route path="*" element={<Navigate to={AppUserRoute.NotFound} replace />} />
                 </Routes>
                 {showPdfDialog &&
