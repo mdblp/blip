@@ -84,7 +84,7 @@ const Auth0ProviderWithNavigate: FC<{ children: ReactNode }> = ({ children }) =>
 }
 
 export const Yourloops: FC = () => (
-  <BrowserRouter useTransitions={false}>
+  <BrowserRouter>
     <Auth0ProviderWithNavigate>
       <MetricsLocationListener />
       <LocalizationProvider dateAdapter={AdapterMoment}>
