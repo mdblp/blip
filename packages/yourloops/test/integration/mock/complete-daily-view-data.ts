@@ -95,6 +95,7 @@ import {
   BASAL_TIME_CHANGE_INITAL_TIME_ID,
   BASAL_TIME_CHANGE_NEW_TIME_ID,
   CBG_ID,
+  CORRECTION_BOLUS_ID,
   CONFIDENTIAL_MODE_ID,
   Data,
   DUBLIN_TIMEZONE,
@@ -1286,6 +1287,23 @@ export const getCompleteDailyViewData = (deviceName: DeviceSystem = DeviceSystem
           "prescriptor": Prescriptor.Manual,
           "wizard": null,
           "expectedNormal": 5.05,
+          "isoWeekday": WeekDays.Sunday
+        },
+        {
+          "epoch": 1659975300000,
+          "displayOffset": -120,
+          "normalTime": "2022-08-08T16:15:00.000Z",
+          "timezone": "Europe/Paris",
+          "guessedTimezone": false,
+          "id": CORRECTION_BOLUS_ID,
+          "type": DatumType.Bolus,
+          "source": Source.Diabeloop,
+          "subType": BolusSubtype.Normal,
+          "normal": 1.54,
+          "prescriptor": Prescriptor.Auto,
+          "insulinOnBoard": 5.63,
+          "wizard": null,
+          "expectedNormal": 1.54,
           "isoWeekday": WeekDays.Sunday
         }
       ],

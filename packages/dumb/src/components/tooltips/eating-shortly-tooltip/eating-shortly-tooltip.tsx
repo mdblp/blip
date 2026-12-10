@@ -27,29 +27,30 @@
 
 import { EatingShortlyEvent } from 'medical-domain'
 import React, { FC } from 'react'
-import { useTranslation } from 'react-i18next'
 import { DailyTooltipProps } from '../../../models/daily-tooltip-props.model'
 import colors from '../../../styles/colors.css'
 import commonStyles from '../../../styles/tooltip-common.css'
+import { getEatingShortlyInfo } from '../../../utils/eating-shortly/eating-shortly.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { TooltipLine } from '../common/tooltip-line/tooltip-line'
 import { DEFAULT_TOOLTIP_OFFSET, Tooltip } from '../common/tooltip/tooltip'
 
 export const EatingShortlyTooltip: FC<DailyTooltipProps<EatingShortlyEvent>> = (props) => {
   const { datum: eatingShortly, position, side, timePrefs } = props
-  const { t } = useTranslation('main')
+
+  const { title, lines } = getEatingShortlyInfo()
 
   return (
     <Tooltip
       dateTitle={getDateTitleForBaseDatum(eatingShortly, timePrefs)}
-      title={t('Meal Bolus')}
+      title={title}
       backgroundColor={colors.greenBackground}
       position={position}
       side={side}
       offset={DEFAULT_TOOLTIP_OFFSET}
       content={
         <div className={commonStyles.containerFlex}>
-          <TooltipLine label={t('meal-without-carb-counting')} />
+          {lines.map((line) => <TooltipLine key={line.label} {...line} />)}
         </div>
       }
     />

@@ -173,10 +173,11 @@ export const plotZenMode = (
 
       // Step 4: Set up event handlers
       zenModeGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: ZenMode) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: ZenMode) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

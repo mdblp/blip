@@ -173,10 +173,11 @@ export const plotPhysicalActivity = (
 
       // Step 5: Set up event handlers
       physicalActivityGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: PhysicalActivity) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: PhysicalActivity) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

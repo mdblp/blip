@@ -21,9 +21,11 @@ import {
   AlarmEventTooltip,
   BasalTooltip,
   BloodGlucoseTooltip,
+  BolusDrawer,
   BolusTooltip,
   ChartFooter,
   ConfidentialTooltip,
+  EatingShortlyDrawer,
   EatingShortlyTooltip,
   EventsSuperpositionDrawer,
   EventsSuperpositionPopover,
@@ -36,6 +38,7 @@ import {
   ParameterTooltip,
   PhysicalActivityDrawer,
   PhysicalTooltip,
+  RescueCarbsDrawer,
   RescueCarbsTooltip,
   ReservoirChangeDrawer,
   ReservoirTooltip,
@@ -665,12 +668,21 @@ class Daily extends React.Component {
     this.setState({ tooltip })
   }
 
+  // On touch screens, mouseover is emulated by the browser at the last touch position, and can be fired without a tap
+  // (e.g. when the content under that position changes after a pan or when closing a drawer): only a click opens a drawer
+  // Returns whether a tooltip or a drawer was opened
   openTooltipOrDrawer = (metricName, TooltipComponent, DrawerComponent, datum, props) => {
+    const isClick = datum.eventType === 'click'
     if (this.shouldOpenDrawer()) {
-      this.openDrawer(metricName, DrawerComponent, datum, props)
-      return
+      if (isClick) {
+        this.openDrawer(metricName, DrawerComponent, datum, props)
+      }
+      return isClick
     }
-    this.openTooltip(metricName, TooltipComponent, datum, props)
+    if (!isClick) {
+      this.openTooltip(metricName, TooltipComponent, datum, props)
+    }
+    return !isClick
   }
 
   handleBasalHover = (datum) => {
@@ -678,7 +690,7 @@ class Daily extends React.Component {
   }
 
   handleBolusHover = (datum) => {
-    this.openTooltip('daily-bolus', BolusTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    return this.openTooltipOrDrawer('daily-bolus', BolusTooltip, BolusDrawer, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleSMBGHover = (datum) => {
@@ -690,11 +702,11 @@ class Daily extends React.Component {
   }
 
   handleCarbHover = (datum) => {
-    this.openTooltip('daily-carb', RescueCarbsTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-carb', RescueCarbsTooltip, RescueCarbsDrawer, datum, {})
   }
 
   handleEatingShortlyHover = (datum) => {
-    this.openTooltip('daily-eating-shortly', EatingShortlyTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-eating-shortly', EatingShortlyTooltip, EatingShortlyDrawer, datum, {})
   }
 
   handleIobHover = (datum) => {
