@@ -85,10 +85,11 @@ function TeamMonitoringAlertsConfiguration(props: TeamMonitoringAlertsConfigurat
 
   return (
     <div className={commonTeamClasses.root} data-testid="team-monitoring-alerts-configuration">
-      <div className={commonTeamClasses.categoryHeader}>
+      <div className={commonTeamClasses.categoryHeader} style={isMobile ? { marginBottom: 0 } : undefined}>
         <CardHeader
           title={t('monitoring-alerts-configuration')}
           data-testid="monitoring-alert-configuration-section"
+          sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
         />
       </div>
       <Box sx={{ paddingX: isMobile ? 2 : 3 }}>

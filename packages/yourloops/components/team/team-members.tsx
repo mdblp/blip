@@ -144,8 +144,11 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
           className={commonTeamClasses.categoryHeader}
           style={stackHeader ? { flexDirection: 'column', alignItems: 'stretch' } : undefined}
         >
-          <CardHeader title={t('members')} />
-          <Box sx={isMobile ? { paddingX: 2, gap: 1 } : { paddingRight: 2 }}>
+          <CardHeader
+            title={t('members')}
+            sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
+          />
+          <Box sx={isMobile ? { paddingX: 2, gap: 1, '& > button': { flex: 1 } } : { paddingRight: 2 }}>
             <LeaveTeamButton team={team} />
             {isUserAdmin &&
               <Button
