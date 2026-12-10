@@ -40,12 +40,16 @@ import TextField from '@mui/material/TextField'
 import { userAccountFormCommonClasses } from '../css-classes'
 import ConfirmDialog from '../../../components/dialogs/confirm-dialog'
 import { ChangeEmailModal } from '../modals/change-email-modal'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 export const SecurityForm: FC = () => {
   const { t } = useTranslation('yourloops')
   const { user } = useAuth()
   const alert = useAlert()
   const { classes } = userAccountFormCommonClasses()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const [showUpdatePasswordDialog, setShowUpdatePasswordDialog] = React.useState<boolean>(false)
   const [showChangeEmailModal, setShowChangeEmailModal] = React.useState<boolean>(false)
 
@@ -66,7 +70,7 @@ export const SecurityForm: FC = () => {
   return (
     <>
       <Divider variant="middle" sx={{ marginY: 3 }} />
-      <Box sx={{ marginY: 2 }}>
+      <Box sx={{ mt: 2, mb: isMobile ? 0 : 2 }}>
         <Typography variant="h6" sx={{ marginBottom: 2 }}>{t('security')}</Typography>
         <Box className={classes.inputContainer}>
           <TextField
@@ -82,11 +86,12 @@ export const SecurityForm: FC = () => {
           <Box
             sx={{
               display: "flex",
-              marginTop: 2
+              marginTop: 2,
+              gap: isMobile ? 2 : 0
             }}>
             <Button
               data-testid="change-email-button"
-              sx={{ marginRight: 2 }}
+              sx={isMobile ? { flex: 1, borderRadius: 4 } : { marginRight: 2 }}
               variant="outlined"
               color="primary"
               disableElevation
@@ -97,6 +102,7 @@ export const SecurityForm: FC = () => {
               {t('button-change-email')}
             </Button>
             <Button
+              sx={isMobile ? { flex: 1, borderRadius: 4 } : undefined}
               variant="outlined"
               color="primary"
               disableElevation

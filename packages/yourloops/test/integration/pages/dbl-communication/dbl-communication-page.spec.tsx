@@ -95,9 +95,9 @@ describe('DBL Communication Page', () => {
       // Check that acknowledgment was registered
       expect(registerDblCommunicationAckSpy).toHaveBeenCalledWith(newDblCommunication.id)
 
-      // Check redirection to home
+      // Check redirection to /dashboard page for a patient
       await waitFor(() => {
-        expect(router.state.location.pathname).toEqual('/')
+        expect(router.state.location.pathname).toEqual('/dashboard')
       })
     })
   })

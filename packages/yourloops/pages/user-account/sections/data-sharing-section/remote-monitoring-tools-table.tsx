@@ -41,8 +41,11 @@ import Typography from '@mui/material/Typography'
 import Box from '@mui/material/Box'
 import { RevokeConsentDialog } from './revoke-consent-dialog'
 import { formatDate } from 'dumb'
+import moment from 'moment-timezone'
 import { RemoteMonitoringAvatar } from '../../remote-monitoring-avatar'
 import { useDataSharingHook } from './data-sharing.hook'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface RemoteMonitoringToolsTableProps {
   consents: ExternalConsent[]
@@ -68,6 +71,8 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
   const { consents, patientId, refresh } = props
   const { t } = useTranslation()
   const { classes } = useStyles()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { getRemoteMonitoringToolLabel } = useDataSharingHook()
 
   const [consentToRevoke, setConsentToRevoke] = React.useState<ExternalConsent>(null)
@@ -78,7 +83,7 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
       return t('N/A')
     }
 
-    return formatDate(date)
+    return isMobile ? moment.utc(date).format('DD/MM/YY') : formatDate(date)
   }
 
   const onClickRevoke = (consent: ExternalConsent) => {
@@ -97,7 +102,7 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
 
   return (
     <>
-      <Box sx={{ my: 3 }}>
+      <Box sx={isMobile ? { mt: 1, mb: 2 } : { my: 3 }}>
         <Typography
           variant="body1"
           data-testid="remote-monitoring-tools-description"
@@ -112,9 +117,9 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
           >
             <TableHead className={classes.tableHeader}>
               <TableRow>
-                <TableCell padding="checkbox"></TableCell>
-                <TableCell>{t('remote-monitoring-tool')}</TableCell>
-                <TableCell>{t('activation-date')}</TableCell>
+                {!isMobile && <TableCell padding="checkbox"></TableCell>}
+                <TableCell>{isMobile ? t('remote-monitoring-tool-short-label') : t('remote-monitoring-tool')}</TableCell>
+                <TableCell sx={isMobile ? { px: 1 } : undefined}>{isMobile ? t('activation-date-short-label') : t('activation-date')}</TableCell>
                 <TableCell></TableCell>
               </TableRow>
             </TableHead>
@@ -126,18 +131,24 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
                     className={classes.hideLastBorder}
                     data-testid={`monitoring-tool-row-${consent.partnerName}`}
                   >
+                    {!isMobile &&
+                      <TableCell>
+                        <RemoteMonitoringAvatar partnerName={consent.partnerName} />
+                      </TableCell>
+                    }
                     <TableCell>
-                      <RemoteMonitoringAvatar partnerName={consent.partnerName} />
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        {isMobile && <RemoteMonitoringAvatar partnerName={consent.partnerName} size={24} />}
+                        <span className={classes.toolName}>
+                          {getRemoteMonitoringToolLabel(consent.partnerName)}
+                        </span>
+                      </Box>
                     </TableCell>
-                    <TableCell>
-                    <span className={classes.toolName}>
-                      {getRemoteMonitoringToolLabel(consent.partnerName)}
-                    </span>
-                    </TableCell>
-                    <TableCell>{getFormattedDate(consent.consentDate)}</TableCell>
+                    <TableCell sx={isMobile ? { px: 1 } : undefined}>{getFormattedDate(consent.consentDate)}</TableCell>
                     <TableCell align="right" sx={{ py: 0 }}>
                       <Button
                         variant="outlined"
+                        sx={isMobile ? { whiteSpace: 'nowrap', px: 1.5 } : undefined}
                         onClick={() => onClickRevoke(consent)}
                         data-testid="revoke-consent-button"
                       >

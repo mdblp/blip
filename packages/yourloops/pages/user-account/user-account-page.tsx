@@ -35,12 +35,16 @@ import { UserAccountSection } from './models/enums/user-account-section.enum'
 import { AccountSection } from './sections/account-section/account-section'
 import { DataSharingSection } from './sections/data-sharing-section/data-sharing-section'
 import Grid from '@mui/material/Grid'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import { UserAccountMenu } from './user-account-menu'
 import { CountryCode } from '../../lib/auth/models/country.model'
 
 export const UserAccountPage: FunctionComponent = () => {
   const { t } = useTranslation('yourloops')
   const { user } = useAuth()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   const shouldDisplayMenu = user.isUserPatient() && user.settings.country === CountryCode.France
 
@@ -64,18 +68,18 @@ export const UserAccountPage: FunctionComponent = () => {
   }
 
   return (
-    <Container maxWidth="xl" sx={{ my: 6 }}>
+    <Container maxWidth="xl" disableGutters={isMobile} sx={{ my: isMobile ? 2 : 6 }}>
       <Grid container spacing={3} sx={{ justifyContent: 'center' }}>
         {shouldDisplayMenu &&
-          <Grid size={3}>
+          <Grid size={{ xs: 12, md: 3 }}>
             <UserAccountMenu
               selectedSection={selectedSection}
               selectSection={selectSection}
             />
           </Grid>
         }
-        <Grid size={9}>
-          <Card variant="outlined" sx={{ px: 2, pt: 2, pb: 4 }} data-testid="user-account-view">
+        <Grid size={{ xs: 12, md: 9 }}>
+          <Card variant="outlined" sx={isMobile ? { border: 0, borderRadius: 0 } : { px: 2, pt: 2, pb: 4 }} data-testid="user-account-view">
             {displaySelectedSection()}
           </Card>
         </Grid>
