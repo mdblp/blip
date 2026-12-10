@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Diabeloop
+ * Copyright (c) 2023-2026, Diabeloop
  *
  * All rights reserved.
  *
@@ -27,6 +27,8 @@
 
 import i18next from 'i18next'
 
+const NUMERIC_STRING_REGEX = /^[+\-−]?\d+(\.\d+)?$/
+
 export const ensureNumeric = (value: number | undefined | null): number => {
   return !value || isNaN(value) ? 0 : value
 }
@@ -43,7 +45,8 @@ export const formatNumberForLang = (decimal: number | string, minimumFractionDig
     maximumFractionDigits: 3
   })
   if (typeof decimal === "string") {
-    if (lang !== 'en') {
+    // Only numeric strings (e.g. "+1.5") are localized, other strings (e.g. times) are kept as is
+    if (lang !== 'en' && NUMERIC_STRING_REGEX.test(decimal)) {
       return decimal.replace(".", ",")
     } else {
       return decimal

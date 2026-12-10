@@ -159,10 +159,11 @@ export const plotWarmUp = (
 
       // Step 4: Set up event handlers
       warmUpGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: WarmUp) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: WarmUp) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

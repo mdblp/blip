@@ -30,6 +30,9 @@ import { Link as LinkRedirect } from 'react-router-dom'
 
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
+import SaveIcon from '@mui/icons-material/Save'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 import { PersonalInfoForm } from './personal-info-form'
 import { PreferencesForm } from './preferences-form'
@@ -41,6 +44,8 @@ export const UserAccountForm: FunctionComponent = () => {
   const { t } = useTranslation('yourloops')
   const { canSave, saving, saveUserAccount } = useUserAccountPageState()
   const { classes } = userAccountFormCommonClasses()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   return (
     <React.Fragment>
@@ -52,11 +57,13 @@ export const UserAccountForm: FunctionComponent = () => {
           justifyContent: "flex-end",
           my: 3
         }}>
-        <LinkRedirect className={classes.cancelLink} to="/">
-          <Button variant="outlined">
-            {t('button-cancel')}
-          </Button>
-        </LinkRedirect>
+        {!isMobile &&
+          <LinkRedirect className={classes.cancelLink} to="/">
+            <Button variant="outlined">
+              {t('button-cancel')}
+            </Button>
+          </LinkRedirect>
+        }
         <Button
           loading={saving}
           data-testid="user-account-save-button"
@@ -64,7 +71,10 @@ export const UserAccountForm: FunctionComponent = () => {
           disabled={!canSave}
           color="primary"
           disableElevation
-          className={classes.button}
+          className={isMobile ? undefined : classes.button}
+          fullWidth={isMobile}
+          startIcon={isMobile ? <SaveIcon /> : undefined}
+          sx={isMobile ? { borderRadius: 4 } : undefined}
           onClick={saveUserAccount}
         >
           {t('button-save')}

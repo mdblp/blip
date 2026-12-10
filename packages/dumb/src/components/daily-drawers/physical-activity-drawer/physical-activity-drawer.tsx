@@ -26,13 +26,13 @@
  */
 
 import DirectionsRunIcon from '@mui/icons-material/DirectionsRun'
-import Avatar from '@mui/material/Avatar'
 import { type PhysicalActivity, type TimePrefs } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
 import colors from '../../../styles/colors.css'
 import { getPhysicalActivityInfo } from '../../../utils/physical-activity/physical-activity.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { DailyDrawer } from '../common/daily-drawer'
+import { DailyDrawerAvatar } from '../common/daily-drawer-avatar'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
 import { DailyDrawerLine } from '../common/daily-drawer-line'
 
@@ -51,9 +51,9 @@ export const PhysicalActivityDrawer: FunctionComponent<PhysicalActivityDrawerPro
     <DailyDrawer onClose={onClose}>
       <DailyDrawerSection
         icon={
-          <Avatar sx={{ bgcolor: colors.physicalActivityBackground, color: 'var(--dark-blue-main)', width: 48, height: 48 }}>
+          <DailyDrawerAvatar backgroundColor={colors.physicalActivityBackground} color="var(--dark-blue-main)">
             <DirectionsRunIcon sx={{ fontSize: 32 }} />
-          </Avatar>
+          </DailyDrawerAvatar>
         }
         title={title}
         dateTitle={getDateTitleForBaseDatum(physicalActivity, timePrefs)}

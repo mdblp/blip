@@ -65,10 +65,13 @@ export {
 
 // Drawers
 export { AlarmEventDrawer } from './components/daily-drawers/alarm-event-drawer/alarm-event-drawer'
+export { BolusDrawer } from './components/daily-drawers/bolus-drawer/bolus-drawer'
+export { EatingShortlyDrawer } from './components/daily-drawers/eating-shortly-drawer/eating-shortly-drawer'
 export { EventsSuperpositionDrawer } from './components/daily-drawers/events-superposition-drawer/events-superposition-drawer'
 export { NightModeDrawer } from './components/daily-drawers/night-mode-drawer/night-mode-drawer'
 export { ParameterDrawer } from './components/daily-drawers/parameter-drawer/parameter-drawer'
 export { PhysicalActivityDrawer } from './components/daily-drawers/physical-activity-drawer/physical-activity-drawer'
+export { RescueCarbsDrawer } from './components/daily-drawers/rescue-carbs-drawer/rescue-carbs-drawer'
 export { ReservoirChangeDrawer } from './components/daily-drawers/reservoir-change-drawer/reservoir-change-drawer'
 export { WarmUpDrawer } from './components/daily-drawers/warm-up-drawer/warm-up-drawer'
 export { ZenModeDrawer } from './components/daily-drawers/zen-mode-drawer/zen-mode-drawer'
