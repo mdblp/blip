@@ -530,6 +530,17 @@ export const checkDailyViewMobileNote = async () => {
   expect(screen.queryByTestId('view-note-dialog')).not.toBeInTheDocument()
 }
 
+export const checkDailyViewMobileConfidentialMode = async () => {
+  const confidentialMode = await screen.findByTestId(`poolBG_confidential_group_${CONFIDENTIAL_MODE_ID}`, {}, { timeout: 3000 })
+  // A tap on a confidential mode zone does nothing: no tooltip on mouseover or click, no drawer
+  await userEvent.hover(confidentialMode)
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+
+  fireEvent.click(confidentialMode)
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+  expect(screen.queryByTestId('daily-drawer')).not.toBeInTheDocument()
+}
+
 export const checkDailyViewMobileTimeChangeDrawers = async () => {
   await checkDailyViewMobileDrawer(`timechange_${PARIS_TIMEZONE}_${PARIS_TIMEZONE}`, 'Time Change2:59 amPrevious time2:00 amNew time2:59 am')
   await checkDailyViewMobileDrawer(`timechange_${PARIS_TIMEZONE}_${DUBLIN_TIMEZONE}`, 'Timezone Change10:30 pmPrevious time11:30 pmEurope/ParisNew time10:30 pmEurope/Dublin')

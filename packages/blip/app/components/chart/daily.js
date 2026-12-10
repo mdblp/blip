@@ -767,6 +767,10 @@ class Daily extends React.Component {
   }
 
   handleConfidentialHover = (datum) => {
+    // On touch screens, tapping a confidential mode zone does nothing
+    if (this.shouldOpenDrawer()) {
+      return
+    }
     AnalyticsApi.trackHover('daily-confidential')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (
