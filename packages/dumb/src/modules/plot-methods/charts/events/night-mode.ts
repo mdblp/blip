@@ -166,10 +166,11 @@ export const plotNightMode = (pool: Pool<NightMode>, opts: Partial<NightModeOpti
 
       // Step 4: Set up event handlers
       nightModeGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: NightMode) {
+        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: NightMode) {
           options.onElementHover({
             data: d,
-            rect: getTooltipContainer(this)
+            rect: getTooltipContainer(this),
+            eventType: event.type
           })
         })
         .on('mouseout', function (this: SVGGElement) {

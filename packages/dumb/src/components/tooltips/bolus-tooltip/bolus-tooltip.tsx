@@ -25,156 +25,55 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { type Bolus, BolusSubtype, DatumType, Prescriptor, type Wizard, WizardInputMealFat } from 'medical-domain'
-import React, { FC } from 'react'
-import { useTranslation } from 'react-i18next'
+import { type Bolus, type Wizard } from 'medical-domain'
+import React, { FC, Fragment } from 'react'
 import { DailyTooltipProps } from '../../../models/daily-tooltip-props.model'
 import { BolusType } from '../../../models/enums/bolus-type.enum'
-import { TooltipColor } from '../../../models/enums/tooltip-color.enum'
 import colors from '../../../styles/colors.css'
 import commonStyles from '../../../styles/tooltip-common.css'
-import {
-  getBolusFromInsulinEvent,
-  getBolusType,
-  getDelivered,
-  getProgrammed,
-  getRecommended,
-  isInterruptedBolus
-} from '../../../utils/bolus/bolus.util'
-import { formatInputTime, formatInsulin } from '../../../utils/format/format.util'
+import { getBolusInfo, getBolusType } from '../../../utils/bolus/bolus.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { TooltipLine } from '../common/tooltip-line/tooltip-line'
 import { DEFAULT_TOOLTIP_OFFSET, Tooltip } from '../common/tooltip/tooltip'
 import styles from './bolus-tooltip.css'
 
-const MINIMAL_OVERRIDE = 0.1
+const getColorByBolusType = (bolusType: BolusType): string => {
+  switch (bolusType) {
+    case BolusType.Manual:
+      return colors.darkBlueBackground
+    case BolusType.Meal:
+    case BolusType.EatingShortly:
+      return colors.greenBackground
+    case BolusType.Correction:
+      return colors.blueBackground
+    case BolusType.Pen:
+      return colors.purpleBackground
+    default:
+      return ''
+  }
+}
 
 export const BolusTooltip: FC<DailyTooltipProps<Bolus | Wizard>> = (props) => {
   const { datum: bolus, position, side, timePrefs } = props
-  const { t } = useTranslation('main')
 
-  const isWizard = bolus.type === DatumType.Wizard
-
-  const bolusData = getBolusFromInsulinEvent(bolus)
-
-  // Common properties
-  const prescriptor = bolusData?.prescriptor
-  const shouldDisplayPrescriptor = prescriptor && prescriptor !== Prescriptor.Manual
-  const bolusSubType = bolusData?.subType
-  const iob = bolusData?.insulinOnBoard
-  const delivered = getDelivered(bolusData as Bolus)
-  const isInterrupted = isInterruptedBolus(bolusData as Bolus)
-  const programmed = getProgrammed(bolusData as Bolus) ?? 0
-  const undeliveredValue = formatInsulin(programmed - delivered)
-
-  // Wizard-specific properties
-  const carbs = (bolus as Wizard).carbInput
-  const fatMeal = (bolus as Wizard).inputMeal?.fat
-  const isFatMeal = fatMeal === WizardInputMealFat.Yes
-  const inputTime = (bolus as Wizard).inputTime
-  const recommended = getRecommended(bolus as Wizard)
-  const suggested = Number.isFinite(recommended) ? recommended : null
-  const isMealWithoutBolus = isWizard && carbs && !bolusData
-
-  const rawOverride = programmed - recommended
-  const override = formatInsulin(rawOverride)
-  const overrideValue = programmed > recommended ? `+${override}` : override.toString()
-  const shouldDisplayOverride = isWizard && !isMealWithoutBolus && Number.isFinite(programmed) && Number.isFinite(recommended) && Math.abs(rawOverride) >= MINIMAL_OVERRIDE
-  const shouldDisplayRecommended = isWizard && !isMealWithoutBolus && (isInterrupted || shouldDisplayOverride) && suggested !== null
-
-  const getTitleByBolusType = (bolusType: BolusType): string => {
-    switch (bolusType) {
-      case BolusType.Manual:
-        return t('Manual Bolus')
-      case BolusType.Meal:
-      case BolusType.EatingShortly:
-        return t('Meal Bolus')
-      case BolusType.Correction:
-        return t('Correction')
-      case BolusType.Pen:
-        return t('bolus_pen')
-      default:
-        return ''
-    }
-  }
-
-  const getColorByBolusType = (bolusType: BolusType): string => {
-    switch (bolusType) {
-      case BolusType.Manual:
-        return colors.darkBlueBackground
-      case BolusType.Meal:
-      case BolusType.EatingShortly:
-        return colors.greenBackground
-      case BolusType.Correction:
-        return colors.blueBackground
-      case BolusType.Pen:
-        return colors.purpleBackground
-      default:
-        return ''
-    }
-  }
-
-  const bolusType = getBolusType(bolus)
-  const bolusTypeTitle = getTitleByBolusType(bolusType)
-  const color = getColorByBolusType(bolusType)
-
-  const isEatingShortlyBolus = bolusType === BolusType.EatingShortly
-
-  const insulinUnitLabel = t('U')
+  const { title, lineGroups } = getBolusInfo(bolus, timePrefs)
 
   return (
     <Tooltip
       dateTitle={getDateTitleForBaseDatum(bolus, timePrefs)}
-      title={bolusTypeTitle}
-      backgroundColor={color}
+      title={title}
+      backgroundColor={getColorByBolusType(getBolusType(bolus))}
       position={position}
       side={side}
       offset={DEFAULT_TOOLTIP_OFFSET}
       content={
         <div className={commonStyles.containerFlexLarge} id="bolus-tooltip-content">
-          {isWizard && carbs &&
-            <TooltipLine label={t('Carbs')} value={carbs} units={t('g')} />
-          }
-          {isWizard && isFatMeal &&
-            <TooltipLine label={t('High fat meal')} />
-          }
-          {isEatingShortlyBolus &&
-            <TooltipLine label={t('meal-without-carb-counting')} />
-          }
-          {isWizard && inputTime &&
-            <TooltipLine label={`${t('Entered at')} ${formatInputTime(inputTime, timePrefs)}`} />
-          }
-          {iob &&
-            <TooltipLine label={t('IOB')} value={formatInsulin(iob)} units={insulinUnitLabel} />
-          }
-          {isWizard && (shouldDisplayPrescriptor ?? bolusSubType) && <div className={styles.dividerSmall} />}
-          {shouldDisplayPrescriptor &&
-            <TooltipLine label={t('Prescribed by Loop Mode')} />
-          }
-          {bolusSubType && bolusSubType !== BolusSubtype.Pen &&
-            <TooltipLine label={t('bolus_type')} value={t(`bolus_${bolusSubType}`)} />
-          }
-          {(shouldDisplayOverride || shouldDisplayRecommended) && <div className={styles.dividerSmall} />}
-          {shouldDisplayRecommended &&
-            <TooltipLine label={t('Recommended')} value={formatInsulin(recommended)} units={insulinUnitLabel} isBold />
-          }
-          {shouldDisplayOverride &&
-            <TooltipLine label={t('Override')} value={overrideValue} units={insulinUnitLabel} isBold
-                         customColor={TooltipColor.Undelivered} />
-          }
-          {isInterrupted &&
-            <TooltipLine label={t('Undelivered')} value={undeliveredValue} units={insulinUnitLabel} isBold
-                         customColor={TooltipColor.Undelivered} />
-          }
-          {Number.isFinite(delivered) &&
-            <TooltipLine label={t('Delivered')} value={formatInsulin(delivered)} units={insulinUnitLabel} isBold />
-          }
-          {isMealWithoutBolus &&
-            <>
-              <div className={styles.dividerSmall} />
-              <TooltipLine label={t('no-bolus-recommended')} isBold />
-            </>
-          }
+          {lineGroups.map((lines, index) => (
+            <Fragment key={lines[0].label}>
+              {index > 0 && <div className={styles.dividerSmall} />}
+              {lines.map((line) => <TooltipLine key={line.label} {...line} />)}
+            </Fragment>
+          ))}
         </div>
       }
     />

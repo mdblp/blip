@@ -12,6 +12,7 @@ It is based on Tidepool Blip 1.27.
 - YLP-4246 Daily view shows drawers instead of tooltips on mobile screens (events chart)
 - YLP-4247 Daily view guidelines for mobile screens
 - YLP-4267 Force HCP role to new users pre-invited in a medical team
+- YLP-4276 Daily view shows drawers instead of tooltips on mobile screens (bolus chart)
 
 ### Engineering
 - YLP-3466 Remove unused env variables
