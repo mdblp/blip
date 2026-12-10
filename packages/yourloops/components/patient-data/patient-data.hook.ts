@@ -167,9 +167,6 @@ export const usePatientData = ({ patient, dailyVisibleDuration }: UsePatientData
         return PatientView.PatientProfile
     }
   }, [pathname])
-  // Latest view, read after async calls whose closure may hold an outdated currentPatientView
-  const currentPatientViewRef = useRef(currentPatientView)
-  currentPatientViewRef.current = currentPatientView
 
   const getRouteByPatientView = (view: PatientView): AppUserRoute => {
     switch (view) {
@@ -250,10 +247,7 @@ export const usePatientData = ({ patient, dailyVisibleDuration }: UsePatientData
     } finally {
       if (currentPatientView === PatientView.Daily) {
         setDailyDate(epochLocation)
-        // The user may have left the Daily view while the data was loading: updating the URL would bring them back to it
-        if (currentPatientViewRef.current === PatientView.Daily) {
-          setSearchParams({ [DATE_QUERY_PARAM_KEY]: new Date(epochLocation).toISOString() }, { replace: true })
-        }
+        setSearchParams({ [DATE_QUERY_PARAM_KEY]: new Date(epochLocation).toISOString() }, { replace: true })
       }
       if (currentPatientView === PatientView.Trends) {
         setTrendsDate(epochLocation)

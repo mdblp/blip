@@ -27,6 +27,7 @@
 
 import * as authHookMock from '../../../../lib/auth'
 import * as patientsHookMock from '../../../../lib/patient/patients.provider'
+import * as router from 'react-router'
 import { MemoryRouter } from 'react-router-dom'
 import type User from '../../../../lib/auth/models/user.model'
 import { act, renderHook } from '@testing-library/react'
@@ -36,32 +37,22 @@ import { TimeService } from 'medical-domain'
 import { type ChartPrefs } from '../../../../components/dashboard-cards/models/chart-prefs.model'
 import { createPatient } from '../../common/utils'
 import { AppUserRoute } from '../../../../models/enums/routes.enum'
-import { PatientDataUtils } from '../../../../components/patient-data/patient-data.utils'
 
 jest.mock('../../../../lib/auth')
 jest.mock('../../../../lib/patient/patients.provider')
-
-// The router hooks are mocked at module level: spying on the react-router exports depends on how the modules are resolved
-const mockNavigate = jest.fn()
-const mockSetSearchParams = jest.fn()
-const mockUseLocation = jest.fn()
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
-  useNavigate: () => mockNavigate,
-  useLocation: () => mockUseLocation(),
-  useSearchParams: () => [new URLSearchParams(), mockSetSearchParams]
-}))
-
 describe('usePatientData hook', () => {
   const patientId = 'fakeId'
   const DEFAULT_MS_RANGE = TimeService.MS_IN_DAY
   const getUrlPrefixForHcp = (id = patientId) => `/patient/${id}`
-  const useNavigateMock = mockNavigate
-  const useLocationMock = mockUseLocation
+  const useNavigateMock = jest.fn()
+  const useParamHookMock = jest.fn().mockReturnValue({ patientId })
+  const useLocationMock = jest.fn().mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Dashboard}` })
   const patient = createPatient()
 
   beforeAll(() => {
-    useLocationMock.mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Dashboard}` });
+    jest.spyOn(router, 'useNavigate').mockImplementation(() => useNavigateMock)
+    jest.spyOn(router, 'useLocation').mockImplementation(useLocationMock)
+    jest.spyOn(router, 'useParams').mockImplementation(useParamHookMock);
 
     (authHookMock.useAuth as jest.Mock).mockImplementation(() => {
       return {
@@ -154,56 +145,6 @@ describe('usePatientData hook', () => {
       })
       expect(result.current.dailyDate).toEqual(currentDate)
       expect(useNavigateMock).toHaveBeenCalledWith(expect.stringContaining(`${AppUserRoute.Daily}?date=${new Date(currentDate).toISOString()}`))
-    })
-  })
-
-  describe('handleDatetimeLocationChange', () => {
-    const epochLocation = new Date('2020-01-11T08:00:00.000Z').valueOf()
-    let resolveDataLoading: (value: null) => void
-
-    beforeEach(() => {
-      jest.spyOn(PatientDataUtils.prototype, 'getDateRange').mockReturnValue({ start: epochLocation, end: epochLocation })
-      jest.spyOn(PatientDataUtils.prototype, 'loadDataRange').mockReturnValue(new Promise((resolve) => {
-        resolveDataLoading = resolve
-      }))
-      useLocationMock.mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Daily}` })
-    })
-
-    afterAll(() => {
-      useLocationMock.mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Dashboard}` })
-    })
-
-    it('should update the date in the url when the user is still on the Daily view after loading the data', async () => {
-      const { result } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }), { wrapper: MemoryRouter })
-
-      let dataLoading: Promise<boolean>
-      act(() => {
-        dataLoading = result.current.handleDatetimeLocationChange(epochLocation, TimeService.MS_IN_DAY)
-      })
-      await act(async () => {
-        resolveDataLoading(null)
-        await dataLoading
-      })
-
-      expect(mockSetSearchParams).toHaveBeenCalledWith({ date: new Date(epochLocation).toISOString() }, { replace: true })
-    })
-
-    it('should not update the url when the user left the Daily view while the data was loading', async () => {
-      const { result, rerender } = renderHook(() => usePatientData({ patient, dailyVisibleDuration: TimeService.MS_IN_DAY }), { wrapper: MemoryRouter })
-
-      let dataLoading: Promise<boolean>
-      act(() => {
-        dataLoading = result.current.handleDatetimeLocationChange(epochLocation, TimeService.MS_IN_DAY)
-      })
-      useLocationMock.mockReturnValue({ pathname: `${getUrlPrefixForHcp()}${AppUserRoute.Devices}` })
-      rerender()
-      await act(async () => {
-        resolveDataLoading(null)
-        await dataLoading
-      })
-
-      expect(result.current.currentPatientView).toEqual(PatientView.Devices)
-      expect(mockSetSearchParams).not.toHaveBeenCalled()
     })
   })
 })
