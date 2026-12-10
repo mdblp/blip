@@ -41,6 +41,7 @@ import GroupAddIcon from '@mui/icons-material/GroupAdd'
 
 import { type Team, type TeamMember, useTeam } from '../../lib/team'
 import MemberRow from './member-row'
+import MemberCard from './member-card'
 import { type AddMemberDialogContentProps } from './types'
 import { commonComponentStyles } from '../common'
 import LeaveTeamButton from './leave-team-button'
@@ -124,25 +125,12 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
     setMembers(getNonPatientMembers(teamHook.getTeam(team.id) ?? undefined))
   }
 
-  const memberRows = members.map(
-    (teamMember: TeamMember): JSX.Element => (
-      <MemberRow
-        key={teamMember.userId}
-        teamMember={teamMember}
-        team={team}
-        refreshParent={refresh}
-      />)
-  )
-
-  // On mobile the admin gets the title on its own line, with both buttons below sharing the width
-  const stackHeader = isMobile && isUserAdmin
-
   return (
     <>
       <div className={commonTeamClasses.root} data-testid="team-members">
         <div
           className={commonTeamClasses.categoryHeader}
-          style={stackHeader ? { flexDirection: 'column', alignItems: 'stretch' } : undefined}
+          style={isMobile ? { flexDirection: 'column', alignItems: 'stretch' } : undefined}
         >
           <CardHeader
             title={t('members')}
@@ -169,7 +157,14 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
 
         {isMobile ?
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, paddingX: 2 }}>
-            {memberRows}
+            {members.map((teamMember: TeamMember): JSX.Element => (
+              <MemberCard
+                key={teamMember.userId}
+                teamMember={teamMember}
+                team={team}
+                refreshParent={refresh}
+              />
+            ))}
           </Box>
           :
         <Box sx={{ paddingX: 2 }}>
@@ -193,7 +188,15 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
                 </TableHead>
 
                 <TableBody>
-                  {memberRows}
+                  {members.map(
+                    (teamMember: TeamMember): JSX.Element => (
+                      <MemberRow
+                        key={teamMember.userId}
+                        teamMember={teamMember}
+                        team={team}
+                        refreshParent={refresh}
+                      />)
+                  )}
                 </TableBody>
               </Table>
             </TableContainer>
