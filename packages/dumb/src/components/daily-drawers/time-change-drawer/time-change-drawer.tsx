@@ -30,10 +30,10 @@ import React, { type FunctionComponent } from 'react'
 import timezoneChangeIcon from 'timezone-change.svg'
 import { getTimeChangeInfo } from '../../../utils/time-change/time-change.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
-import { TimeChangeContent } from '../../tooltips/time-change-tooltip/time-change-content'
 import { DailyDrawer } from '../common/daily-drawer'
 import { DailyDrawerIcon } from '../common/daily-drawer-icon'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
+import { TimeChangeDrawerContent } from './time-change-drawer-content'
 
 interface TimeChangeDrawerProps {
   datum: TimeZoneChange
@@ -52,7 +52,7 @@ export const TimeChangeDrawer: FunctionComponent<TimeChangeDrawerProps> = (props
         icon={<DailyDrawerIcon src={timezoneChangeIcon} />}
         title={timeChangeInfo.title}
         dateTitle={getDateTitleForBaseDatum(timeChange, timePrefs)}
-        content={<TimeChangeContent timeChangeInfo={timeChangeInfo} />}
+        content={<TimeChangeDrawerContent timeChangeInfo={timeChangeInfo} />}
         hasHeaderDivider
       />
     </DailyDrawer>
