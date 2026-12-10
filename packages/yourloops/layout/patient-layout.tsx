@@ -73,6 +73,7 @@ export const PatientLayout: FC = () => {
           <Route path={AppUserRoute.Notifications} element={<NotificationsPage />} />
           <Route path={AppUserRoute.Caregivers} element={<PatientCaregiversPage />} />
           <Route path={AppUserRoute.CareTeamSettings} element={<CareTeamSettingsPage />} />
+          <Route path="/" element={<Navigate to={AppUserRoute.Dashboard} replace />} />
           <Route path="*" element={<PatientData patient={patient} />} />
         </Routes>
       </DashboardLayout>
