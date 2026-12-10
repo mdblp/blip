@@ -32,6 +32,8 @@ import MenuItem from '@mui/material/MenuItem'
 import Select, { type SelectChangeEvent } from '@mui/material/Select'
 import { makeStyles } from 'tss-react/mui'
 import OutlinedInput from '@mui/material/OutlinedInput'
+import FormControl from '@mui/material/FormControl'
+import InputLabel from '@mui/material/InputLabel'
 
 export interface BasicDropdownProps {
   id: string
@@ -40,6 +42,8 @@ export interface BasicDropdownProps {
   values: string[]
   error?: boolean
   ariaLabel?: string
+  /** Floating label: when set the dropdown is displayed full width, with the standard 56px height */
+  label?: string
   onSelect: (value: string) => void
 }
 
@@ -57,7 +61,7 @@ const ITEM_HEIGHT = 48
 const ITEM_PADDING_TOP = 8
 
 function BasicDropdown(props: BasicDropdownProps): JSX.Element {
-  const { onSelect, value, disabled, values, id, error, ariaLabel } = props
+  const { onSelect, value, disabled, values, id, error, ariaLabel, label } = props
   const { t } = useTranslation('yourloops')
   const { classes } = styles()
 
@@ -89,15 +93,17 @@ function BasicDropdown(props: BasicDropdownProps): JSX.Element {
     onSelect(value)
   }
 
-  return (
+  const select = (
     <Select
       disabled={disabled}
       id={`basic-dropdown-${id}-selector`}
       aria-label={ariaLabel}
       data-testid={`basic-dropdown-${id}-selector`}
       value={value}
-      className={classes.select}
-      input={<OutlinedInput margin="dense" />}
+      className={label ? undefined : classes.select}
+      labelId={label ? `basic-dropdown-${id}-label` : undefined}
+      label={label}
+      input={<OutlinedInput margin={label ? 'none' : 'dense'} label={label} />}
       onChange={handleSelectChange}
       MenuProps={MenuProps}
       classes={error ? { select: classes.error } : undefined}
@@ -108,6 +114,17 @@ function BasicDropdown(props: BasicDropdownProps): JSX.Element {
         </MenuItem>
       ))}
     </Select>
+  )
+
+  if (!label) {
+    return select
+  }
+
+  return (
+    <FormControl fullWidth>
+      <InputLabel id={`basic-dropdown-${id}-label`}>{label}</InputLabel>
+      {select}
+    </FormControl>
   )
 }
 

@@ -44,6 +44,11 @@ import { logError } from '../../utils/error.util'
 import TableRow from '@mui/material/TableRow'
 import TableCell from '@mui/material/TableCell'
 import Avatar from '@mui/material/Avatar'
+import Card from '@mui/material/Card'
+import Switch from '@mui/material/Switch'
+import Typography from '@mui/material/Typography'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import { HourglassEmptyRounded } from '@mui/icons-material'
 import Box from '@mui/material/Box'
 import { getInitials } from '../../lib/auth/user.util'
@@ -78,6 +83,8 @@ export interface TeamMembersProps {
 function MemberRow(props: TeamMembersProps): JSX.Element {
   const { teamMember, team, refreshParent } = props
   const { classes } = useStyles()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const rowId = teamMember.userId.replace(/@/g, '_')
   const teamHook = useTeam()
   const authContext = useAuth()
@@ -129,6 +136,75 @@ function MemberRow(props: TeamMembersProps): JSX.Element {
       setUserUpdateInProgress(false)
     }
     refreshParent()
+  }
+
+  const confirmRemoveDialog = showConfirmRemoveDialog &&
+    <ConfirmDialog
+      open={showConfirmRemoveDialog}
+      title={t('remove-member-from-team')}
+      label={t('remove-member-confirm', { fullName: memberFullName, teamName: team.name })}
+      inProgress={userUpdateInProgress}
+      onClose={() => {
+        setShowConfirmRemoveDialog(false)
+      }}
+      onConfirm={deleteMember}
+    />
+
+  if (isMobile) {
+    return (
+      <>
+        <Card
+          elevation={1}
+          sx={{ borderRadius: '28px', pb: 1 }}
+          data-testid={`member-row-${rowId}`}
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, px: 2, py: 1.5, bgcolor: 'var(--primary-color-background)' }}>
+            {currentUserIsPending
+              ? <HourglassEmptyRounded titleAccess="pending-user-icon" aria-label={t('team-member-pending-status')} />
+              : <Avatar sx={{ width: 36, height: 36, bgcolor: 'grey.400' }}>{memberInitials}</Avatar>
+            }
+            <Typography
+              variant="body1"
+              fontWeight="bold"
+              sx={{ flexGrow: 1, fontStyle: currentUserIsPending ? 'italic' : undefined }}
+              data-testid={`${rowId}-member-full-name`}
+            >
+              {currentUserIsPending ? t('pending-name') : memberFullName}
+            </Typography>
+            {loggedInUserIsAdmin &&
+              <IconButton
+                color="inherit"
+                data-testid="remove-member-button"
+                disabled={removeMemberDisabled}
+                aria-label={t('remove-member', { fullName: memberFullName })}
+                onClick={() => {
+                  setShowConfirmRemoveDialog(true)
+                }}
+              >
+                <PersonRemoveIcon />
+              </IconButton>
+            }
+          </Box>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, px: 2, py: 1 }}>
+            <Typography variant="body1">{t('email')}</Typography>
+            <Typography variant="body1" fontWeight="bold" data-testid={`${rowId}-member-email`}>{teamMember.email}</Typography>
+          </Box>
+          <Box
+            sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, px: 2 }}
+            data-testid={`${rowId}-checkbox`}
+          >
+            <Typography variant="body1">{t('admin')}</Typography>
+            <Switch
+              disabled={checkboxAdminDisabled}
+              data-testid="members-row-checkbox"
+              checked={currentUserIsAdmin}
+              onChange={switchRole}
+            />
+          </Box>
+        </Card>
+        {confirmRemoveDialog}
+      </>
+    )
   }
 
   return (
@@ -198,18 +274,7 @@ function MemberRow(props: TeamMembersProps): JSX.Element {
           </TableCell>
         }
       </TableRow>
-      {showConfirmRemoveDialog &&
-        <ConfirmDialog
-          open={showConfirmRemoveDialog}
-          title={t('remove-member-from-team')}
-          label={t('remove-member-confirm', { fullName: memberFullName, teamName: team.name })}
-          inProgress={userUpdateInProgress}
-          onClose={() => {
-            setShowConfirmRemoveDialog(false)
-          }}
-          onConfirm={deleteMember}
-        />
-      }
+      {confirmRemoveDialog}
     </>
   )
 }

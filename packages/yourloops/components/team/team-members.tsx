@@ -34,6 +34,8 @@ import Table from '@mui/material/Table'
 import TableContainer from '@mui/material/TableContainer'
 import TableHead from '@mui/material/TableHead'
 import Button from '@mui/material/Button'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import TableBody from '@mui/material/TableBody'
 import GroupAddIcon from '@mui/icons-material/GroupAdd'
 
@@ -78,6 +80,8 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
   const { team } = props
   const teamHook = useTeam()
   const { classes } = useStyles()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const authContext = useAuth()
   const alert = useAlert()
   const loggedInUserId = authContext.user?.id
@@ -120,12 +124,28 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
     setMembers(getNonPatientMembers(teamHook.getTeam(team.id) ?? undefined))
   }
 
+  const memberRows = members.map(
+    (teamMember: TeamMember): JSX.Element => (
+      <MemberRow
+        key={teamMember.userId}
+        teamMember={teamMember}
+        team={team}
+        refreshParent={refresh}
+      />)
+  )
+
+  // On mobile the admin gets the title on its own line, with both buttons below sharing the width
+  const stackHeader = isMobile && isUserAdmin
+
   return (
     <>
       <div className={commonTeamClasses.root} data-testid="team-members">
-        <div className={commonTeamClasses.categoryHeader}>
+        <div
+          className={commonTeamClasses.categoryHeader}
+          style={stackHeader ? { flexDirection: 'column', alignItems: 'stretch' } : undefined}
+        >
           <CardHeader title={t('members')} />
-          <Box sx={{ paddingRight: 2 }}>
+          <Box sx={isMobile ? { paddingX: 2, gap: 1 } : { paddingRight: 2 }}>
             <LeaveTeamButton team={team} />
             {isUserAdmin &&
               <Button
@@ -133,16 +153,22 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
                 data-testid="add-member-button"
                 variant="contained"
                 color="primary"
+                sx={isMobile ? { flex: 1, borderRadius: 4 } : undefined}
                 startIcon={<GroupAddIcon />}
                 disableElevation
                 onClick={openInviteMemberDialog}
               >
-                {t('button-team-add-member')}
+                {t(isMobile ? 'button-team-add-member-short' : 'button-team-add-member')}
               </Button>
             }
           </Box>
         </div>
 
+        {isMobile ?
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, paddingX: 2 }}>
+            {memberRows}
+          </Box>
+          :
         <Box sx={{ paddingX: 2 }}>
           <Card variant="outlined" data-testid="clinicians-table">
             <TableContainer>
@@ -164,20 +190,13 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
                 </TableHead>
 
                 <TableBody>
-                  {members.map(
-                    (teamMember: TeamMember): JSX.Element => (
-                      <MemberRow
-                        key={teamMember.userId}
-                        teamMember={teamMember}
-                        team={team}
-                        refreshParent={refresh}
-                      />)
-                  )}
+                  {memberRows}
                 </TableBody>
               </Table>
             </TableContainer>
           </Card>
         </Box>
+        }
       </div>
       <AddMemberDialog addMember={addMember} />
     </>
