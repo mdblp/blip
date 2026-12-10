@@ -498,6 +498,11 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
     if (swipe === null || swipe.direction === SwipeDirection.Vertical) {
       return // Let the browser scroll the page
     }
+    if (event.touches.length > 1) {
+      // Another finger touched the screen outside the chart: its touchstart never reached onSwipeStart
+      container.onSwipeEnd()
+      return
+    }
     const touch = event.touches[0]
     const dx = touch.clientX - swipe.startX
     const dy = touch.clientY - swipe.startY
