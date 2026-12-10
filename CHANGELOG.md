@@ -4,6 +4,7 @@ It is based on Tidepool Blip 1.27.
 
 ## 3.12.0-beta - 2026-10-23
 ### Changed
+- YLP-4027 User Account Content for mobile
 - YLP-4155 Update Daily Y axis to use guidelines + chips
 - YLP-4207 ESM is configured by default
 - YLP-4221 Remove the ability for a caregiver to switch to a HCP account
@@ -32,6 +33,7 @@ It is based on Tidepool Blip 1.27.
 - YLP-4268 Add query param role for communications
 - YLP-4269 Filter notification based on current role for the user
 - YLP-4270 Handle preferred role from Auth0 token
+- YLP-4295 Fix react-router migration flakiness for e2e tests
 
 ## 3.11.0 - 2026-10-19
 ### Added

@@ -33,16 +33,20 @@ import { UserAccountForm } from '../../forms/user-account-form'
 import { SecurityForm } from '../../forms/security-form'
 import { useAuth } from '../../../../lib/auth'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 export const AccountSection: FC = () => {
   const { t } = useTranslation()
   const { user } = useAuth()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   return (
     <>
-      <CardHeader title={t('user-account')} data-testid="user-account-title" />
+      {!isMobile && <CardHeader title={t('user-account')} data-testid="user-account-title" />}
 
-      <CardContent>
+      <CardContent sx={isMobile ? { px: 2, py: 0, '&:last-child': { pb: 1 } } : undefined}>
         <UserAccountPageContextProvider>
           <UserAccountForm />
         </UserAccountPageContextProvider>

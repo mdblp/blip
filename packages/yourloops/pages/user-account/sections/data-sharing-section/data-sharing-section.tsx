@@ -34,10 +34,14 @@ import { useAuth } from '../../../../lib/auth'
 import SpinningLoader from '../../../../components/loaders/spinning-loader'
 import { RemoteMonitoringTools } from './remote-monitoring-tools'
 import { useDataSharingHook } from './data-sharing.hook'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 export const DataSharingSection: FC = () => {
   const { t } = useTranslation()
   const { user } = useAuth()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   const userId = user.id
 
@@ -45,9 +49,13 @@ export const DataSharingSection: FC = () => {
 
   return (
     <>
-      <CardHeader title={t('data-sharing')} data-testid="data-sharing-title" />
+      <CardHeader
+        title={t('data-sharing')}
+        sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
+        data-testid="data-sharing-title"
+      />
 
-      <CardContent>
+      <CardContent sx={isMobile ? { px: 2, py: 0 } : undefined}>
         <Typography variant="h6" sx={{ marginBottom: 2 }}>{t('remote-monitoring-tools')}</Typography>
 
         {refreshInProgress
