@@ -159,7 +159,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
                 disableElevation
                 onClick={openInviteMemberDialog}
               >
-                {t(isMobile ? 'button-team-add-member-short' : 'button-team-add-member')}
+                {isMobile ? t('button-team-add-member-short') : t('button-team-add-member')}
               </Button>
             }
           </Box>
