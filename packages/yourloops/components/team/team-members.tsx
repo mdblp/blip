@@ -132,12 +132,22 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
           className={commonTeamClasses.categoryHeader}
           style={isMobile ? { flexDirection: 'column', alignItems: 'stretch' } : undefined}
         >
-          <CardHeader
-            title={t('members')}
-            sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
-          />
+          <div style={isMobile ? { display: 'flex', alignItems: 'center', justifyContent: 'space-between' } : { display: 'contents' }}>
+            <CardHeader
+              title={t('members')}
+              sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
+            />
+            {isMobile && !isUserAdmin &&
+              <Box sx={{ pr: 2 }}>
+                <LeaveTeamButton team={team} />
+              </Box>
+            }
+          </div>
+
           <Box sx={isMobile ? { paddingX: 2, gap: 1, '& > button': { flex: 1 } } : { paddingRight: 2 }}>
-            <LeaveTeamButton team={team} />
+            {(!isMobile || isUserAdmin) &&
+              <LeaveTeamButton team={team} />
+            }
             {isUserAdmin &&
               <Button
                 name="add-member"

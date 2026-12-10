@@ -144,7 +144,8 @@ function MemberCard(props: MemberCardProps): JSX.Element {
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, px: 2, py: 1 }}>
           <Typography variant="body1">{t('email')}</Typography>
-          <Typography variant="body1" fontWeight="bold" data-testid={`${rowId}-member-email`}>{teamMember.email}</Typography>
+          <Typography variant="body1" sx={{ textAlign: 'right', fontWeight: 'bold', overflowWrap: 'break-word' }}
+                      data-testid={`${rowId}-member-email`}>{teamMember.email}</Typography>
         </Box>
         <Box
           sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, px: 2 }}
