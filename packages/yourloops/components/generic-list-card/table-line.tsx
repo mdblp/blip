@@ -52,10 +52,11 @@ export const TableLine: FC<TableLineProps> = (props) => {
         <Box
           sx={{
             display: "flex",
-            justifyContent: "space-between"
+            justifyContent: "space-between",
+            gap: 2
           }}>
           <Typography variant="body2">{label}</Typography>
-          <Typography variant="body2" className="bold">{value || t('N/A')}</Typography>
+          <Typography variant="body2" className="bold" sx={{ minWidth: 0, overflowWrap: 'anywhere', textAlign: 'right' }}>{value || t('N/A')}</Typography>
         </Box>
       </ListItemText>
     </ListItem>

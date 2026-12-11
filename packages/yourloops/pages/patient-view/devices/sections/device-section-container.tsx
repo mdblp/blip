@@ -49,7 +49,7 @@ export const DeviceSectionContainer: FC<DeviceSectionContainerProps> = (props) =
 
   if (isMobile) {
     return (
-      <Box sx={{ padding: theme.spacing(2), minWidth: 0, maxWidth: '100%' }} data-testid={testId}>
+      <Box sx={{ padding: theme.spacing(2), boxSizing: 'border-box', minWidth: 0, width: '100%', maxWidth: '100vw' }} data-testid={testId}>
         <Typography variant="h6" component="h1">{title}</Typography>
         {subheader && <Typography variant="caption" color="text.secondary">{subheader}</Typography>}
         <Box sx={{ marginTop: theme.spacing(2) }}>{children}</Box>
