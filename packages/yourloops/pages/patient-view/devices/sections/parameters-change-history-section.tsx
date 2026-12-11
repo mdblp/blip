@@ -28,11 +28,8 @@
 import React, { FC } from 'react'
 import { ParametersChangeHistory } from '../../../../components/device/parameters-change-history'
 import { PumpSettings } from 'medical-domain'
-import { useTheme } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
-import Card from '@mui/material/Card'
-import CardHeader from '@mui/material/CardHeader'
-import CardContent from '@mui/material/CardContent'
+import { DeviceSectionContainer } from './device-section-container'
 
 interface ParametersChangeHistorySectionProps {
   pumpSettings: PumpSettings
@@ -41,21 +38,17 @@ interface ParametersChangeHistorySectionProps {
 
 export const ParametersChangeHistorySection: FC<ParametersChangeHistorySectionProps> = (props) => {
   const { goToDailySpecificDate, pumpSettings } = props
-  const theme = useTheme()
   const { t } = useTranslation()
   const history = pumpSettings.payload.history.parameters
   const timezone = pumpSettings.timezone
 
   return (
-    <Card variant="outlined" sx={{ padding: theme.spacing(2) }} data-testid="change-history-section">
-      <CardHeader title={t('change-history')} />
-      <CardContent>
+    <DeviceSectionContainer title={t('change-history')} testId="change-history-section">
         <ParametersChangeHistory
           goToDailySpecificDate={goToDailySpecificDate}
           history={history}
           timezone={timezone}
         />
-      </CardContent>
-    </Card>
+    </DeviceSectionContainer>
   )
 }

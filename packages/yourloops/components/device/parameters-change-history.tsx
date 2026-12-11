@@ -46,6 +46,8 @@ import { CustomChangeChip } from './custom-change-chip'
 import classes from './device.css'
 import Tooltip from '@mui/material/Tooltip'
 import { ChangeValue } from './change-value'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import { ChangeType } from 'medical-domain'
 
 interface ParametersChangeHistoryProps {
   goToDailySpecificDate: (date: number) => void
@@ -56,6 +58,7 @@ interface ParametersChangeHistoryProps {
 export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ history, goToDailySpecificDate, timezone }) => {
   const theme = useTheme()
   const { t } = useTranslation()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   const onClickChangeDate = (date: number): void => {
     goToDailySpecificDate(date)
@@ -64,15 +67,23 @@ export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ hist
   sortHistory(history)
 
   return (
+    <>
+    {isMobile &&
+      <Box sx={{ display: 'flex', gap: 1, marginBottom: theme.spacing(2) }}>
+        <CustomChangeChip changeType={ChangeType.Added} />
+        <CustomChangeChip changeType={ChangeType.Updated} />
+        <CustomChangeChip changeType={ChangeType.Deleted} />
+      </Box>
+    }
     <Card variant="outlined" data-testid="history-parameter-table">
       <TableContainer>
         <Table>
           <TableHead>
             <TableRow>
               <TableCell>{t('Parameter')}</TableCell>
-              <TableCell>{t('Value')}</TableCell>
-              <TableCell align="right">{t('type-of-change')}</TableCell>
-              <TableCell align="right">{t('date')}</TableCell>
+              <TableCell align={isMobile ? 'right' : 'left'}>{isMobile ? t('value-and-unit') : t('Value')}</TableCell>
+              {!isMobile && <TableCell align="right">{t('type-of-change')}</TableCell>}
+              {!isMobile && <TableCell align="right">{t('date')}</TableCell>}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -83,7 +94,7 @@ export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ hist
                     <Box
                       sx={{
                         display: "flex",
-                        justifyContent: "end",
+                        justifyContent: isMobile ? "center" : "end",
                         alignItems: "center",
                         gap: 1
                       }}>
@@ -116,30 +127,41 @@ export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ hist
                     <TableCell>
                       <Tooltip title={isEllipsisActive(document.getElementById(`${parameter.name}-${index}`)) ? parameter.name : ''}>
                         <Typography
-                          className="is-ellipsis"
+                          className={isMobile ? undefined : 'is-ellipsis'}
                           variant="body2"
                           id={`${parameter.name}-${index}`}
                           sx={{
-                            maxWidth: PARAMETER_STRING_MAX_WIDTH
+                            maxWidth: isMobile ? '100%' : PARAMETER_STRING_MAX_WIDTH
                           }}
                         >
                           {t(`params|${parameter.name}`)}
                         </Typography>
                       </Tooltip>
                     </TableCell>
-                    <TableCell>
-                      <ChangeValue
-                        previousValue={parameter.previousValue ? `${formatParameterValue(parameter.previousValue, parameter.previousUnit)} ${parameter.previousUnit}` : parameter.previousValue}
-                        currentValue={`${formatParameterValue(parameter.value, parameter.unit)} ${parameter.unit}`}
-                        withFormatting={true}
-                      />
+                    <TableCell align={isMobile ? 'right' : 'left'}>
+                      {(() => {
+                        const changeValue = (
+                          <ChangeValue
+                            previousValue={parameter.previousValue ? `${formatParameterValue(parameter.previousValue, parameter.previousUnit)} ${parameter.previousUnit}` : parameter.previousValue}
+                            currentValue={`${formatParameterValue(parameter.value, parameter.unit)} ${parameter.unit}`}
+                            withFormatting={true}
+                          />
+                        )
+                        return isMobile
+                          ? <CustomChangeChip changeType={parameter.changeType} label={changeValue} />
+                          : changeValue
+                      })()}
                     </TableCell>
-                    <TableCell align="right">
-                      <CustomChangeChip changeType={parameter.changeType} />
-                    </TableCell>
-                    <TableCell align="right">
-                      {formatDateWithMomentLongFormat(new Date(parameter.effectiveDate), 'llll', timezone)}
-                    </TableCell>
+                    {!isMobile &&
+                      <TableCell align="right">
+                        <CustomChangeChip changeType={parameter.changeType} />
+                      </TableCell>
+                    }
+                    {!isMobile &&
+                      <TableCell align="right">
+                        {formatDateWithMomentLongFormat(new Date(parameter.effectiveDate), 'llll', timezone)}
+                      </TableCell>
+                    }
                   </TableRow>
                 ))}
               </React.Fragment>
@@ -148,5 +170,6 @@ export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ hist
         </Table>
       </TableContainer>
     </Card>
+    </>
   )
 }

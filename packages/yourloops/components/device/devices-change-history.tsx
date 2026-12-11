@@ -49,6 +49,7 @@ import { formatDateWithMomentLongFormat, isEllipsisActive } from '../../lib/util
 import classes from './device.css'
 import Tooltip from '@mui/material/Tooltip'
 import { ChangeValue } from './change-value'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface DevicesChangeHistoryProps {
   goToDailySpecificDate: (date: number) => void
@@ -59,6 +60,7 @@ interface DevicesChangeHistoryProps {
 export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, goToDailySpecificDate, timezone }) => {
   const theme = useTheme()
   const { t } = useTranslation()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   const onClickChangeDate = (date: number): void => {
     goToDailySpecificDate(date)
@@ -74,8 +76,8 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
           <TableHead>
             <TableRow>
               <TableCell>{t('device-history-title')}</TableCell>
-              <TableCell>{t('Value')}</TableCell>
-              <TableCell align="right">{t('date')}</TableCell>
+              <TableCell align={isMobile ? 'right' : 'left'}>{t('Value')}</TableCell>
+              {!isMobile && <TableCell align="right">{t('date')}</TableCell>}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -86,7 +88,7 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
                     <Box
                       sx={{
                         display: "flex",
-                        justifyContent: "end",
+                        justifyContent: isMobile ? "center" : "end",
                         alignItems: "center",
                         gap: 1
                       }}>
@@ -119,23 +121,25 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
                     <TableCell>
                       <Tooltip title={isEllipsisActive(document.getElementById(`${device.name}-${index}`)) ? device.name : ''}>
                         <Typography
-                          className="is-ellipsis"
+                          className={isMobile ? undefined : 'is-ellipsis'}
                           variant="body2"
                           id={`${device.name}-${index}`}
                           sx={{
-                            maxWidth: PARAMETER_STRING_MAX_WIDTH
+                            maxWidth: isMobile ? '100%' : PARAMETER_STRING_MAX_WIDTH
                           }}
                         >
                           {t(`${getTranslationKeyForDeviceChange(device.name)}`)}
                         </Typography>
                       </Tooltip>
                     </TableCell>
-                    <TableCell>
+                    <TableCell align={isMobile ? 'right' : 'left'}>
                       <ChangeValue previousValue={device.previousValue} currentValue={device.value} withFormatting={false} />
                     </TableCell>
-                    <TableCell align="right">
-                      {formatDateWithMomentLongFormat(new Date(device.effectiveDate), 'llll', timezone)}
-                    </TableCell>
+                    {!isMobile &&
+                      <TableCell align="right">
+                        {formatDateWithMomentLongFormat(new Date(device.effectiveDate), 'llll', timezone)}
+                      </TableCell>
+                    }
                   </TableRow>
                 ))}
               </React.Fragment>
