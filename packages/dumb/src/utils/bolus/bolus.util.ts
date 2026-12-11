@@ -204,9 +204,7 @@ const getTitleByBolusType = (bolusType: BolusType): string => {
   }
 }
 
-const getMealLines = (bolus: Bolus | Wizard, bolusType: BolusType, timePrefs: TimePrefs): DailyDatumLine[] => {
-  const wizard = bolus.type === DatumType.Wizard ? bolus : undefined
-  const iob = getBolusFromInsulinEvent(bolus)?.insulinOnBoard
+const getMealLines = (wizard: Wizard | undefined, iob: number | undefined, bolusType: BolusType, timePrefs: TimePrefs): DailyDatumLine[] => {
   const lines: DailyDatumLine[] = []
 
   if (wizard?.carbInput) {
@@ -270,7 +268,8 @@ const getDeliveryLines = (bolusData: Bolus | null, programmed: number, isInterru
 }
 
 export const getBolusInfo = (bolus: Bolus | Wizard, timePrefs: TimePrefs): { title: string, lineGroups: DailyDatumLine[][] } => {
-  const isWizard = bolus.type === DatumType.Wizard
+  const wizard = bolus.type === DatumType.Wizard ? bolus : undefined
+  const isWizard = !!wizard
   const bolusData = getBolusFromInsulinEvent(bolus)
   const bolusType = getBolusType(bolus)
   const prescriptor = bolusData?.prescriptor
@@ -282,7 +281,7 @@ export const getBolusInfo = (bolus: Bolus | Wizard, timePrefs: TimePrefs): { tit
   const recommendationLines = isWizard && !isMealWithoutBolus ? getRecommendationLines(bolus as Wizard, programmed, isInterrupted) : []
 
   // Each group is separated by a divider in the tooltip
-  const lineGroups: DailyDatumLine[][] = [getMealLines(bolus, bolusType, timePrefs)]
+  const lineGroups: DailyDatumLine[][] = [getMealLines(wizard, bolusData?.insulinOnBoard, bolusType, timePrefs)]
   const addLines = (lines: DailyDatumLine[], withDivider: boolean): void => {
     if (withDivider) {
       lineGroups.push([])

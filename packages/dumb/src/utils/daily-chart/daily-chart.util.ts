@@ -27,13 +27,32 @@
 
 import * as d3 from 'd3'
 import { PLOT_DIMENSIONS } from '../../models/constants/plot.constants'
+import { type OnElementHoverFunction } from '../../models/plot-methods/plot-options.model'
 
-export const getTooltipContainer = (element: SVGGElement): DOMRect => {
+export const getTooltipContainer = (element: SVGGraphicsElement): DOMRect => {
   const parentContainer = document.getElementById('tidelineMain')!.getBoundingClientRect()
   const container = element.getBoundingClientRect()
   container.y = container.top - parentContainer.top
   container.x = container.left - parentContainer.left
   return container
+}
+
+export const bindElementHoverOrTap = <E extends SVGGraphicsElement, T, P extends d3.BaseType, PT>(
+  selection: d3.Selection<E, T, P, PT>,
+  onElementHover: OnElementHoverFunction<T>,
+  onOpened?: (element: E) => void
+): d3.Selection<E, T, P, PT> => {
+  return selection.on('mouseover click', function (this: E, event: MouseEvent, d: T) {
+    const isOpened = onElementHover({
+      data: d,
+      rect: getTooltipContainer(this),
+      eventType: event.type
+    })
+    // false when nothing is opened (e.g. emulated mouseover on touch screens), so the element is not highlighted
+    if (isOpened !== false) {
+      onOpened?.(this)
+    }
+  })
 }
 
 /**

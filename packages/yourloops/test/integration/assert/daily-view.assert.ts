@@ -510,6 +510,46 @@ export const checkDailyViewMobileEatingShortlyDrawer = async () => {
   await checkDailyViewMobileDrawer(`eatingShortly_group_${EATING_SHORTLY_EVENT_ID}`, 'Meal5:30 pmMeal without carb counting')
 }
 
+export const checkDailyViewMobileBasalDrawers = async () => {
+  await checkDailyViewMobileDrawer(`basal_group_${BASAL_LOOP_MODE_ON_ID}`, 'Basal rate6:30 pmEnd time6:30 pmLoop modeONDelivered0.80 U/h')
+  await checkDailyViewMobileDrawer(`basal_group_${BASAL_LOOP_MODE_OFF_ID}`, 'Basal rate6:31 pmEnd time6:31 pmLoop modeOFFDelivered0.20 U/h')
+  await checkDailyViewMobileDrawer(`basal_group_${BASAL_TEMP_ID}`, 'Basal rate6:32 pmEnd time6:32 pmTemp basalDelivered0.30 U/h')
+}
+
+export const checkDailyViewMobileNote = async () => {
+  const note = await screen.findByTestId(`note_group_${NOTE_ID}`, {}, { timeout: 3000 })
+  // A tap opens the note dialog only: no tooltip on mouseover or click
+  await userEvent.hover(note)
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+
+  fireEvent.click(note)
+  const dialog = await screen.findByTestId('view-note-dialog')
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+
+  await userEvent.click(within(dialog).getByTestId('close-button'))
+  expect(screen.queryByTestId('view-note-dialog')).not.toBeInTheDocument()
+}
+
+export const checkDailyViewMobileConfidentialMode = async () => {
+  const confidentialMode = await screen.findByTestId(`poolBG_confidential_group_${CONFIDENTIAL_MODE_ID}`, {}, { timeout: 3000 })
+  // A tap on a confidential mode zone does nothing: no tooltip on mouseover or click, no drawer
+  await userEvent.hover(confidentialMode)
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+
+  fireEvent.click(confidentialMode)
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+  expect(screen.queryByTestId('daily-drawer')).not.toBeInTheDocument()
+}
+
+export const checkDailyViewMobileTimeChangeDrawers = async () => {
+  await checkDailyViewMobileDrawer(`timechange_${PARIS_TIMEZONE}_${PARIS_TIMEZONE}`, 'Time Change2:59 amPrevious time2:00 amNew time2:59 am')
+  await checkDailyViewMobileDrawer(`timechange_${PARIS_TIMEZONE}_${DUBLIN_TIMEZONE}`, 'Timezone Change10:30 pmPrevious time11:30 pmEurope/ParisNew time10:30 pmEurope/Dublin')
+}
+
+export const checkDailyViewMobileIobDrawer = async () => {
+  await checkDailyViewMobileDrawer(`iob_group_${IOB_ID}`, 'Active insulin5:30 pmInsulin on board (IOB)Insulin25.00 U')
+}
+
 export const checkDailyViewMobileRescueCarbsDrawers = async () => {
   await checkDailyViewMobileDrawer(`carb_group_${CARB_ID}`, 'Rescue carbs2:00 pmRecommended16 gConfirmed15 g')
 }

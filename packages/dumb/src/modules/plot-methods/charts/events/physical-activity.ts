@@ -41,7 +41,7 @@ import {
   calculateWidth,
   drawImage,
   drawZoneRectangle,
-  getTooltipContainer,
+  bindElementHoverOrTap,
   xPos
 } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
@@ -172,14 +172,7 @@ export const plotPhysicalActivity = (
       )
 
       // Step 5: Set up event handlers
-      physicalActivityGroup
-        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: PhysicalActivity) {
-          options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this),
-            eventType: event.type
-          })
-        })
+      bindElementHoverOrTap(physicalActivityGroup, options.onElementHover)
         .on('mouseout', function (this: SVGGElement) {
           options.onElementOut()
         })
