@@ -107,10 +107,10 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
     >
       <Grid
         container
-        spacing={4}
-        rowSpacing={4}
+          spacing={isMobile ? 0 : 4}
+        rowSpacing={isMobile ? 2 : 4}
       >
-        <Grid size={{ xs: 12, sm: 6 }}>
+        <Grid size={{ xs: 12, sm: 6 }} sx={{ minWidth: 0 }}>
           {device.name == DeviceSystem.Dblg1
             && <DeviceInfoTable device={device} />
           }
