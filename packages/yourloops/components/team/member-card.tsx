@@ -25,7 +25,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import React, { useState } from 'react'
+import React, { FC, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useMemberRow } from './use-member-row'
 import IconButton from '@mui/material/IconButton'
@@ -46,7 +46,7 @@ export interface MemberCardProps {
   refreshParent: () => void
 }
 
-function MemberCard(props: MemberCardProps): JSX.Element {
+export const MemberCard: FC<MemberCardProps> = (props) => {
   const { teamMember, team, refreshParent } = props
   const {
     rowId, memberFullName, memberInitials, currentUserIsAdmin, currentUserIsPending, loggedInUserIsAdmin,

@@ -163,7 +163,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
               </Button>
             }
           </Box>
-        </div>
+        </div>  const rowId = teamMember.userId.replace(/@/g, '_')
 
         {isMobile ?
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, paddingX: 2 }}>
