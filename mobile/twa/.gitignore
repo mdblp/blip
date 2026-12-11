@@ -1,0 +1,12 @@
+# Signing key: never commit it
+*.keystore
+*.jks
+
+# Build outputs
+*.apk
+*.aab
+*.idsig
+build/
+app/build/
+.gradle/
+local.properties
