@@ -36,7 +36,7 @@ import { type PlotFunction } from '../../../../models/plot-methods/plot-function
 import { type PlotOptions } from '../../../../models/plot-methods/plot-options.model'
 import { type PlotSelection } from '../../../../models/plot-methods/plot-selection.model'
 import { type Pool } from '../../../../models/plot-methods/pool.model'
-import { drawImage, getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
+import { drawImage, bindElementHoverOrTap } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 
 // ID generator for consistent element identification
@@ -158,14 +158,7 @@ export const plotWarmUp = (
       )
 
       // Step 4: Set up event handlers
-      warmUpGroup
-        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: WarmUp) {
-          options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this),
-            eventType: event.type
-          })
-        })
+      bindElementHoverOrTap(warmUpGroup, options.onElementHover)
         .on('mouseout', function (this: SVGGElement) {
           options.onElementOut()
         })

@@ -35,7 +35,7 @@ import { type PlotFunction } from '../../../../models/plot-methods/plot-function
 import { type PlotOptions } from '../../../../models/plot-methods/plot-options.model'
 import { type PlotSelection } from '../../../../models/plot-methods/plot-selection.model'
 import { type Pool } from '../../../../models/plot-methods/pool.model'
-import { drawImage, getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
+import { drawImage, bindElementHoverOrTap } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 import { getReservoirChangeIcon } from '../../../../utils/reservoir-change/reservoir-change.util'
 
@@ -159,14 +159,7 @@ export const plotReservoirChange = (
       )
 
       // Step 4: Set up event handlers
-      reservoirGroup
-        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: ReservoirChange) {
-          options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this),
-            eventType: event.type
-          })
-        })
+      bindElementHoverOrTap(reservoirGroup, options.onElementHover)
         .on('mouseout', function (this: SVGGElement) {
           options.onElementOut()
         })

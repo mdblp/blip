@@ -49,7 +49,7 @@ import {
   drawCircle,
   drawText,
   drawVerticalRectangle,
-  getTooltipContainer
+  bindElementHoverOrTap
 } from '../../../../utils/daily-chart/daily-chart.util'
 
 const BOLUS_WIDTH = 12
@@ -406,18 +406,7 @@ const setupMealEventHandlers = (
 ): void => {
   const highlight = pool.highlight('.d3-wizard-group, .d3-bolus-group')
 
-  mealGroup
-    .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Wizard) {
-      // false when nothing is opened (e.g. emulated mouseover on touch screens), so the element is not highlighted
-      const isOpened = options.onElementHover({
-        data: d,
-        rect: getTooltipContainer(this),
-        eventType: event.type
-      })
-      if (isOpened !== false) {
-        highlight.on(d3.select(this))
-      }
-    })
+  bindElementHoverOrTap(mealGroup, options.onElementHover, (element) => highlight.on(d3.select(element)))
     .on('mouseout', function (this: SVGGElement) {
       highlight.off()
       options.onElementOut()

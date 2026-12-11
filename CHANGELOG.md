@@ -14,6 +14,7 @@ It is based on Tidepool Blip 1.27.
 - YLP-4251 Allow vertical scroll on Daily view on mobile screens
 - YLP-4267 Force HCP role to new users pre-invited in a medical team
 - YLP-4276 Daily view shows drawers instead of tooltips on mobile screens (bolus chart)
+- YLP-4277 Daily view shows drawers instead of tooltips on mobile screens (other charts)
 
 ### Engineering
 - YLP-3466 Remove unused env variables

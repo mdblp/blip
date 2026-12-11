@@ -19,6 +19,7 @@ import bows from 'bows'
 import {
   AlarmEventDrawer,
   AlarmEventTooltip,
+  BasalDrawer,
   BasalTooltip,
   BloodGlucoseTooltip,
   BolusDrawer,
@@ -29,6 +30,7 @@ import {
   EatingShortlyTooltip,
   EventsSuperpositionDrawer,
   EventsSuperpositionPopover,
+  IobDrawer,
   IobTooltip,
   NewNoteTooltip,
   NightModeDrawer,
@@ -42,6 +44,7 @@ import {
   RescueCarbsTooltip,
   ReservoirChangeDrawer,
   ReservoirTooltip,
+  TimeChangeDrawer,
   TimeChangeTooltip,
   WarmUpDrawer,
   WarmUpTooltip,
@@ -686,7 +689,7 @@ class Daily extends React.Component {
   }
 
   handleBasalHover = (datum) => {
-    this.openTooltip('daily-basal', BasalTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    return this.openTooltipOrDrawer('daily-basal', BasalTooltip, BasalDrawer, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleBolusHover = (datum) => {
@@ -710,7 +713,7 @@ class Daily extends React.Component {
   }
 
   handleIobHover = (datum) => {
-    this.openTooltip('daily-iob', IobTooltip, datum, {})
+    return this.openTooltipOrDrawer('daily-iob', IobTooltip, IobDrawer, datum, {})
   }
 
   handleReservoirHover = (datum) => {
@@ -738,6 +741,10 @@ class Daily extends React.Component {
   }
 
   handleNoteHover = (datum) => {
+    // On touch screens, a tap opens the note modal: no tooltip behind it
+    if (this.shouldOpenDrawer()) {
+      return
+    }
     this.openTooltip('daily-note', NoteTooltip, datum, {})
   }
 
@@ -752,7 +759,7 @@ class Daily extends React.Component {
   }
 
   handleTimeChangeHover = (datum) => {
-    this.openTooltip('daily-time-change', TimeChangeTooltip, datum, {})
+    return this.openTooltipOrDrawer('daily-time-change', TimeChangeTooltip, TimeChangeDrawer, datum, {})
   }
 
   handleZenModeHover = (datum) => {
@@ -760,6 +767,10 @@ class Daily extends React.Component {
   }
 
   handleConfidentialHover = (datum) => {
+    // On touch screens, tapping a confidential mode zone does nothing
+    if (this.shouldOpenDrawer()) {
+      return
+    }
     AnalyticsApi.trackHover('daily-confidential')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (

@@ -68,6 +68,8 @@ const alias = {
   'cartridge-vicentra.png': path.resolve(__dirname, '../../branding/sitechange/cartridge-vicentra.png'),
   'warmup-icon.svg': path.resolve(__dirname, '../../branding/warmup/warmup-icon.svg'),
   'device-event.svg': path.resolve(__dirname, '../../branding/alarm-event/device-event.svg'),
+  'active-insulin.svg': path.resolve(__dirname, '../../branding/active-insulin/active-insulin.svg'),
+  'basal.svg': path.resolve(__dirname, '../../branding/basal/basal.svg'),
   'eating-shortly.svg': path.resolve(__dirname, '../../branding/eating-shortly/eating-shortly.svg'),
   'hyperglycemia-event.svg': path.resolve(__dirname, '../../branding/alarm-event/hyperglycemia-event.svg'),
   'hypoglycemia-event.svg': path.resolve(__dirname, '../../branding/alarm-event/hypoglycemia-event.svg'),

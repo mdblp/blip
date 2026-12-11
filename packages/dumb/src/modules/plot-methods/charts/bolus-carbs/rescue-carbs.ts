@@ -35,7 +35,7 @@ import { type PlotFunction } from '../../../../models/plot-methods/plot-function
 import { type PlotOptions } from '../../../../models/plot-methods/plot-options.model'
 import { type PlotSelection } from '../../../../models/plot-methods/plot-selection.model'
 import { type Pool } from '../../../../models/plot-methods/pool.model'
-import { drawCircle, drawText, getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
+import { drawCircle, drawText, bindElementHoverOrTap } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 
 // ID generator for consistent element identification
@@ -178,14 +178,7 @@ export const plotRescueCarbs = (
       )
 
       // Step 5: Set up event handlers
-      carbGroup
-        .on('mouseover click', function (this: SVGGElement, event: MouseEvent, d: Meal) {
-          options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this),
-            eventType: event.type
-          })
-        })
+      bindElementHoverOrTap(carbGroup, options.onElementHover)
         .on('mouseout', function (this: SVGGElement) {
           options.onElementOut()
         })
