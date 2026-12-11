@@ -25,7 +25,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import React, { type FC } from 'react'
+import React, { type FC, type ReactNode } from 'react'
 import Chip from '@mui/material/Chip'
 import { makeStyles } from 'tss-react/mui'
 import { useTranslation } from 'react-i18next'
@@ -33,6 +33,7 @@ import { ChangeType } from 'medical-domain'
 
 interface CustomChangeChipProps {
   changeType: ChangeType
+  label?: ReactNode
 }
 
 const useStyles = makeStyles<{ backgroundColor: string }>()((theme, { backgroundColor }) => ({
@@ -45,7 +46,7 @@ const useStyles = makeStyles<{ backgroundColor: string }>()((theme, { background
 
 type ChipVariant = 'info' | 'error' | 'success'
 
-export const CustomChangeChip: FC<CustomChangeChipProps> = ({ changeType }) => {
+export const CustomChangeChip: FC<CustomChangeChipProps> = ({ changeType, label }) => {
   const { t } = useTranslation()
 
   const computeStyle = (): { variantColor: ChipVariant, backgroundColor: string } => {
@@ -65,7 +66,7 @@ export const CustomChangeChip: FC<CustomChangeChipProps> = ({ changeType }) => {
 
   return (
     <Chip
-      label={t(changeType)}
+      label={label ?? t(changeType)}
       color={variantColor}
       variant="outlined"
       className={classes.customChip}

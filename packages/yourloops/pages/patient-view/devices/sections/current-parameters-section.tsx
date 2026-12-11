@@ -27,15 +27,11 @@
 
 import React, { type FC } from 'react'
 import { DeviceSystem, PumpSettings, Unit } from 'medical-domain'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import CardHeader from '@mui/material/CardHeader'
 import { useTranslation } from 'react-i18next'
 import Button from '@mui/material/Button'
 import FileCopyIconOutlined from '@mui/icons-material/FileCopyOutlined'
 import { useTheme } from '@mui/material/styles'
 import Grid from '@mui/material/Grid'
-import { makeStyles } from 'tss-react/mui'
 import { DeviceInfoTable } from '../../../../components/device/device-info-table'
 import { PumpInfoTable } from '../../../../components/device/pump-info-table'
 import { CgmInfoTable } from '../../../../components/device/cgm-info-table'
@@ -52,20 +48,16 @@ import { DownloadDocumentButton } from '../../../../components/buttons/download-
 import { getIfuDocumentName } from '../../../../lib/medical-files/medical-files.utils'
 import Tooltip from '@mui/material/Tooltip'
 import { useAuth } from '../../../../lib/auth'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import { DeviceSectionContainer } from './device-section-container'
 
 interface CurrentParametersSectionProps {
   pumpSettings: PumpSettings
 }
 
-const useStyles = makeStyles()(() => ({
-  cardHeaderAction: {
-    marginTop: 0
-  }
-}))
-
 export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pumpSettings }) => {
   const theme = useTheme()
-  const { classes } = useStyles()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { t, i18n } = useTranslation()
   const { device, pump, cgm, parameters, mobileApplication } = pumpSettings.payload
   const { user } = useAuth()
@@ -82,64 +74,58 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
   formatParameters(parameters)
 
   return (
-    <Card variant="outlined" sx={{ padding: theme.spacing(2) }} data-testid="current-parameters-section">
-      <CardHeader
-        title={t('devices-and-current-parameters')}
-        subheader={`${t('last-upload:')} ${lastUploadDate}`}
-        action={
-          <Box sx={{ marginTop: theme.spacing(3), display: 'flex', flexDirection: 'column',
-            gap: theme.spacing(2), mx: theme.spacing(1) }}>
-            {ifuDocumentName &&
-              <DownloadDocumentButton
-                documentName={ifuDocumentName}
-                metricName="current-parameters-download-ifu"
-                labelKey="button-download-ifu"
-                size="large"
-              />
-            }
-            <Tooltip title={t('text-copy')}>
-              <Button
-                data-test-id={"copy-parameters-button"}
-                variant="outlined"
-                disableElevation
-                color="inherit"
-                onClick={onClickCopyButton}
-                aria-label={t('text-copy')}
-                sx={{ alignSelf: 'end', marginLeft: theme.spacing(2), minWidth: 0, padding: theme.spacing(1) }}
-              >
-                <FileCopyIconOutlined />
-              </Button>
-            </Tooltip>
-
-          </Box>
-        }
-        classes={{
-          action: classes.cardHeaderAction
-        }}
-      />
-      <CardContent>
-        <Grid
-          container
-          spacing={4}
-          rowSpacing={4}
-        >
-          <Grid size={{ xs: 12, sm: 6 }}>
-            {device.name == DeviceSystem.Dblg1
-              && <DeviceInfoTable device={device} />
-            }
-            {device.name.toUpperCase() == DeviceSystem.Dblg2
-              && <MobileAppInfoTable app={mobileApplication} device={device} />
-            }
-            <PumpInfoTable pump={pump} />
-            <CgmInfoTable cgm={cgm} />
-          </Grid>
-          <Grid
-            data-testid="parameters-container"
-            size={{ xs: 12, sm: 6 }}>
-            <ParameterList parameters={parameters} />
-          </Grid>
+    <DeviceSectionContainer
+      title={t('devices-and-current-parameters')}
+      subheader={`${t('last-upload:')} ${lastUploadDate}`}
+      action={isMobile ? undefined : (
+        <Box sx={{ marginTop: theme.spacing(3), display: 'flex', flexDirection: 'column',
+          gap: theme.spacing(2), mx: theme.spacing(1) }}>
+          {ifuDocumentName &&
+            <DownloadDocumentButton
+              documentName={ifuDocumentName}
+              metricName="current-parameters-download-ifu"
+              labelKey="button-download-ifu"
+              size="large"
+            />
+          }
+          <Tooltip title={t('text-copy')}>
+            <Button
+              data-test-id={"copy-parameters-button"}
+              variant="outlined"
+              disableElevation
+              color="inherit"
+              onClick={onClickCopyButton}
+              aria-label={t('text-copy')}
+              sx={{ alignSelf: 'end', marginLeft: theme.spacing(2), minWidth: 0, padding: theme.spacing(1) }}
+            >
+              <FileCopyIconOutlined />
+            </Button>
+          </Tooltip>
+        </Box>
+      )}
+      testId="current-parameters-section"
+    >
+      <Grid
+        container
+        spacing={4}
+        rowSpacing={4}
+      >
+        <Grid size={{ xs: 12, sm: 6 }}>
+          {device.name == DeviceSystem.Dblg1
+            && <DeviceInfoTable device={device} />
+          }
+          {device.name.toUpperCase() == DeviceSystem.Dblg2
+            && <MobileAppInfoTable app={mobileApplication} device={device} />
+          }
+          <PumpInfoTable pump={pump} />
+          <CgmInfoTable cgm={cgm} />
         </Grid>
-      </CardContent>
-    </Card>
+        <Grid
+          data-testid="parameters-container"
+          size={{ xs: 12, sm: 6 }}>
+          <ParameterList parameters={parameters} />
+        </Grid>
+      </Grid>
+    </DeviceSectionContainer>
   )
 }
