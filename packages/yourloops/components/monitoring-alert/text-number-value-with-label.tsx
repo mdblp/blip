@@ -31,6 +31,8 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { Unit } from 'medical-domain'
 import React, { FC } from 'react'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface TextNumberValueWithLabelProps {
   dataTestId: string
@@ -62,6 +64,8 @@ export const TextNumberValueWithLabel: FC<TextNumberValueWithLabelProps> = (prop
     onChange
   } = props
 
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const hasError = !!errorMessage
   const inputStep = unit === Unit.MilligramPerDeciliter ? INPUT_STEP_MGDL : INPUT_STEP_MMOLL
 
@@ -72,11 +76,14 @@ export const TextNumberValueWithLabel: FC<TextNumberValueWithLabelProps> = (prop
         display: "flex",
         alignItems: "center",
         paddingBottom: 1,
-        position: "relative"
+        position: "relative",
+        flex: isMobile ? 1 : undefined
       }}>
-      <Typography>{label}</Typography>
+      {!isMobile && <Typography>{label}</Typography>}
       <TextField
         disabled={isReadonly}
+        label={isMobile ? label : undefined}
+        fullWidth={isMobile}
         value={value}
         error={hasError}
         helperText={hasError ? errorMessage : ''}
@@ -93,7 +100,7 @@ export const TextNumberValueWithLabel: FC<TextNumberValueWithLabelProps> = (prop
             'aria-label': ariaLabel,
           }
         }}
-        sx={{ mx: 1, maxWidth: '150px' }}
+        sx={isMobile ? undefined : { mx: 1, maxWidth: '150px' }}
         onChange={onChange}
       />
     </Box>

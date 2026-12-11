@@ -30,6 +30,8 @@ import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
 import React, { FC } from 'react'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface MonitoringAlertTitleProps {
   label: string
@@ -38,10 +40,12 @@ interface MonitoringAlertTitleProps {
 
 export const MonitoringAlertTitle: FC<MonitoringAlertTitleProps> = (props) => {
   const { label, icon } = props
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   return (
-    <ListItem>
-      <ListItemIcon>
+    <ListItem disableGutters={isMobile} sx={isMobile ? { py: 0 } : undefined}>
+      <ListItemIcon sx={isMobile ? { minWidth: 40 } : undefined}>
         {icon}
       </ListItemIcon>
       <ListItemText>

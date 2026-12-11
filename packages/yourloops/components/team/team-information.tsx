@@ -59,6 +59,8 @@ import {
   SaveRounded
 } from '@mui/icons-material'
 import Button from '@mui/material/Button'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import Alert from '@mui/material/Alert'
 import { Chip } from '@mui/material'
 import IconActionButton from '../buttons/icon-action'
@@ -86,6 +88,8 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
   const teamHook = useTeam()
   const alert = useAlert()
   const { classes } = useStyles()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const authContext = useAuth()
   const loggedInUserId = authContext.user?.id
   const isUserPatient = authContext.user?.isUserPatient()
@@ -158,16 +162,22 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
 
   return (
     <Box data-testid="team-information">
-      <Box className={commonTeamClasses.root}>
-        <Box className={commonTeamClasses.categoryHeader}>
-          <CardHeader title={t('team-information')} />
+      <Box
+        className={commonTeamClasses.root}
+        sx={isMobile ? { [`& .${commonTeamClasses.icon}`]: isReadonly ? { mr: 2 } : { display: 'none' } } : undefined}
+      >
+        <Box className={commonTeamClasses.categoryHeader} style={isMobile ? { marginBottom: 0 } : undefined}>
+          <CardHeader
+            title={t('team-information')}
+            sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
+          />
           {isUserPatient &&
             <LeaveTeamButton team={team} />
           }
         </Box>
 
         {!isUserPatient &&
-          <Box sx={{ px: 2, pb: 3, width: 'fit-content' }} data-testid="team-information-alert">
+          <Box sx={{ px: 2, pb: 3, width: isMobile ? 'auto' : 'fit-content' }} data-testid="team-information-alert">
             <Alert severity="info">
               {isUserAdmin ? t('team-modal-create-info') : t('only-admins-can-edit')}
             </Alert>
@@ -199,7 +209,7 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
         </Box>
 
         <Box
-          sx={{ display: 'flex', width: '100%', px: 2 }}
+          sx={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', width: '100%', px: 2 }}
           data-testid="team-info-form"
         >
           <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
@@ -289,7 +299,7 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
             </Box>
           </Box>
 
-          <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%', marginLeft: 4 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%', marginLeft: isMobile ? 0 : 4 }}>
             <Box className={classes.fieldItem}>
               <LocationOnRounded className={commonTeamClasses.icon} />
               <TextField
@@ -363,7 +373,7 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
       </Box>
 
       {isUserAdmin &&
-        <Box sx={{ display: 'flex', justifyContent: 'flex-end', width: '100%', px: 2, pt: 2 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', width: '100%', px: 2, pt: isMobile ? 0 : 2 }}>
           <Button
             data-testid="team-information-save-button"
             disabled={!hasUpdates() || isFormInvalid}
@@ -371,6 +381,8 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
             variant="contained"
             disableElevation
             onClick={handleValidateModal}
+            fullWidth={isMobile}
+            sx={isMobile ? { borderRadius: 4 } : undefined}
             startIcon={<SaveRounded />}
           >
             {t('button-save')}
