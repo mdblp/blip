@@ -26,7 +26,7 @@
  */
 
 import * as d3 from 'd3'
-import { plotBasalLegend, plotBgLegend, plotBolusLegend, plotCarbsLegend } from './legends'
+import { plotBasalLegend, plotBgLegend, plotBolusLegend, plotBolusLegendButton, plotCarbsLegend } from './legends'
 import { type LabelsLayerPool } from '../../../../models/plot-methods/labels-layer-pool.model'
 
 describe('legends', () => {
@@ -187,5 +187,30 @@ describe('legends', () => {
     expect(background.getAttribute('y')).toBe('-10.75')
 
     expect(getTransforms(legend, ':scope > text')).toEqual(['translate(-66.75,0)'])
+  })
+
+  it('should draw the bolus legend button right-aligned at the end of the pool and call the click handler', () => {
+    const onClick = jest.fn()
+    plotBolusLegendButton(setup(), AXIS_GUTTER, { baseline: 4, horizontalMargin: 8, onClick })
+
+    const button = document.getElementById('poolTest_legend_button')!
+    expect(button.getAttribute('data-testid')).toBe('poolTest_legend_button')
+    expect(button.getAttribute('role')).toBe('button')
+    expect(button.getAttribute('aria-label')).toBe('Open bolus & carbohydrates legend')
+    expect(button.getAttribute('tabindex')).toBe('0')
+    expect(button.getAttribute('transform')).toBe('translate(827,96)')
+    expect(button.querySelector('path')).not.toBeNull()
+
+    // The tap area must stop at the pool top (y = baseline) so it does not catch taps on the chart
+    const hitArea = button.querySelector('rect')!
+    expect(Number(hitArea.getAttribute('y')) + Number(hitArea.getAttribute('height'))).toBe(4)
+
+    button.dispatchEvent(new MouseEvent('click'))
+    expect(onClick).toHaveBeenCalledTimes(1)
+
+    button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
+    button.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }))
+    button.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))
+    expect(onClick).toHaveBeenCalledTimes(3)
   })
 })

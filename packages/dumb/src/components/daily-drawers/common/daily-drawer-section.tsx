@@ -27,6 +27,7 @@
 
 import Box from '@mui/material/Box'
 import Divider from '@mui/material/Divider'
+import Typography from '@mui/material/Typography'
 import React, { type FunctionComponent } from 'react'
 import { computeDateValue } from '../../../utils/tooltip/tooltip.util'
 import { type DateTitle } from '../../tooltips/common/tooltip/tooltip'
@@ -46,7 +47,7 @@ export const DailyDrawerSection: FunctionComponent<DailyDrawerSectionProps> = (p
     <>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, paddingX: 3, paddingBottom: 2 }}>
         {icon}
-        <Box component="span" sx={{ fontWeight: 'bold', flexGrow: 1 }}>{title}</Box>
+        <Typography component="span" sx={{ fontWeight: 'bold', flexGrow: 1 }}>{title}</Typography>
         <span data-testid="daily-drawer-date">{computeDateValue(dateTitle)}</span>
       </Box>
       {hasHeaderDivider && <Divider />}

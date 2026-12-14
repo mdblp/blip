@@ -44,6 +44,7 @@ import {
   checkDailyViewChartsDblg1,
   checkDailyViewChartsDblg2,
   checkDailyViewMobileAlarmEventDrawers,
+  checkDailyViewMobileBolusLegendDrawer,
   checkDailyViewMobileBasalDrawers,
   checkDailyViewTotalInsulinStatWidget,
   checkDailyViewMobileBolusDrawers,
@@ -218,6 +219,7 @@ export const testDailyViewMobileDrawers = async () => {
   await checkDailyViewMobileBolusDrawers()
   await checkDailyViewMobileEatingShortlyDrawer()
   await checkDailyViewMobileRescueCarbsDrawers()
+  await checkDailyViewMobileBolusLegendDrawer()
   await checkDailyViewMobileIobDrawer()
   await checkDailyViewMobileBasalDrawers()
   await checkDailyViewMobileEventsSuperpositionDrawer()

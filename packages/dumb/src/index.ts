@@ -67,6 +67,7 @@ export {
 export { AlarmEventDrawer } from './components/daily-drawers/alarm-event-drawer/alarm-event-drawer'
 export { BasalDrawer } from './components/daily-drawers/basal-drawer/basal-drawer'
 export { BolusDrawer } from './components/daily-drawers/bolus-drawer/bolus-drawer'
+export { BolusLegendDrawer } from './components/daily-drawers/bolus-legend-drawer/bolus-legend-drawer'
 export { EatingShortlyDrawer } from './components/daily-drawers/eating-shortly-drawer/eating-shortly-drawer'
 export { EventsSuperpositionDrawer } from './components/daily-drawers/events-superposition-drawer/events-superposition-drawer'
 export { IobDrawer } from './components/daily-drawers/iob-drawer/iob-drawer'
@@ -138,6 +139,7 @@ export {
   plotBasalLegend,
   plotBgLegend,
   plotBolusLegend,
+  plotBolusLegendButton,
   plotCarbsLegend
 } from './modules/plot-methods/chart-background/legends/legends'
 export { plotRescueCarbs } from './modules/plot-methods/charts/bolus-carbs/rescue-carbs'

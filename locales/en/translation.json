@@ -204,6 +204,7 @@
   "month": "month",
   "months": "months",
   "note": "Note",
+  "open-bolus-carbs-legend": "Open bolus & carbohydrates legend",
   "pdf-date-range": "Date range: {{range}}",
   "pdf-footer-center-text": "Diabeloop - {{appURL}}",
   "second": "second",
