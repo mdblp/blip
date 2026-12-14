@@ -70,7 +70,7 @@ export const MemberCard: FC<MemberCardProps> = (props) => {
           <Typography
             variant="body1"
             fontWeight="bold"
-            sx={{ flexGrow: 1, fontStyle: currentUserIsPending ? 'italic' : undefined }}
+            sx={{ flexGrow: 1, minWidth: 0, overflowWrap: 'anywhere', fontStyle: currentUserIsPending ? 'italic' : undefined }}
             data-testid={`${rowId}-member-full-name`}
           >
             {currentUserIsPending ? t('pending-name') : memberFullName}
@@ -91,7 +91,7 @@ export const MemberCard: FC<MemberCardProps> = (props) => {
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, px: 2, py: 1 }}>
           <Typography variant="body1">{t('email')}</Typography>
-          <Typography variant="body1" sx={{ textAlign: 'right', fontWeight: 'bold', overflowWrap: 'break-word', pr: '9px' }}
+          <Typography variant="body1" sx={{ minWidth: 0, textAlign: 'right', fontWeight: 'bold', overflowWrap: 'break-word', pr: '9px' }}
                       data-testid={`${rowId}-member-email`}>{teamMember.email}</Typography>
         </Box>
         <Box
@@ -100,6 +100,7 @@ export const MemberCard: FC<MemberCardProps> = (props) => {
         >
           <Typography variant="body1">{t('admin')}</Typography>
           <Switch
+            slotProps={{ input: { 'aria-label': `${t('admin')}: ${memberFullName ?? teamMember.email}` } }}
             disabled={adminToggleDisabled}
             data-testid="members-row-checkbox"
             checked={currentUserIsAdmin}
