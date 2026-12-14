@@ -28,7 +28,7 @@ import moment from 'moment-timezone'
 import * as d3 from 'd3'
 
 import { MS_IN_DAY } from 'medical-domain'
-import { plotScrollBar } from 'dumb'
+import { addSwipe, plotScrollBar, removeSwipe } from 'dumb'
 
 /**
  * @param {import('events').EventEmitter} emitter
@@ -97,6 +97,8 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
       .attr('id', id)
       .attr('width', width)
       .attr('height', height)
+      // The browser only scrolls the page vertically on the chart, a horizontal swipe pans the chart
+      .style('touch-action', 'pan-y')
 
     container.poolGroup = container.mainGroup
       .append('g')
@@ -428,7 +430,10 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
     const { xScale } = container
 
     // The d3 zoom behaviour is only used to pan: the scale is locked at 1
-    nav.pan = d3.zoom().scaleExtent([1, 1])
+    // Touch is handled below: d3 zoom cancels every touchmove, which blocks the vertical page scroll on mobile
+    nav.pan = d3.zoom()
+      .scaleExtent([1, 1])
+      .filter((event) => !event.type.startsWith('touch') && !event.ctrlKey && !event.button)
     nav.pan.on('zoom', (event) => container.onPan(event))
     nav.pan.on('end', container.onPanEnd)
 
@@ -436,11 +441,20 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
 
     container.mainGroup.call(nav.pan)
 
+    container.mainGroup.call(addSwipe({
+      canPan: () => !container.loadingInProgress,
+      getTranslation: () => nav.currentTranslation,
+      getMaxTranslation: () => nav.maxTranslation,
+      onPanStart: container.onManualPanStart,
+      onPan: (translation) => container.mainGroup.call(nav.pan.transform, d3.zoomIdentity.translate(translation, 0)),
+      onPanEnd: container.onManualPanEnd
+    }))
+
     return container
   }
 
-  /** Drag of the scroll bar thumb below the daily graph */
-  container.onScrollBarDragStart = () => {
+  /** Pan by the user with the scroll bar thumb or a swipe on the chart */
+  container.onManualPanStart = () => {
     container.inTransition(true)
   }
 
@@ -450,7 +464,7 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
     container.mainGroup.call(nav.pan.transform, d3.zoomIdentity.translate(nav.currentTranslation, 0))
   }
 
-  container.onScrollBarDragEnd = () => {
+  container.onManualPanEnd = () => {
     if (container.mainSVG === null) {
       // Drag ended after destroy
       return
@@ -472,9 +486,9 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
       width,
       axisGutter,
       canDrag: () => nav.pan !== null && !container.loadingInProgress,
-      onDragStart: container.onScrollBarDragStart,
+      onDragStart: container.onManualPanStart,
       onDrag: container.onScrollBarDrag,
-      onDragEnd: container.onScrollBarDragEnd
+      onDragEnd: container.onManualPanEnd
     })
     container.scrollNav.datum(container.xScale.domain()[0]).call(renderScrollBar)
 
@@ -527,6 +541,7 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
       nav.pan.on('zoom', _.noop)
       nav.pan.on('end', _.noop)
     }
+    container.mainGroup.call(removeSwipe)
     container.emitter.removeAllListeners()
     container.mainSVG.remove()
     container.pools.forEach(pool => pool.destroy())
