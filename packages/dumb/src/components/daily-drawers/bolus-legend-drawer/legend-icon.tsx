@@ -42,19 +42,19 @@ export const LegendIcon: FunctionComponent<LegendIconProps> = (props) => {
   switch (entry.shape) {
     case LegendShape.Circle:
       return (
-        <svg width={ICON_SIZE} height={ICON_SIZE} style={ICON_STYLE} viewBox="0 0 16 16">
+        <svg aria-hidden="true" width={ICON_SIZE} height={ICON_SIZE} style={ICON_STYLE} viewBox="0 0 16 16">
           <circle className={entry.className} cx={8} cy={8} r={6} />
         </svg>
       )
     case LegendShape.Rect:
       return (
-        <svg width={ICON_SIZE} height={ICON_SIZE} style={ICON_STYLE} viewBox="0 0 16 16">
+        <svg aria-hidden="true" width={ICON_SIZE} height={ICON_SIZE} style={ICON_STYLE} viewBox="0 0 16 16">
           <rect className={`${BOLUS_LEGEND_CLASSES} ${entry.className}`} x={2} y={2} width={12} height={12} />
         </svg>
       )
     case LegendShape.Ride:
       return (
-        <svg width={ICON_SIZE} height={ICON_SIZE} style={ICON_STYLE} viewBox="-18 -13 12 14">
+        <svg aria-hidden="true" width={ICON_SIZE} height={ICON_SIZE} style={ICON_STYLE} viewBox="-18 -13 12 14">
           {BOLUS_RIDE_PATHS.map((path) => <path key={path} d={path} fill="white" stroke="black" strokeWidth={0.5} />)}
         </svg>
       )
