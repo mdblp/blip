@@ -49,7 +49,7 @@ import {
   drawCircle,
   drawText,
   drawVerticalRectangle,
-  getTooltipContainer
+  bindElementHoverOrTap
 } from '../../../../utils/daily-chart/daily-chart.util'
 
 const BOLUS_WIDTH = 12
@@ -406,14 +406,7 @@ const setupMealEventHandlers = (
 ): void => {
   const highlight = pool.highlight('.d3-wizard-group, .d3-bolus-group')
 
-  mealGroup
-    .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: Wizard) {
-      highlight.on(d3.select(this))
-      options.onElementHover({
-        data: d,
-        rect: getTooltipContainer(this)
-      })
-    })
+  bindElementHoverOrTap(mealGroup, options.onElementHover, (element) => highlight.on(d3.select(element)))
     .on('mouseout', function (this: SVGGElement) {
       highlight.off()
       options.onElementOut()

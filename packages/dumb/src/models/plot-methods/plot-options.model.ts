@@ -35,4 +35,4 @@ export interface PlotOptions<T> {
   tidelineData: MedicalDataService
 }
 
-export type OnElementHoverFunction<T> = (data: { data: T; rect: DOMRect, class?: string }) => void
+export type OnElementHoverFunction<T> = (data: { data: T; rect: DOMRect, class?: string, eventType?: string }) => boolean | void

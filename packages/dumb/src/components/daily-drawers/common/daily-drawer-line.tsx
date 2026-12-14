@@ -27,20 +27,26 @@
 
 import React, { type FunctionComponent } from 'react'
 import Box from '@mui/material/Box'
+import { TooltipColor } from '../../../models/enums/tooltip-color.enum'
 import { formatNumberForLang } from '../../stats/stats.util'
+import { getClassByTooltipColor } from '../../tooltips/common/tooltip-line/tooltip-line.util'
 
 interface DailyDrawerLineProps {
   label: string
   value?: number | string
   units?: string
   isBold?: boolean
+  customColor?: TooltipColor
 }
 
 export const DailyDrawerLine: FunctionComponent<DailyDrawerLineProps> = (props) => {
-  const { label, value, units, isBold } = props
+  const { label, value, units, isBold, customColor } = props
 
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'space-between', fontWeight: isBold ? 'bold' : undefined }}>
+    <Box
+      className={customColor ? getClassByTooltipColor(customColor) : undefined}
+      sx={{ display: 'flex', justifyContent: 'space-between', fontWeight: isBold ? 'bold' : undefined }}
+    >
       <span>{label}</span>
       {value !== undefined && <span>{formatNumberForLang(value)}{units && ` ${units}`}</span>}
     </Box>

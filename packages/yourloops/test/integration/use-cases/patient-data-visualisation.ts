@@ -44,14 +44,23 @@ import {
   checkDailyViewChartsDblg1,
   checkDailyViewChartsDblg2,
   checkDailyViewMobileAlarmEventDrawers,
+  checkDailyViewMobileBasalDrawers,
+  checkDailyViewTotalInsulinStatWidget,
+  checkDailyViewMobileBolusDrawers,
   checkDailyViewMobileCalendarSelection,
+  checkDailyViewMobileConfidentialMode,
   checkDailyViewMobileDateBeyondMostRecent,
+  checkDailyViewMobileEatingShortlyDrawer,
   checkDailyViewMobileEventsSuperpositionDrawer,
+  checkDailyViewMobileIobDrawer,
   checkDailyViewMobileNavigation,
   checkDailyViewMobileNightModeDrawer,
+  checkDailyViewMobileNote,
   checkDailyViewMobileParameterDrawer,
   checkDailyViewMobilePhysicalActivityDrawers,
+  checkDailyViewMobileRescueCarbsDrawers,
   checkDailyViewMobileReservoirChangeDrawer,
+  checkDailyViewMobileTimeChangeDrawers,
   checkDailyViewMobileWarmUpDrawers,
   checkDailyViewMobileZenModeDrawers,
   checkDailyViewMobileStats,
@@ -100,8 +109,7 @@ import { checkShowParametersButtonIsNotDisplayed } from '../assert/show-paramete
 import {
   checkAverageGlucoseStatWidget,
   checkStandardDeviationStatWidget,
-  checkTimeInRangeStatsTitle,
-  checkTotalInsulinStatWidget
+  checkTimeInRangeStatsTitle
 } from '../assert/stats.assert'
 import { checkTrendsStatsWidgetsTooltips } from '../assert/trends-view.assert'
 import { type Router } from '../models/router.model'
@@ -173,7 +181,7 @@ export const testDailyViewTooltipsAndValuesMgdl = async (nowDate: Date) => {
 
   await checkAverageGlucoseStatWidget('Avg. Glucose (CGM)mg/dL101')
   await checkStandardDeviationStatWidget('Standard Deviation (22-180)mg/dL79')
-  await checkTotalInsulinStatWidget('Total Delivered Insulin71.2UMeal bolus85.4 %60.8UBasal & correction bolus1.8 %1.3UManual bolus7.2 %5.1UPen bolus5.8 %4.1U')
+  await checkDailyViewTotalInsulinStatWidget()
 }
 
 export const testDailyViewChartsDblg1 = () => {
@@ -207,12 +215,20 @@ export const testDailyViewMobileDrawers = async () => {
   await checkDailyViewMobileParameterDrawer()
   await checkDailyViewMobilePhysicalActivityDrawers()
   await checkDailyViewMobileAlarmEventDrawers()
+  await checkDailyViewMobileBolusDrawers()
+  await checkDailyViewMobileEatingShortlyDrawer()
+  await checkDailyViewMobileRescueCarbsDrawers()
+  await checkDailyViewMobileIobDrawer()
+  await checkDailyViewMobileBasalDrawers()
   await checkDailyViewMobileEventsSuperpositionDrawer()
+  await checkDailyViewMobileNote()
+  await checkDailyViewMobileConfidentialMode()
 }
 
 export const testDailyViewXAxisMobileTimezoneChange = async () => {
   await checkDailyViewChartMobileLayout()
   checkDailyViewXAxisMobileTimezoneChange()
+  await checkDailyViewMobileTimeChangeDrawers()
 }
 
 export const testDailyViewChartsDblg2 = () => {

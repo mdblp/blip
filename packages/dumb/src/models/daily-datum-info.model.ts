@@ -25,11 +25,14 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+import { type TooltipColor } from './enums/tooltip-color.enum'
+
 export interface DailyDatumLine {
   label: string
-  value: number | string
+  value?: number | string
   units?: string
   isBold?: boolean
+  customColor?: TooltipColor
 }
 
 export interface DailyDatumInfo {

@@ -31,6 +31,7 @@ import styles from './tooltip-line.css'
 import { TooltipColor } from '../../../../models/enums/tooltip-color.enum'
 import Box from '@mui/material/Box'
 import { formatNumberForLang } from '../../../stats/stats.util'
+import { getClassByTooltipColor } from './tooltip-line.util'
 
 interface TooltipLineProps {
   label: string
@@ -43,15 +44,6 @@ interface TooltipLineProps {
 export const TooltipLine: FunctionComponent<TooltipLineProps> = (props) => {
   const { customColor, isBold, label, value, units } = props
   const isValueDefined = value !== undefined && value !== null
-
-  const getClassByTooltipColor = (tooltipColor: TooltipColor): string => {
-    switch (tooltipColor) {
-      case TooltipColor.DarkGray:
-        return styles.colorDarkGray
-      case TooltipColor.Undelivered:
-        return styles.colorUndelivered
-    }
-  }
 
   const getGlobalClasses = (): string => {
     const textClass = isBold ? commonStyles.rowBold : commonStyles.row

@@ -36,7 +36,7 @@ import { type PlotFunction } from '../../../../models/plot-methods/plot-function
 import { type PlotOptions } from '../../../../models/plot-methods/plot-options.model'
 import { type PlotSelection } from '../../../../models/plot-methods/plot-selection.model'
 import { type Pool } from '../../../../models/plot-methods/pool.model'
-import { drawImage, getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
+import { drawImage, bindElementHoverOrTap } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 
 // ID generator for consistent element identification
@@ -155,13 +155,7 @@ export const plotTimeZoneChange = (
       )
 
       // Step 4: Set up event handlers
-      timeChangeGroup
-        .on('mouseover', function (this: SVGGElement, _event: MouseEvent, d: TimeZoneChange) {
-          options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this)
-          })
-        })
+      bindElementHoverOrTap(timeChangeGroup, options.onElementHover)
         .on('mouseout', function (this: SVGGElement) {
           options.onElementOut()
         })

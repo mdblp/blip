@@ -19,14 +19,18 @@ import bows from 'bows'
 import {
   AlarmEventDrawer,
   AlarmEventTooltip,
+  BasalDrawer,
   BasalTooltip,
   BloodGlucoseTooltip,
+  BolusDrawer,
   BolusTooltip,
   ChartFooter,
   ConfidentialTooltip,
+  EatingShortlyDrawer,
   EatingShortlyTooltip,
   EventsSuperpositionDrawer,
   EventsSuperpositionPopover,
+  IobDrawer,
   IobTooltip,
   NewNoteTooltip,
   NightModeDrawer,
@@ -36,9 +40,11 @@ import {
   ParameterTooltip,
   PhysicalActivityDrawer,
   PhysicalTooltip,
+  RescueCarbsDrawer,
   RescueCarbsTooltip,
   ReservoirChangeDrawer,
   ReservoirTooltip,
+  TimeChangeDrawer,
   TimeChangeTooltip,
   WarmUpDrawer,
   WarmUpTooltip,
@@ -665,20 +671,29 @@ class Daily extends React.Component {
     this.setState({ tooltip })
   }
 
+  // On touch screens, mouseover is emulated by the browser at the last touch position, and can be fired without a tap
+  // (e.g. when the content under that position changes after a pan or when closing a drawer): only a click opens a drawer
+  // Returns whether a tooltip or a drawer was opened
   openTooltipOrDrawer = (metricName, TooltipComponent, DrawerComponent, datum, props) => {
+    const isClick = datum.eventType === 'click'
     if (this.shouldOpenDrawer()) {
-      this.openDrawer(metricName, DrawerComponent, datum, props)
-      return
+      if (isClick) {
+        this.openDrawer(metricName, DrawerComponent, datum, props)
+      }
+      return isClick
     }
-    this.openTooltip(metricName, TooltipComponent, datum, props)
+    if (!isClick) {
+      this.openTooltip(metricName, TooltipComponent, datum, props)
+    }
+    return !isClick
   }
 
   handleBasalHover = (datum) => {
-    this.openTooltip('daily-basal', BasalTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    return this.openTooltipOrDrawer('daily-basal', BasalTooltip, BasalDrawer, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleBolusHover = (datum) => {
-    this.openTooltip('daily-bolus', BolusTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    return this.openTooltipOrDrawer('daily-bolus', BolusTooltip, BolusDrawer, datum, { bgPrefs: this.props.bgPrefs })
   }
 
   handleSMBGHover = (datum) => {
@@ -690,15 +705,15 @@ class Daily extends React.Component {
   }
 
   handleCarbHover = (datum) => {
-    this.openTooltip('daily-carb', RescueCarbsTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-carb', RescueCarbsTooltip, RescueCarbsDrawer, datum, {})
   }
 
   handleEatingShortlyHover = (datum) => {
-    this.openTooltip('daily-eating-shortly', EatingShortlyTooltip, datum, {})
+    this.openTooltipOrDrawer('daily-eating-shortly', EatingShortlyTooltip, EatingShortlyDrawer, datum, {})
   }
 
   handleIobHover = (datum) => {
-    this.openTooltip('daily-iob', IobTooltip, datum, {})
+    return this.openTooltipOrDrawer('daily-iob', IobTooltip, IobDrawer, datum, {})
   }
 
   handleReservoirHover = (datum) => {
@@ -726,6 +741,10 @@ class Daily extends React.Component {
   }
 
   handleNoteHover = (datum) => {
+    // On touch screens, a tap opens the note modal: no tooltip behind it
+    if (this.shouldOpenDrawer()) {
+      return
+    }
     this.openTooltip('daily-note', NoteTooltip, datum, {})
   }
 
@@ -740,7 +759,7 @@ class Daily extends React.Component {
   }
 
   handleTimeChangeHover = (datum) => {
-    this.openTooltip('daily-time-change', TimeChangeTooltip, datum, {})
+    return this.openTooltipOrDrawer('daily-time-change', TimeChangeTooltip, TimeChangeDrawer, datum, {})
   }
 
   handleZenModeHover = (datum) => {
@@ -748,6 +767,10 @@ class Daily extends React.Component {
   }
 
   handleConfidentialHover = (datum) => {
+    // On touch screens, tapping a confidential mode zone does nothing
+    if (this.shouldOpenDrawer()) {
+      return
+    }
     AnalyticsApi.trackHover('daily-confidential')
     this.updateDatumHoverForTooltip(datum)
     const tooltip = (

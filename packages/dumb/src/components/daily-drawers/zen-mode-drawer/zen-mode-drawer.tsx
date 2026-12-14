@@ -25,13 +25,13 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import Avatar from '@mui/material/Avatar'
 import { type TimePrefs, type ZenMode } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
 import colors from '../../../styles/colors.css'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { getZenModeInfo } from '../../../utils/zen-mode/zen-mode.util'
 import { DailyDrawer } from '../common/daily-drawer'
+import { DailyDrawerAvatar } from '../common/daily-drawer-avatar'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
 import { DailyDrawerLine } from '../common/daily-drawer-line'
 
@@ -50,7 +50,7 @@ export const ZenModeDrawer: FunctionComponent<ZenModeDrawerProps> = (props) => {
   return (
     <DailyDrawer onClose={onClose}>
       <DailyDrawerSection
-        icon={<Avatar sx={{ bgcolor: colors.zenMode, width: 48, height: 48, fontSize: 'inherit' }}>{ZEN_MODE_TEXT}</Avatar>}
+        icon={<DailyDrawerAvatar backgroundColor={colors.zenMode}>{ZEN_MODE_TEXT}</DailyDrawerAvatar>}
         title={title}
         dateTitle={getDateTitleForBaseDatum(zenMode, timePrefs)}
         content={<>{lines.map((line) => <DailyDrawerLine key={line.label} {...line} />)}</>}
