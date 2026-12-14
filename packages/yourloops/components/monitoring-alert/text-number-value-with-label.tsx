@@ -88,7 +88,7 @@ export const TextNumberValueWithLabel: FC<TextNumberValueWithLabelProps> = (prop
         error={hasError}
         helperText={hasError ? errorMessage : ''}
         type="number"
-        size="small"
+        size={isMobile ? "medium" : "small"}
         slotProps={{
           input: {
             endAdornment: <InputAdornment position="end">{unit}</InputAdornment>,

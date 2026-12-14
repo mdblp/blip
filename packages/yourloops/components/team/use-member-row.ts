@@ -45,7 +45,7 @@ interface UseMemberRowProps {
 }
 
 export function useMemberRow({ team, teamMember, refreshParent }: UseMemberRowProps) {
-  const rowId = teamMember.userId.replace(/@/g, '_')
+  const rowId = teamMember.userId.replaceAll('@', '_')
   const teamHook = useTeam()
   const authContext = useAuth()
   const alert = useAlert()
