@@ -28,30 +28,7 @@ import moment from 'moment-timezone'
 import * as d3 from 'd3'
 
 import { MS_IN_DAY } from 'medical-domain'
-import { plotScrollBar } from 'dumb'
-
-/** Distance (in px) a finger moves before the swipe direction is locked */
-const SWIPE_DIRECTION_THRESHOLD_PX = 5
-
-const SwipeDirection = Object.freeze({
-  Undetermined: 'undetermined',
-  /** Pans the chart */
-  Horizontal: 'horizontal',
-  /** Scrolls the page */
-  Vertical: 'vertical'
-})
-
-/**
- * @param {number} dx Horizontal distance since the start of the swipe
- * @param {number} dy Vertical distance since the start of the swipe
- * @returns {string} A SwipeDirection, undetermined until the finger moved enough
- */
-function getSwipeDirection(dx, dy) {
-  if (Math.abs(dx) < SWIPE_DIRECTION_THRESHOLD_PX && Math.abs(dy) < SWIPE_DIRECTION_THRESHOLD_PX) {
-    return SwipeDirection.Undetermined
-  }
-  return Math.abs(dx) > Math.abs(dy) ? SwipeDirection.Horizontal : SwipeDirection.Vertical
-}
+import { addSwipe, plotScrollBar, removeSwipe } from 'dumb'
 
 /**
  * @param {import('events').EventEmitter} emitter
@@ -111,8 +88,6 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
   let id = 'tidelineSVGOneDay'
   /** Renders the scroll bar at a date, set by setScrollNav() */
   let renderScrollBar = null
-  /** @type {{ startX: number, startY: number, startTranslation: number, direction: string } | null} The swipe in progress on the chart */
-  let swipe = null
 
   function container(selection) {
     container.mainSVG = selection.append('svg')
@@ -466,70 +441,16 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
 
     container.mainGroup.call(nav.pan)
 
-    container.mainGroup
-      .on('touchstart.swipe', container.onSwipeStart)
-      .on('touchmove.swipe', container.onSwipeMove, { passive: false })
-      .on('touchend.swipe touchcancel.swipe', container.onSwipeEnd)
+    container.mainGroup.call(addSwipe({
+      canPan: () => !container.loadingInProgress,
+      getTranslation: () => nav.currentTranslation,
+      getMaxTranslation: () => nav.maxTranslation,
+      onPanStart: container.onManualPanStart,
+      onPan: (translation) => container.mainGroup.call(nav.pan.transform, d3.zoomIdentity.translate(translation, 0)),
+      onPanEnd: container.onManualPanEnd
+    }))
 
     return container
-  }
-
-  /** Touch on the chart: a horizontal swipe pans the chart, a vertical swipe lets the page scroll */
-  container.onSwipeStart = (event) => {
-    if (swipe !== null && swipe.direction === SwipeDirection.Horizontal) {
-      // Another finger touched the chart during the pan: end the pan
-      container.onManualPanEnd()
-    }
-    const isPanAllowed = event.touches.length === 1 && !container.loadingInProgress
-    if (!isPanAllowed) {
-      swipe = null
-      return
-    }
-    const touch = event.touches[0]
-    swipe = {
-      startX: touch.clientX,
-      startY: touch.clientY,
-      startTranslation: nav.currentTranslation,
-      direction: SwipeDirection.Undetermined
-    }
-  }
-
-  container.onSwipeMove = (event) => {
-    if (swipe === null || swipe.direction === SwipeDirection.Vertical) {
-      return // Let the browser scroll the page
-    }
-    if (event.touches.length > 1) {
-      // Another finger touched the screen outside the chart: its touchstart never reached onSwipeStart
-      container.onSwipeEnd()
-      return
-    }
-    const touch = event.touches[0]
-    const dx = touch.clientX - swipe.startX
-    const dy = touch.clientY - swipe.startY
-
-    if (swipe.direction === SwipeDirection.Undetermined) {
-      swipe.direction = getSwipeDirection(dx, dy)
-      if (swipe.direction === SwipeDirection.Horizontal && !event.cancelable) {
-        // The browser already scrolls the page: the chart can't pan
-        swipe.direction = SwipeDirection.Vertical
-      }
-      if (swipe.direction !== SwipeDirection.Horizontal) {
-        return
-      }
-      container.onManualPanStart()
-    }
-
-    event.preventDefault() // Block the page scroll while panning
-    // Stop at the ends of the data: the date of the view is computed from the unclamped translation
-    const translation = Math.min(Math.max(swipe.startTranslation + dx, 0), nav.maxTranslation)
-    container.mainGroup.call(nav.pan.transform, d3.zoomIdentity.translate(translation, 0))
-  }
-
-  container.onSwipeEnd = () => {
-    if (swipe !== null && swipe.direction === SwipeDirection.Horizontal) {
-      container.onManualPanEnd()
-    }
-    swipe = null
   }
 
   /** Pan by the user with the scroll bar thumb or a swipe on the chart */
@@ -620,7 +541,7 @@ function oneDay(emitter, options = { trackMetric: _.noop }) {
       nav.pan.on('zoom', _.noop)
       nav.pan.on('end', _.noop)
     }
-    container.mainGroup.on('.swipe', null)
+    container.mainGroup.call(removeSwipe)
     container.emitter.removeAllListeners()
     container.mainSVG.remove()
     container.pools.forEach(pool => pool.destroy())
