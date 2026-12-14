@@ -89,7 +89,7 @@ function TeamMonitoringAlertsConfiguration(props: TeamMonitoringAlertsConfigurat
         <CardHeader
           title={t('monitoring-alerts-configuration')}
           data-testid="monitoring-alert-configuration-section"
-          sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
+          sx={isMobile ? { px: 2, pt: 0, pb: 2 } : undefined}
         />
       </div>
       <Box sx={{ paddingX: isMobile ? 2 : 3 }}>

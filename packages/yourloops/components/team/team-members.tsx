@@ -135,7 +135,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
           <div style={isMobile ? { display: 'flex', alignItems: 'center', justifyContent: 'space-between' } : { display: 'contents' }}>
             <CardHeader
               title={t('members')}
-              sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
+              sx={isMobile ? { px: 2, pt: 0, pb: 2 } : undefined}
             />
             {isMobile && !isUserAdmin &&
               <Box sx={{ pr: 2 }}>

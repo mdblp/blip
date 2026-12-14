@@ -91,7 +91,7 @@ export const MemberCard: FC<MemberCardProps> = (props) => {
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, px: 2, py: 1 }}>
           <Typography variant="body1">{t('email')}</Typography>
-          <Typography variant="body1" sx={{ textAlign: 'right', fontWeight: 'bold', overflowWrap: 'break-word' }}
+          <Typography variant="body1" sx={{ textAlign: 'right', fontWeight: 'bold', overflowWrap: 'break-word', pr: '9px' }}
                       data-testid={`${rowId}-member-email`}>{teamMember.email}</Typography>
         </Box>
         <Box

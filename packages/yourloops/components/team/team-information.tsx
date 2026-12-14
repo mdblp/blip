@@ -169,7 +169,7 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
         <Box className={commonTeamClasses.categoryHeader} style={isMobile ? { marginBottom: 0 } : undefined}>
           <CardHeader
             title={t('team-information')}
-            sx={isMobile ? { px: 2, pt: 0, pb: 1 } : undefined}
+            sx={isMobile ? { px: 2, pt: 0, pb: 2 } : undefined}
           />
           {isUserPatient &&
             <LeaveTeamButton team={team} />
