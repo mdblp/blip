@@ -108,6 +108,7 @@ export const CSS_CLASSES = {
   LEGEND_TEXT_SPACE: 'd3-pool-legend-space',
   LEGEND_TEXT_DEXCOM: 'd3-pool-legend-dexcom',
   BOLUS_LEGEND_RECT: 'd3-rect-bolus-legend',
+  LEGEND_BUTTON: 'd3-legend-button',
 
   // Zone classes
   ZONE_RECT: 'd3-rect-zone',
