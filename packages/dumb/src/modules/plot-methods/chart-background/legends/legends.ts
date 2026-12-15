@@ -378,7 +378,11 @@ export const plotBolusLegendButton = (
     .attr('tabindex', 0)
     .attr('transform', `translate(${x},${y})`)
     .style('cursor', 'pointer')
-    .on('click', () => onClick())
+    .on('click', (event: MouseEvent) => {
+      // Avoid the drawer restoring the focus on the button when closed, which displays an outline after a click or a tap
+      (event.currentTarget as SVGGElement).blur()
+      onClick()
+    })
     .on('keydown', (event: KeyboardEvent) => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault()
