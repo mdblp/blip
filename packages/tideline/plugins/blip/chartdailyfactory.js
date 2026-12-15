@@ -348,6 +348,8 @@ function chartDailyFactory(parentElement, tidelineData, epochLocation, options =
     bgUnits: chart.options.bgUnits,
     bgClasses: chart.options.bgClasses,
     onElementHover: options.onCBGHover,
+    // Mobile only: on a desktop touch screen, a long-press would block the pan without showing anything
+    onTouch: isMobile ? options.onCBGTouch : undefined,
     onElementOut: options.onTooltipOut
   }))
 

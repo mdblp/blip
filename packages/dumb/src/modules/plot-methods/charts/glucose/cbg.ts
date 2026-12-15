@@ -48,6 +48,7 @@ import { type PlotSelection } from '../../../../models/plot-methods/plot-selecti
 import { type Pool } from '../../../../models/plot-methods/pool.model'
 import { getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
+import { addCbgTouch, type CbgTouchSelection, type OnCbgTouchFunction } from './cbg-touch'
 
 // ID generator for consistent element identification
 const idGen = createIdGenerator(DailyPlotElement.Cbg)
@@ -55,6 +56,8 @@ const idGen = createIdGenerator(DailyPlotElement.Cbg)
 type CbgOptions = PlotOptions<Cbg> & {
   bgUnits: BgUnit
   bgClasses: BgClasses
+  /** Touch screens: long-press then slide on the BG area, or tap it, to get the nearest reading */
+  onTouch?: OnCbgTouchFunction
 }
 
 
@@ -105,6 +108,16 @@ export const plotCbg = (
     return classifyBgValueWithTightRange(finalBgBounds, d.value, ClassificationType.FiveWay)
   }
 
+  // Created once, so a touch in progress survives the re-renders
+  let plotGroup: SVGGElement
+  const cbgTouch = options.onTouch
+    ? addCbgTouch({
+      getPlotGroup: () => plotGroup,
+      getXScale: () => options.xScale!,
+      onTouch: options.onTouch
+    })
+    : null
+
   return (selection: PlotSelection<Cbg>): void => {
     // Initialize xScale from pool
     options.xScale = pool.xScale().copy()
@@ -120,8 +133,8 @@ export const plotCbg = (
     const xPosition = (d: Cbg): number => xScale(d.epoch)
     const yPosition = (d: Cbg): number => yScale(d.value)
 
-    const addTooltip = (d: Cbg, rect: DOMRect): void => {
-      options.onElementHover({
+    const addTooltip = (d: Cbg, rect: DOMRect): boolean | void => {
+      return options.onElementHover({
         data: d,
         rect: rect,
         class: categorize(d)
@@ -157,6 +170,12 @@ export const plotCbg = (
     }
 
     selection.each(function (this: SVGGElement) {
+      plotGroup = this
+      if (cbgTouch) {
+        // Bound on the BG pool group: the touch can start anywhere on the BG area
+        (d3.select(this.parentNode as SVGGElement) as CbgTouchSelection).call(cbgTouch)
+      }
+
       // Step 1: Get filtered data from pool
       const medicalData = options.tidelineData.medicalData
       const cbgValues = pool.filterDataForRender(medicalData.cbg)
@@ -200,6 +219,10 @@ export const plotCbg = (
       d3.select(this)
         .selectAll<SVGCircleElement, Cbg>(`.${CSS_CLASSES.CBG_CIRCLE}`)
         .on('mouseover', function (this: SVGCircleElement, _event: MouseEvent, d: Cbg) {
+          // false when nothing is opened (e.g. emulated mouseover on touch screens), so the circle is not highlighted
+          if (addTooltip(d, getTooltipContainer(this)) === false) {
+            return
+          }
           const d3Select = d3.select(this)
           highlight.on(d3Select)
           d3Select.attr('r', PLOT_DIMENSIONS.CBG_IOB_RADIUS + PLOT_DIMENSIONS.HOVER_RADIUS_INCREASE)
@@ -221,8 +244,6 @@ export const plotCbg = (
             default:
               break
           }
-
-          addTooltip(d, getTooltipContainer(this as unknown as SVGGElement))
         })
         .on('mouseout', function (this: SVGCircleElement) {
           highlight.off()

@@ -47,6 +47,7 @@ import {
   checkDailyViewMobileBasalDrawers,
   checkDailyViewTotalInsulinStatWidget,
   checkDailyViewMobileBolusDrawers,
+  checkDailyViewMobileCbgTouchTooltip,
   checkDailyViewMobileCalendarSelection,
   checkDailyViewMobileConfidentialMode,
   checkDailyViewMobileDateBeyondMostRecent,
@@ -60,6 +61,7 @@ import {
   checkDailyViewMobilePhysicalActivityDrawers,
   checkDailyViewMobileRescueCarbsDrawers,
   checkDailyViewMobileReservoirChangeDrawer,
+  checkDailyViewMobileSmbgDrawer,
   checkDailyViewMobileTimeChangeDrawers,
   checkDailyViewMobileWarmUpDrawers,
   checkDailyViewMobileZenModeDrawers,
@@ -220,11 +222,13 @@ export const testDailyViewMobileDrawers = async () => {
   await checkDailyViewMobileBolusDrawers()
   await checkDailyViewMobileEatingShortlyDrawer()
   await checkDailyViewMobileRescueCarbsDrawers()
+  await checkDailyViewMobileSmbgDrawer()
   await checkDailyViewMobileIobDrawer()
   await checkDailyViewMobileBasalDrawers()
   await checkDailyViewMobileEventsSuperpositionDrawer()
   await checkDailyViewMobileNote()
   await checkDailyViewMobileConfidentialMode()
+  await checkDailyViewMobileCbgTouchTooltip()
 }
 
 export const testDailyViewXAxisMobileTimezoneChange = async () => {

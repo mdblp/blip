@@ -478,6 +478,10 @@ export const checkDailyViewMobileWarmUpDrawers = async () => {
   await checkDailyViewMobileDrawer(`warmup_group_${WARMUP_G7_ID}`, 'Sensor8:00 pmSensor warmup')
 }
 
+export const checkDailyViewMobileSmbgDrawer = async () => {
+  await checkDailyViewMobileDrawer(`smbg_group_${SMBG_ID}`, 'Glycemia5:15 pmGlucose189Calibration')
+}
+
 export const checkDailyViewMobileReservoirChangeDrawer = async () => {
   await checkDailyViewMobileDrawer(`reservoir_group_${RESERVOIR_CHANGE_ID}`, 'Pump7:00 pmCartridge change')
 }
@@ -539,6 +543,48 @@ export const checkDailyViewMobileConfidentialMode = async () => {
   fireEvent.click(confidentialMode)
   expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
   expect(screen.queryByTestId('daily-drawer')).not.toBeInTheDocument()
+}
+
+/**
+ * @returns The touch position on the CBG circle (in jsdom, the touch x is the x in the chart)
+ */
+const getCbgTouch = (cbgId: string): { clientX: number, clientY: number } => {
+  return { clientX: Number(screen.getByTestId(`cbg_group_${cbgId}`).getAttribute('cx')), clientY: 200 }
+}
+
+export const checkDailyViewMobileCbgTouchTooltip = async () => {
+  const cbg = await screen.findByTestId(`cbg_group_${CBG_ID}`, {}, { timeout: 3000 })
+  const nextCbgTouch = getCbgTouch('cbg_2022-08-08T16:00:00')
+
+  // A hover without a tap (emulated by touch browsers) opens nothing
+  await userEvent.hover(cbg)
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+  expect(screen.queryByTestId('cbg-touch-tooltip')).not.toBeInTheDocument()
+
+  // A long-press shows the reading under the finger, then the label follows the finger
+  fireEvent.touchStart(cbg, { touches: [getCbgTouch(CBG_ID)] })
+  expect(await screen.findByTestId('cbg-touch-tooltip')).toHaveTextContent('189mg/dL5:30 pm')
+  // The chart doesn't pan and the page doesn't scroll
+  expect(fireEvent.touchMove(cbg, { touches: [nextCbgTouch] })).toBe(false)
+  expect(screen.getByTestId('cbg-touch-tooltip')).toHaveTextContent('117mg/dL6:00 pm')
+  fireEvent.touchEnd(cbg, { touches: [] })
+  expect(screen.getByTestId('cbg-touch-tooltip')).toBeVisible()
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+
+  // The next touch closes it
+  fireEvent.touchStart(document.body, { touches: [{ clientX: 0, clientY: 0 }] })
+  fireEvent.touchEnd(document.body, { touches: [] })
+  expect(screen.queryByTestId('cbg-touch-tooltip')).not.toBeInTheDocument()
+
+  // A tap shows the nearest reading
+  fireEvent.touchStart(cbg, { touches: [nextCbgTouch] })
+  fireEvent.touchEnd(cbg, { touches: [] })
+  expect(screen.getByTestId('cbg-touch-tooltip')).toHaveTextContent('117mg/dL6:00 pm')
+  // The mouse events emulated by touch browsers after the tap don't close it
+  fireEvent.mouseOut(cbg)
+  fireEvent.mouseOver(screen.getByTestId('cbg_group_cbg_2022-08-08T16:00:00'))
+  expect(screen.getByTestId('cbg-touch-tooltip')).toHaveTextContent('117mg/dL6:00 pm')
+  expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
 }
 
 export const checkDailyViewMobileTimeChangeDrawers = async () => {

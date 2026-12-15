@@ -30,8 +30,6 @@ import { TooltipColor } from '../../../../models/enums/tooltip-color.enum'
 
 export const getClassByTooltipColor = (tooltipColor: TooltipColor): string => {
   switch (tooltipColor) {
-    case TooltipColor.DarkGray:
-      return styles.colorDarkGray
     case TooltipColor.Undelivered:
       return styles.colorUndelivered
   }
