@@ -24,6 +24,7 @@ import {
   BloodGlucoseTooltip,
   CbgTouchTooltip,
   BolusDrawer,
+  BolusLegendDrawer,
   BolusTooltip,
   ChartFooter,
   ConfidentialTooltip,
@@ -109,6 +110,7 @@ class DailyChart extends React.Component {
     onConfidentialHover: PropTypes.func.isRequired,
     onTooltipOut: PropTypes.func.isRequired,
     onEventSuperpositionClick: PropTypes.func.isRequired,
+    onBolusLegendClick: PropTypes.func.isRequired,
     onChartMounted: PropTypes.func.isRequired,
     trackMetric: PropTypes.func.isRequired,
     isMobile: PropTypes.bool
@@ -142,6 +144,7 @@ class DailyChart extends React.Component {
       'onZenModeHover',
       'onTooltipOut',
       'onEventSuperpositionClick',
+      'onBolusLegendClick',
       'trackMetric',
       'isMobile'
     ]
@@ -491,6 +494,7 @@ class Daily extends React.Component {
                   onZenModeHover={this.handleZenModeHover}
                   onTooltipOut={this.handleTooltipOut}
                   onEventSuperpositionClick={this.handleEventSuperpositionClick}
+                  onBolusLegendClick={this.handleBolusLegendClick}
                   onChartMounted={this.onChartMounted}
                   trackMetric={trackMetric}
                   isMobile={this.props.isMobile}
@@ -814,6 +818,16 @@ class Daily extends React.Component {
         side={datum.side}
       />)
     this.setState({ tooltip })
+  }
+
+  handleBolusLegendClick = ({ shouldDisplayEatingShortly }) => {
+    AnalyticsApi.trackClick('daily-bolus-legend', ElementType.Button)
+    const drawer = (
+      <BolusLegendDrawer
+        shouldDisplayEatingShortly={shouldDisplayEatingShortly}
+        onClose={this.handleDrawerClose}
+      />)
+    this.setState({ drawer })
   }
 
   handleEventSuperpositionClick = (datum) => {

@@ -28,8 +28,20 @@
 import * as d3 from 'd3'
 import { t } from 'i18next'
 import { CSS_CLASSES } from '../../../../models/constants/plot.constants'
-import { type BolusPoolLegendOptions, type PoolLegendOptions } from '../../../../models/plot-methods/pool-legend.model'
+import {
+  type BolusPoolLegendOptions,
+  type PoolLegendButtonOptions,
+  type PoolLegendOptions
+} from '../../../../models/plot-methods/pool-legend.model'
 import { type LabelsLayerPool } from '../../../../models/plot-methods/labels-layer-pool.model'
+import {
+  BOLUS_LEGEND_CLASSES,
+  BOLUS_RIDE_PATHS,
+  getBolusLegendEntries,
+  getCarbsLegendEntries,
+  type LegendEntry,
+  LegendShape
+} from '../../../../utils/legend/legend.util'
 
 type LegendGroup = d3.Selection<SVGGElement, unknown, null, undefined>
 
@@ -76,11 +88,9 @@ const RECT_WIDTH_FACTOR = 1.5
 const RECT_Y = -(SHAPE_WIDTH / 2 + SHAPE_MARGIN)
 
 const BASAL_BADGE_SIZE = 7
-const BOLUS_RIDE_X = -12
 const BOLUS_RIDE_WIDTH = 25
 
 const BG_LEGEND_CLASSES = `${CSS_CLASSES.SMBG} ${CSS_CLASSES.SMBG_CIRCLE}`
-const BOLUS_LEGEND_CLASSES = `${CSS_CLASSES.BOLUS} ${CSS_CLASSES.BOLUS_LEGEND_RECT}`
 
 const text = (content: string, widthAdjustment = 0, className: string = CSS_CLASSES.LEGEND_TEXT): TextLegendItem => ({
   type: LegendItemType.Text,
@@ -124,8 +134,7 @@ const bolusRide: LegendItem = {
   width: BOLUS_RIDE_WIDTH,
   draw: (legendGroup) => {
     const ride = legendGroup.append('g').classed(BOLUS_LEGEND_CLASSES, true)
-    const paths = [`M ${BOLUS_RIDE_X} -12 l 5 5 l -10 0 z`, `M ${BOLUS_RIDE_X} 0 l 5 -5 l -10 0 z`]
-    paths.forEach((path) => {
+    BOLUS_RIDE_PATHS.forEach((path) => {
       ride.append('path')
         .attr('d', path)
         .attr('fill', 'white')
@@ -156,31 +165,21 @@ const getBgLegendItems = (): LegendItem[] => [
 ]
 
 const getBolusLegendItems = (shouldDisplayEatingShortly: boolean): LegendItem[] => [
-  text(t('Override'), -SHAPE_MARGIN),
-  bolusRide,
-  text(t('Undelivered'), -SHAPE_MARGIN),
-  rect(`${BOLUS_LEGEND_CLASSES} ${CSS_CLASSES.BOLUS_UNDELIVERED}`),
-  text(t('bolus_pen'), -SHAPE_MARGIN),
-  rect(`${BOLUS_LEGEND_CLASSES} ${CSS_CLASSES.BOLUS_PEN}`),
-  text(t('Manual Bolus'), -SHAPE_MARGIN),
-  rect(`${BOLUS_LEGEND_CLASSES} ${CSS_CLASSES.BOLUS_MANUAL}`),
-  text(t('Correction'), -SHAPE_MARGIN),
-  rect(`${BOLUS_LEGEND_CLASSES} ${CSS_CLASSES.BOLUS_CORRECTION}`),
-  ...(shouldDisplayEatingShortly ? [
-    text(t('meal-without-carb-counting'), -SHAPE_MARGIN),
-    rect(`${BOLUS_LEGEND_CLASSES} ${CSS_CLASSES.BOLUS_EATING_SHORTLY}`)
-  ] : []),
-  text(t('Meal Bolus'), -SHAPE_MARGIN),
-  rect(`${BOLUS_LEGEND_CLASSES} ${CSS_CLASSES.BOLUS_MEAL}`),
+  ...getBolusLegendEntries(shouldDisplayEatingShortly).reverse().flatMap((entry: LegendEntry) => [
+    text(entry.label, -SHAPE_MARGIN),
+    entry.shape === LegendShape.Ride ? bolusRide : rect(`${BOLUS_LEGEND_CLASSES} ${entry.className}`)
+  ]),
   title(t('Bolus Legend'), -SHAPE_MARGIN)
 ]
 
-const getCarbsLegendItems = (): LegendItem[] => [
-  text(t('Rescuecarbs')),
-  circle(CSS_CLASSES.RESCUE_CARB_LEGEND_CIRCLE, 1.5),
-  text(t('Carbs')),
-  circle(CSS_CLASSES.CARB_LEGEND_CIRCLE)
-]
+const getCarbsLegendItems = (): LegendItem[] => {
+  const entries = getCarbsLegendEntries().reverse()
+  // Every circle but the last one is spaced from the next text
+  return entries.flatMap((entry, index) => [
+    text(entry.label),
+    circle(entry.className ?? '', index < entries.length - 1 ? 1.5 : 1)
+  ])
+}
 
 /**
  * Lay out the legend items from right to left, each one shifted by the cumulated width
@@ -338,4 +337,75 @@ export const plotBolusLegend = (
  */
 export const plotCarbsLegend = (pool: LabelsLayerPool, axisGutter: number, { baseline, horizontalMargin = 0 }: PoolLegendOptions): void => {
   drawLegend(pool, axisGutter, LegendName.Carbs, baseline, getCarbsLegendItems(), horizontalMargin)
+}
+
+const INFO_ICON_SIZE = 18
+const INFO_ICON_VIEWBOX_SIZE = 24
+const LEGEND_BUTTON_HIT_RADIUS = 16
+// MUI InfoOutlined icon
+const INFO_ICON_PATH = 'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8'
+
+/**
+ * Plot an info button opening the bolus & carbs legend, used instead of the legends when
+ * there is not enough room to display them (mobile devices).
+ * The pool must be laid out (`arrangePools()`) before calling this.
+ *
+ * @param pool - The pool to draw the button for
+ * @param axisGutter - Width of the axis gutter, on the left of the pool
+ * @param options - The button options
+ *
+ * @example
+ * ```typescript
+ * plotBolusLegendButton(poolBolus, chart.axisGutter(), { baseline: 4, onClick: () => openLegend() })
+ * ```
+ */
+export const plotBolusLegendButton = (
+  pool: LabelsLayerPool,
+  axisGutter: number,
+  { baseline, horizontalMargin = 0, onClick }: PoolLegendButtonOptions
+): void => {
+  const container = pool.parent().select<SVGGElement>('#tidelineLabels')
+  const buttonId = `${pool.id()}_legend_button`
+  const x = pool.width() + axisGutter - horizontalMargin
+  const y = pool.yPosition() - baseline
+
+  const button = container.append('g')
+    .classed(CSS_CLASSES.LEGEND_BUTTON, true)
+    .attr('id', buttonId)
+    .attr('data-testid', buttonId)
+    .attr('role', 'button')
+    .attr('aria-label', t('open-bolus-carbs-legend'))
+    .attr('tabindex', 0)
+    .attr('transform', `translate(${x},${y})`)
+    .style('cursor', 'pointer')
+    .on('click', (event: MouseEvent) => {
+      // Avoid the drawer restoring the focus on the button when closed, which displays an outline after a click or a tap
+      (event.currentTarget as SVGGElement).blur()
+      onClick()
+    })
+    .on('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        onClick()
+      }
+    })
+
+  // Icon right-aligned and vertically centered on the pool label text
+  const iconCenterX = -INFO_ICON_SIZE / 2
+  const iconCenterY = RECT_Y + SHAPE_SIDE / 2
+
+  // Larger transparent area, to be easy to tap, stopping at the pool top so it does not catch taps on the chart
+  const hitAreaTop = iconCenterY - LEGEND_BUTTON_HIT_RADIUS
+
+  button.append('rect')
+    .attr('x', iconCenterX - LEGEND_BUTTON_HIT_RADIUS)
+    .attr('y', hitAreaTop)
+    .attr('width', LEGEND_BUTTON_HIT_RADIUS * 2)
+    .attr('height', Math.min(LEGEND_BUTTON_HIT_RADIUS * 2, baseline - hitAreaTop))
+    .attr('fill', 'transparent')
+
+  const scale = INFO_ICON_SIZE / INFO_ICON_VIEWBOX_SIZE
+  button.append('path')
+    .attr('d', INFO_ICON_PATH)
+    .attr('transform', `translate(${iconCenterX - INFO_ICON_SIZE / 2},${iconCenterY - INFO_ICON_SIZE / 2}) scale(${scale})`)
 }

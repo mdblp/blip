@@ -328,6 +328,8 @@ const checkDailyViewChartsCommon = () => {
 
   const bolusChartLabel = screen.getByTestId('poolBolus-chart-label')
   expect(bolusChartLabel).toHaveTextContent('Bolus (U) & Carbohydrates (g)')
+  // The legends are displayed in the chart: no button to open them in a drawer
+  expect(screen.queryByTestId('poolBolus_legend_button')).not.toBeInTheDocument()
 
   const basalChartLabel = screen.getByTestId('poolBasal-chart-label')
   expect(basalChartLabel).toHaveTextContent('Basal Rates (U/h)')
@@ -614,6 +616,17 @@ export const checkDailyViewMobileTimeChangeDrawers = async () => {
 
 export const checkDailyViewMobileIobDrawer = async () => {
   await checkDailyViewMobileDrawer(`iob_group_${IOB_ID}`, 'Active insulin5:30 pmInsulin on board (IOB)Insulin25.00 U')
+}
+
+export const checkDailyViewMobileBolusLegendDrawer = async () => {
+  const legendButton = await screen.findByTestId('poolBolus_legend_button', {}, { timeout: 3000 })
+  fireEvent.click(legendButton)
+  expect(screen.getByTestId('daily-drawer')).toHaveTextContent('Bolus & CarbohydratesCarbohydratesCarbsRescue carbsBolusMealMeal without carb countingCorrectionManualPenUndeliveredOverride')
+
+  await userEvent.click(screen.getByTestId('daily-drawer-close-button'))
+  await waitFor(() => {
+    expect(screen.queryByTestId('daily-drawer')).not.toBeInTheDocument()
+  })
 }
 
 export const checkDailyViewMobileRescueCarbsDrawers = async () => {

@@ -39,6 +39,7 @@ import {
   plotBolus,
   plotBolusLabel,
   plotBolusLegend,
+  plotBolusLegendButton,
   plotCarbsLegend,
   plotCbg,
   plotConfidentialMode,
@@ -244,10 +245,15 @@ function chartDailyFactory(parentElement, tidelineData, epochLocation, options =
   plotBgLabel(poolBG, axisGutter, { ...labelOptions, bgUnits: chart.options.bgUnits })
   plotBgLegend(poolBG, axisGutter, labelOptions)
   plotBolusLabel(poolBolus, axisGutter, labelOptions)
-  // Not enough room on mobile devices for the bolus & carbs legends
+  // Not enough room on mobile devices for the bolus & carbs legends: a button opens them in a drawer
   if (!isMobile) {
     plotCarbsLegend(poolBolus, axisGutter, { ...labelOptions, baseline: baseline + 18 })
     plotBolusLegend(poolBolus, axisGutter, { ...labelOptions, shouldDisplayEatingShortly: isDblg2Patient })
+  } else {
+    plotBolusLegendButton(poolBolus, axisGutter, {
+      ...labelOptions,
+      onClick: () => options.onBolusLegendClick({ shouldDisplayEatingShortly: isDblg2Patient })
+    })
   }
   plotBasalLabel(poolBasal, axisGutter, labelOptions)
   plotBasalLegend(poolBasal, axisGutter, labelOptions)
