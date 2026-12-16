@@ -34,6 +34,8 @@ import { SWIPE_DIRECTION_THRESHOLD_PX } from '../../chart-background/swipe/swipe
 
 /** Duration (in ms) a finger stays still on the BG area before the scrub starts */
 export const LONG_PRESS_DELAY_MS = 300
+/** A reading further from the finger is not shown, e.g. when there is a gap in the CBG data */
+const MAX_CBG_DISTANCE_MS = 15 * 60 * 1000
 
 /**
  * @param cbg - The CBG reading the nearest to the finger
@@ -106,7 +108,7 @@ export const addCbgTouch = (options: CbgTouchOptions): ((selection: CbgTouchSele
     const epoch = getEpoch(position)
     const circles = d3.select(plotGroup)
       .selectAll<SVGCircleElement, Cbg>(`circle.${CSS_CLASSES.CBG}`)
-      .filter((d: Cbg) => !isConfidential(d.epoch))
+      .filter((d: Cbg) => Math.abs(d.epoch - epoch) <= MAX_CBG_DISTANCE_MS && !isConfidential(d.epoch))
     const cbgValues = circles.data()
     if (cbgValues.length === 0 || gesture === null || isConfidential(epoch)) {
       return

@@ -132,6 +132,26 @@ describe('addCbgTouch', () => {
     expect(touchedIds()).toEqual(['cbg-10'])
   })
 
+  it('should show a reading 15 minutes away from the finger, but not further', () => {
+    fireEvent.touchStart(pool, touches(26))
+    fireEvent.touchEnd(pool, { touches: [] })
+    expect(onTouch).not.toHaveBeenCalled()
+
+    fireEvent.touchStart(pool, touches(25))
+    fireEvent.touchEnd(pool, { touches: [] })
+    expect(touchedIds()).toEqual(['cbg-10'])
+  })
+
+  it('should show nothing new while the finger slides over a gap in the readings', () => {
+    fireEvent.touchStart(pool, touches(5))
+    jest.advanceTimersByTime(LONG_PRESS_DELAY_MS)
+    fireEvent.touchMove(pool, touches(60))
+    expect(touchedIds()).toEqual(['cbg-5'])
+
+    fireEvent.touchMove(pool, touches(10))
+    expect(touchedIds()).toEqual(['cbg-5', 'cbg-10'])
+  })
+
   it('should ignore a tap on a SMBG reading', () => {
     fireEvent.touchStart(smbg, touches(8))
     fireEvent.touchEnd(smbg, { touches: [] })
