@@ -543,6 +543,13 @@ export const checkDailyViewMobileConfidentialMode = async () => {
   fireEvent.click(confidentialMode)
   expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
   expect(screen.queryByTestId('daily-drawer')).not.toBeInTheDocument()
+
+  // Nor the CBG tooltip, even if a reading is close to the zone
+  const zone = confidentialMode.querySelector('rect')!
+  const clientX = Number(zone.getAttribute('x')) + Number(zone.getAttribute('width')) / 2
+  fireEvent.touchStart(confidentialMode, { touches: [{ clientX, clientY: 200 }] })
+  fireEvent.touchEnd(confidentialMode, { touches: [] })
+  expect(screen.queryByTestId('cbg-touch-tooltip')).not.toBeInTheDocument()
 }
 
 /**

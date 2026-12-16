@@ -27,7 +27,7 @@
 
 import * as d3 from 'd3'
 import { fireEvent } from '@testing-library/react'
-import { type Cbg } from 'medical-domain'
+import { type Cbg, type ConfidentialMode } from 'medical-domain'
 import { SWIPE_DIRECTION_THRESHOLD_PX } from '../../chart-background/swipe/swipe'
 import { addCbgTouch, type CbgTouchSelection, LONG_PRESS_DELAY_MS, removeCbgTouch } from './cbg-touch'
 
@@ -39,6 +39,7 @@ describe('addCbgTouch', () => {
   let parent: HTMLElement
   let smbg: SVGCircleElement
   let onTouch: jest.Mock
+  let confidentialModes: ConfidentialMode[]
 
   beforeEach(() => {
     jest.useFakeTimers()
@@ -50,9 +51,11 @@ describe('addCbgTouch', () => {
     smbg = poolSelection.append('circle').datum({ type: 'smbg' }).node()!
     pool = poolSelection.node()!
     onTouch = jest.fn()
+    confidentialModes = []
     ;(poolSelection as unknown as CbgTouchSelection).call(addCbgTouch({
       getPlotGroup: () => plotGroup.node()!,
       getXScale: () => xScale,
+      getConfidentialModes: () => confidentialModes,
       onTouch
     }))
     parent.addEventListener('touchmove', parentTouchMove)
@@ -143,6 +146,47 @@ describe('addCbgTouch', () => {
     fireEvent.touchEnd(smbg, { touches: [] })
 
     expect(onTouch).not.toHaveBeenCalled()
+  })
+
+  describe('with a confidential zone from x = 4 to x = 7, over the reading at x = 5', () => {
+    beforeEach(() => {
+      confidentialModes = [{ epoch: 4 * 60000, epochEnd: 7 * 60000 } as ConfidentialMode]
+    })
+
+    it('should ignore a tap in the zone', () => {
+      fireEvent.touchStart(pool, touches(6))
+      fireEvent.touchEnd(pool, { touches: [] })
+
+      expect(onTouch).not.toHaveBeenCalled()
+    })
+
+    it('should let the chart pan after a long-press in the zone', () => {
+      fireEvent.touchStart(pool, touches(6))
+      jest.advanceTimersByTime(LONG_PRESS_DELAY_MS)
+      expect(fireEvent.touchMove(pool, touches(20))).toBe(true)
+      fireEvent.touchEnd(pool, { touches: [] })
+
+      expect(onTouch).not.toHaveBeenCalled()
+      expect(parentTouchMove).toHaveBeenCalled()
+    })
+
+    it('should never show a reading of the zone when the finger is next to it', () => {
+      fireEvent.touchStart(pool, touches(3))
+      fireEvent.touchEnd(pool, { touches: [] })
+
+      expect(touchedIds()).toEqual(['cbg-0'])
+    })
+
+    it('should show nothing new while the finger slides over the zone', () => {
+      fireEvent.touchStart(pool, touches(1))
+      jest.advanceTimersByTime(LONG_PRESS_DELAY_MS)
+      fireEvent.touchMove(pool, touches(5))
+      fireEvent.touchMove(pool, touches(6))
+      expect(touchedIds()).toEqual(['cbg-0'])
+
+      fireEvent.touchMove(pool, touches(9))
+      expect(touchedIds()).toEqual(['cbg-0', 'cbg-10'])
+    })
   })
 
   it('should ignore a multi-touch', () => {

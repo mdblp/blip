@@ -26,7 +26,7 @@
  */
 
 import * as d3 from 'd3'
-import { type Cbg } from 'medical-domain'
+import { type Cbg, type ConfidentialMode } from 'medical-domain'
 
 import { CSS_CLASSES } from '../../../../models/constants/plot.constants'
 import { getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
@@ -46,6 +46,8 @@ export interface CbgTouchOptions {
   /** The (panned) group holding the CBG circles */
   getPlotGroup: () => SVGGElement
   getXScale: () => d3.ScaleTime<number, number>
+  /** The zones where no reading must be shown */
+  getConfidentialModes: () => ConfidentialMode[]
   onTouch: OnCbgTouchFunction
 }
 
@@ -76,29 +78,39 @@ const isSmbgTarget = (target: EventTarget | null): boolean => {
  * Touch on the BG area: a long-press then a slide shows the CBG reading the nearest to the finger,
  * a tap shows the nearest reading once. A quick swipe is left to the chart pan (see addSwipe).
  *
- * @param options - The CBG plot group and scale getters, and the callback receiving the nearest reading
+ * @param options - The CBG plot group, scale and confidential zones getters, and the callback receiving the nearest reading
  * @returns A function that adds the touch listeners when called with the BG pool group
  *
  * @example
  * ```typescript
- * poolGroup.call(addCbgTouch({ getPlotGroup, getXScale, onTouch }))
+ * poolGroup.call(addCbgTouch({ getPlotGroup, getXScale, getConfidentialModes, onTouch }))
  * poolGroup.call(removeCbgTouch)
  * ```
  */
 export const addCbgTouch = (options: CbgTouchOptions): ((selection: CbgTouchSelection) => void) => {
-  const { getPlotGroup, getXScale, onTouch } = options
+  const { getPlotGroup, getXScale, getConfidentialModes, onTouch } = options
   /** The touch in progress on the BG area */
   let gesture: CbgTouch | null = null
 
+  const getEpoch = (position: TouchPosition): number => {
+    const [x] = d3.pointer(position, getPlotGroup())
+    return getXScale().invert(x).valueOf()
+  }
+
+  const isConfidential = (epoch: number): boolean => {
+    return getConfidentialModes().some((zone: ConfidentialMode) => epoch >= zone.epoch && epoch <= zone.epochEnd)
+  }
+
   const showNearestCbg = (position: TouchPosition): void => {
     const plotGroup = getPlotGroup()
-    const circles = d3.select(plotGroup).selectAll<SVGCircleElement, Cbg>(`circle.${CSS_CLASSES.CBG}`)
+    const epoch = getEpoch(position)
+    const circles = d3.select(plotGroup)
+      .selectAll<SVGCircleElement, Cbg>(`circle.${CSS_CLASSES.CBG}`)
+      .filter((d: Cbg) => !isConfidential(d.epoch))
     const cbgValues = circles.data()
-    if (cbgValues.length === 0 || gesture === null) {
+    if (cbgValues.length === 0 || gesture === null || isConfidential(epoch)) {
       return
     }
-    const [x] = d3.pointer(position, plotGroup)
-    const epoch = getXScale().invert(x).valueOf()
     // The CBG data are not sorted by date (older data are appended when navigating): no bisect
     const cbg = d3.least(cbgValues, (d: Cbg) => Math.abs(d.epoch - epoch))!
     if (cbg.id === gesture.cbgId) {
@@ -123,6 +135,9 @@ export const addCbgTouch = (options: CbgTouchOptions): ((selection: CbgTouchSele
       return
     }
     const { clientX, clientY } = event.touches[0]
+    if (isConfidential(getEpoch({ clientX, clientY }))) {
+      return
+    }
     const touch: CbgTouch = {
       start: { clientX, clientY },
       position: { clientX, clientY },

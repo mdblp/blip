@@ -114,6 +114,7 @@ export const plotCbg = (
     ? addCbgTouch({
       getPlotGroup: () => plotGroup,
       getXScale: () => options.xScale!,
+      getConfidentialModes: () => options.tidelineData.medicalData.confidentialModes,
       onTouch: options.onTouch
     })
     : null
