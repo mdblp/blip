@@ -166,7 +166,7 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
         className={commonTeamClasses.root}
         sx={isMobile ? { [`& .${commonTeamClasses.icon}`]: isReadonly ? { mr: 2 } : { display: 'none' } } : undefined}
       >
-        <Box className={commonTeamClasses.categoryHeader} style={isMobile ? { marginBottom: 0 } : undefined}>
+        <Box className={commonTeamClasses.categoryHeader} sx={isMobile ? { marginBottom: 0 } : undefined}>
           <CardHeader
             title={t('team-information')}
             sx={isMobile ? { px: 2, pt: 0, pb: 2 } : undefined}
