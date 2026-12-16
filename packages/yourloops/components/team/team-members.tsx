@@ -128,11 +128,9 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
   return (
     <>
       <div className={commonTeamClasses.root} data-testid="team-members">
-        <Box
-          className={commonTeamClasses.categoryHeader}
-          sx={isMobile ? { flexDirection: 'column', alignItems: 'stretch' } : undefined}
-        >
-          <Box sx={{ justifyContent: 'space-between' }}>
+        <Box sx={isMobile ? { flexDirection: 'column', alignItems: 'flex-start' } : undefined}>
+          <Box className={commonTeamClasses.categoryHeader}
+               sx={{ display: 'contents' }}>
             <CardHeader
               title={t('members')}
               sx={isMobile ? { px: 2, pt: 0, pb: 2 } : undefined}
@@ -144,7 +142,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
             }
           </Box>
 
-          <Box sx={isMobile ? { paddingX: 2, gap: 1, '& > button': { flex: 1 } } : { paddingRight: 2 }}>
+          <Box sx={isMobile ? { paddingX: 2, gap: 1, '& > button': { flex: 1 }, mb: 2 } : { paddingRight: 2 }}>
             {(!isMobile || isUserAdmin) &&
               <LeaveTeamButton team={team} />
             }
