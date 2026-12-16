@@ -25,8 +25,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import Box from '@mui/material/Box'
 import Divider from '@mui/material/Divider'
+import Typography from '@mui/material/Typography'
 import { type AlarmEvent, type TimePrefs } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
 import { type BgPrefs } from '../../../models/blood-glucose.model'
@@ -64,8 +64,8 @@ export const AlarmEventDrawerContent: FunctionComponent<AlarmEventDrawerContentP
       dateTitle={getDateTitleForBaseDatum(alarmEvent, timePrefs)}
       content={
         <>
-          <Box sx={{ fontWeight: 'bold' }}>{contentTitle}</Box>
-          {contentTextArray.map((textLine) => <Box key={textLine}>{textLine}</Box>)}
+          <Typography sx={{ fontWeight: 'bold' }}>{contentTitle}</Typography>
+          {contentTextArray.map((textLine) => <Typography key={textLine}>{textLine}</Typography>)}
           {alarmEvent.otherOccurrencesDate &&
             <>
               <Divider sx={{ marginY: 2 }} />

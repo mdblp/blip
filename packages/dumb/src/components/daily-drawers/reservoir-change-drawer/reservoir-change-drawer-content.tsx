@@ -25,7 +25,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 import { PumpManufacturer, type ReservoirChange, type TimePrefs } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -49,7 +49,7 @@ export const ReservoirChangeDrawerContent: FunctionComponent<ReservoirChangeDraw
       icon={<DailyDrawerIcon src={getReservoirChangeIcon(reservoirChange.pump?.manufacturer || PumpManufacturer.Default)} />}
       title={t('Pump')}
       dateTitle={getDateTitleForBaseDatum(reservoirChange, timePrefs)}
-      content={<Box sx={{ fontWeight: 'bold' }}>{getReservoirChangeTitle(reservoirChange)}</Box>}
+      content={<Typography sx={{ fontWeight: 'bold' }}>{getReservoirChangeTitle(reservoirChange)}</Typography>}
       hasHeaderDivider={hasHeaderDivider}
     />
   )
