@@ -34,6 +34,7 @@ import { act, screen } from '@testing-library/react'
 import { mockLeadCliniciansApi } from '../../../mock/clinicians.api.mock'
 import { mockErrorApi } from '../../../mock/error.api.mock'
 import { mockAnalyticsApi } from '../../../mock/analytics.api.mock'
+import { testPatientInformationMobileForPatient } from '../../../use-cases/patient-information-mobile'
 import { mockMobileScreen } from '../../../mock/mobile-screen.mock'
 import {
   testClickViewMoreInformation,
@@ -80,6 +81,14 @@ describe('Patient profile view for HCP', () => {
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
       await screen.findByTestId('patient-profile-overview-section-information')
       testPatientProfileSectionsOverviewVisiblePatient()
+    })
+
+    it('should render the information section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-information')
+
+      await testPatientInformationMobileForPatient()
     })
 
     it('should be able to access the pages linked by the cards', async () => {

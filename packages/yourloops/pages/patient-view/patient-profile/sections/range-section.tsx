@@ -35,6 +35,7 @@ import Box from '@mui/material/Box'
 import TextField from '@mui/material/TextField'
 import Grid from '@mui/material/Grid'
 import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTranslation } from 'react-i18next'
 import { InputAdornment } from "@mui/material"
 import Button from '@mui/material/Button'
@@ -112,6 +113,7 @@ const CLOSING_DIALOG_DELAY_MS = 300
 export const RangeSection: FC<RangeSectionProps> = (props) => {
   const { patient } = props
   const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { t } = useTranslation('yourloops')
   const alert = useAlert()
   const { user } = useAuth()
@@ -289,9 +291,9 @@ export const RangeSection: FC<RangeSectionProps> = (props) => {
 
   return (
     <Container data-testid="range-container">
-      <Card variant="outlined" sx={{ padding: theme.spacing(2) }}>
-        <CardHeader title={t('range')} />
-        <CardContent>
+      <Card variant="outlined" sx={isMobile ? { border: 'none' } : { padding: theme.spacing(2) }}>
+        <CardHeader title={t('range')} sx={isMobile ? { px: 0, pb: 1 } : undefined} />
+        <CardContent sx={isMobile ? { p: 0 } : undefined}>
           <section
             data-testid="range-configuration-section"
             ref={rangeSection}
@@ -333,7 +335,7 @@ export const RangeSection: FC<RangeSectionProps> = (props) => {
 
             {/* Range Configuration */}
             <Grid container spacing={3}>
-              <Grid size={{ xs: 12, md: 6 }}>
+              {!isMobile && <Grid size={{ xs: 12, md: 6 }}>
                 <Box
                   data-testid="range-configuration-viz"
                   sx={{
@@ -346,7 +348,7 @@ export const RangeSection: FC<RangeSectionProps> = (props) => {
                     displayedUnit={displayedUnit}
                   />
                 </Box>
-              </Grid>
+              </Grid>}
 
               {/* Right side - Range inputs */}
               <Grid
@@ -509,7 +511,7 @@ export const RangeSection: FC<RangeSectionProps> = (props) => {
               sx={{
                 display: "flex",
                 justifyContent: "flex-end",
-                marginTop: 8
+                marginTop: isMobile ? 3 : 8
               }}>
               <Button
                 loading={saveInProgress}
@@ -520,6 +522,7 @@ export const RangeSection: FC<RangeSectionProps> = (props) => {
                 startIcon={<Save />}
                 disabled={saveButtonDisabled}
                 onClick={save}
+                sx={isMobile ? { borderRadius: 4 } : undefined}
                 data-testid="range-config-save"
               >
                 {t('button-save')}

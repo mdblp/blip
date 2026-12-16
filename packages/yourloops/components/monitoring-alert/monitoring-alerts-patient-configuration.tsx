@@ -144,12 +144,15 @@ export const MonitoringAlertsPatientConfiguration: FC<MonitoringAlertsPatientCon
         sx={{
           display: "flex",
           justifyContent: "flex-end",
-          margin: 2
+          margin: isMobile ? 0 : 2,
+          mt: isMobile ? 3 : 2
         }}>
         {!saveButtonDisabled &&
           <Button
             className={classes.cancelButton}
             variant="outlined"
+            fullWidth={isMobile}
+            sx={isMobile ? { borderRadius: 4 } : undefined}
             onClick={discardChanges}
             data-testid="monitoring-alert-config-cancel"
           >
@@ -165,6 +168,8 @@ export const MonitoringAlertsPatientConfiguration: FC<MonitoringAlertsPatientCon
             disableElevation
             startIcon={<Save />}
             disabled={saveButtonDisabled}
+            fullWidth={isMobile}
+            sx={isMobile ? { borderRadius: 4 } : undefined}
             onClick={useTeamValues ? onResetToTeamParameters : save}
             data-testid="monitoring-alert-config-save"
           >
@@ -185,6 +190,8 @@ const MonitoringAlertsPatientApplyTeamButton: FC<MonitoringAlertsPatientApplyTea
 ) => {
   const { classes } = useApplyTeamButtonStyles()
   const { t } = useTranslation()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   const applyCareTeamValuesChipLabel = useMemo(() => {
     if (!useTeamValues) {
@@ -223,8 +230,8 @@ const MonitoringAlertsPatientApplyTeamButton: FC<MonitoringAlertsPatientApplyTea
   return (
     <Box
       sx={{
-        height: APPLY_CARE_TEAM_VALUES_SECTION_HEIGHT,
-        marginBottom: 4
+        height: isMobile ? 'auto' : APPLY_CARE_TEAM_VALUES_SECTION_HEIGHT,
+        marginBottom: isMobile ? 2 : 4
       }}>
       <Chip
         className={applyCareTeamValuesChipClassName}
@@ -233,7 +240,7 @@ const MonitoringAlertsPatientApplyTeamButton: FC<MonitoringAlertsPatientApplyTea
         onClick={useTeamValues ? undefined : resetToTeamDefaultValues}
         data-testid="monitoring-alert-config-reset"
       />
-      <Box sx={{ marginTop: 2 }}>
+      <Box sx={{ marginTop: isMobile && areValuesSaved ? 0 : 2 }}>
         {!areValuesSaved &&
           <Alert data-testid="monitoring-alerts-patient-status-label" severity="info">{statusLabel}</Alert>
         }

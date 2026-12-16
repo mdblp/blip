@@ -30,7 +30,6 @@ import { useTranslation } from 'react-i18next'
 import { useMemberRow } from './use-member-row'
 import IconButton from '@mui/material/IconButton'
 import Avatar from '@mui/material/Avatar'
-import Card from '@mui/material/Card'
 import Switch from '@mui/material/Switch'
 import Typography from '@mui/material/Typography'
 import Box from '@mui/material/Box'
@@ -38,6 +37,7 @@ import { HourglassEmptyRounded } from '@mui/icons-material'
 
 import { type Team, type TeamMember } from '../../lib/team'
 import PersonRemoveIcon from '../icons/mui/person-remove-icon'
+import { PersonCard, PersonCardLine } from '../person-card/person-card'
 import ConfirmDialog from '../dialogs/confirm-dialog'
 
 export interface MemberCardProps {
@@ -57,43 +57,30 @@ export const MemberCard: FC<MemberCardProps> = (props) => {
 
   return (
     <>
-      <Card
-        elevation={1}
-        sx={{ borderRadius: '28px', pb: 1 }}
-        data-testid={`member-row-${rowId}`}
-      >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, px: 2, py: 1.5, bgcolor: 'var(--primary-color-background)' }}>
-          {currentUserIsPending
-            ? <HourglassEmptyRounded titleAccess="pending-user-icon" aria-label={t('team-member-pending-status')} />
-            : <Avatar sx={{ bgcolor: 'var(--dark-blue-main)' }}>{memberInitials}</Avatar>
-          }
-          <Typography
-            variant="body1"
-            fontWeight="bold"
-            sx={{ flexGrow: 1, minWidth: 0, overflowWrap: 'anywhere', fontStyle: currentUserIsPending ? 'italic' : undefined }}
-            data-testid={`${rowId}-member-full-name`}
+      <PersonCard
+        dataTestId={`member-row-${rowId}`}
+        avatar={currentUserIsPending
+          ? <HourglassEmptyRounded titleAccess="pending-user-icon" aria-label={t('team-member-pending-status')} />
+          : <Avatar sx={{ bgcolor: 'var(--dark-blue-main)' }}>{memberInitials}</Avatar>
+        }
+        name={currentUserIsPending ? t('pending-name') : memberFullName}
+        nameDataTestId={`${rowId}-member-full-name`}
+        isNameItalic={currentUserIsPending}
+        action={loggedInUserIsAdmin &&
+          <IconButton
+            color="inherit"
+            data-testid="remove-member-button"
+            disabled={removeMemberDisabled}
+            aria-label={t('remove-member', { fullName: memberFullName })}
+            onClick={() => {
+              setShowConfirmRemoveDialog(true)
+            }}
           >
-            {currentUserIsPending ? t('pending-name') : memberFullName}
-          </Typography>
-          {loggedInUserIsAdmin &&
-            <IconButton
-              color="inherit"
-              data-testid="remove-member-button"
-              disabled={removeMemberDisabled}
-              aria-label={t('remove-member', { fullName: memberFullName })}
-              onClick={() => {
-                setShowConfirmRemoveDialog(true)
-              }}
-            >
-              <PersonRemoveIcon />
-            </IconButton>
-          }
-        </Box>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1, px: 2, py: 1 }}>
-          <Typography variant="body1">{t('email')}</Typography>
-          <Typography variant="body1" sx={{ minWidth: 0, textAlign: 'right', fontWeight: 'bold', overflowWrap: 'break-word', pr: 1 }}
-                      data-testid={`${rowId}-member-email`}>{teamMember.email}</Typography>
-        </Box>
+            <PersonRemoveIcon />
+          </IconButton>
+        }
+      >
+        <PersonCardLine label={t('email')} value={teamMember.email} valueDataTestId={`${rowId}-member-email`} />
         <Box
           sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, px: 2 }}
           data-testid={`${rowId}-checkbox`}
@@ -107,7 +94,7 @@ export const MemberCard: FC<MemberCardProps> = (props) => {
             onChange={switchRole}
           />
         </Box>
-      </Card>
+      </PersonCard>
       {showConfirmRemoveDialog &&
         <ConfirmDialog
           open={showConfirmRemoveDialog}
