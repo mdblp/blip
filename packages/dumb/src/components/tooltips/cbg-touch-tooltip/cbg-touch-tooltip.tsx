@@ -34,6 +34,7 @@ import React, { type FunctionComponent, useEffect, useRef } from 'react'
 import { type BgPrefs } from '../../../models/blood-glucose.model'
 import { convertBgClassesToBgBounds, getBgClass } from '../../../utils/blood-glucose/blood-glucose.util'
 import { formatBgValue } from '../../../utils/format/format.util'
+import { formatNumberForLang } from '../../stats/stats.util'
 import { computeDateValue, getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 
 const CIRCLE_SIZE_PX = 12
@@ -111,7 +112,7 @@ export const CbgTouchTooltip: FunctionComponent<CbgTouchTooltipProps> = (props) 
             <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 2 }}>
               <span>
                 <Box component="span" data-testid="cbg-touch-tooltip-value" sx={{ fontSize: '1.125rem', fontWeight: 500 }}>
-                  {formatBgValue(datum.value, bgPrefs.bgUnits)}
+                  {formatNumberForLang(formatBgValue(datum.value, bgPrefs.bgUnits))}
                 </Box>
                 <Box component="span" data-testid="cbg-touch-tooltip-unit" sx={{ marginLeft: 0.5, color: 'text.secondary', fontSize: '0.75rem' }}>
                   {bgPrefs.bgUnits}

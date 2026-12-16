@@ -29,9 +29,9 @@ import * as d3 from 'd3'
 import { fireEvent } from '@testing-library/react'
 import { type Cbg, type ConfidentialMode } from 'medical-domain'
 import { SWIPE_DIRECTION_THRESHOLD_PX } from '../../chart-background/swipe/swipe'
-import { addCbgTouch, type CbgTouchSelection, LONG_PRESS_DELAY_MS, removeCbgTouch } from './cbg-touch'
+import { type CbgTouchSelection, createCbgTouch, LONG_PRESS_DELAY_MS } from './cbg-touch'
 
-describe('addCbgTouch', () => {
+describe('createCbgTouch', () => {
   // 1 px per minute: the CBG readings are at x = 0, 5 and 10
   const xScale = d3.scaleTime().domain([0, 60000]).range([0, 1])
   const cbgValues = [0, 5, 10].map((minutes) => ({ id: `cbg-${minutes}`, epoch: minutes * 60000, value: 100 + minutes }) as Cbg)
@@ -39,6 +39,7 @@ describe('addCbgTouch', () => {
   let parent: HTMLElement
   let smbg: SVGCircleElement
   let onTouch: jest.Mock
+  let cbgTouch: ReturnType<typeof createCbgTouch>
   let confidentialModes: ConfidentialMode[]
 
   beforeEach(() => {
@@ -52,12 +53,13 @@ describe('addCbgTouch', () => {
     pool = poolSelection.node()!
     onTouch = jest.fn()
     confidentialModes = []
-    ;(poolSelection as unknown as CbgTouchSelection).call(addCbgTouch({
+    cbgTouch = createCbgTouch({
       getPlotGroup: () => plotGroup.node()!,
       getXScale: () => xScale,
       getConfidentialModes: () => confidentialModes,
       onTouch
-    }))
+    })
+    cbgTouch.add(poolSelection as unknown as CbgTouchSelection)
     parent.addEventListener('touchmove', parentTouchMove)
   })
 
@@ -224,7 +226,7 @@ describe('addCbgTouch', () => {
   })
 
   it('should remove the listeners', () => {
-    d3.select(pool).call(removeCbgTouch as unknown as (selection: d3.Selection<SVGGElement, unknown, null, undefined>) => void)
+    cbgTouch.remove(d3.select(pool) as unknown as CbgTouchSelection)
     fireEvent.touchStart(pool, touches(4))
     fireEvent.touchEnd(pool, { touches: [] })
 

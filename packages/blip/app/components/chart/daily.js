@@ -367,7 +367,7 @@ class Daily extends React.Component {
     const { title } = this.state
 
     if (isMobile !== prevProps.isMobile) {
-      this.setState({ atMostRecent: this.isAtMostRecent(), drawer: null, cbgTouchTooltip: null })
+      this.setState({ atMostRecent: this.isAtMostRecent(), drawer: null })
     }
     if (loading && !prevProps.loading) {
       this.setState({ title: i18next.t('Loading...') })
@@ -380,7 +380,8 @@ class Daily extends React.Component {
   }
 
   onChartMounted() {
-    this.setState({ chartMounted: true })
+    // The position of an open CBG tooltip is outdated when the chart is re-created (e.g. after a resize)
+    this.setState({ chartMounted: true, cbgTouchTooltip: null })
   }
 
   render() {

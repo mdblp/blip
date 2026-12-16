@@ -108,6 +108,7 @@ import {
   ZEN_MODE_ID_WITH_GLY
 } from '../mock/data.api.mock'
 import { checkStatTooltip, checkTotalInsulinStatWidget } from './stats.assert'
+import { resizeElement } from '../mock/window-resizer.mock'
 
 const TIME_IN_RANGE_TOOLTIP = 'Time In Range: Time spent in range, based on CGM readings.How we calculate this: (%) is the number of readings in range divided by all readings for this time period. (time) is 24 hours multiplied by % in range.'
 const AVG_GLUCOSE_TOOLTIP = 'Avg. Glucose (CGM): All CGM glucose values added together, divided by the number of readings.'
@@ -481,7 +482,7 @@ export const checkDailyViewMobileWarmUpDrawers = async () => {
 }
 
 export const checkDailyViewMobileSmbgDrawer = async () => {
-  await checkDailyViewMobileDrawer(`smbg_group_${SMBG_ID}`, 'Glycemia5:15 pmGlucose189Calibration')
+  await checkDailyViewMobileDrawer(`smbg_group_${SMBG_ID}`, 'Glycemia5:15 pmGlucose189 mg/dLCalibration')
 }
 
 export const checkDailyViewMobileReservoirChangeDrawer = async () => {
@@ -596,6 +597,12 @@ export const checkDailyViewMobileCbgTouchTooltip = async () => {
   fireEvent.mouseOver(screen.getByTestId('cbg_group_cbg_2022-08-08T16:00:00'))
   expect(screen.getByTestId('cbg-touch-tooltip')).toHaveTextContent('117mg/dL6:00 pm')
   expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+
+  // A resize (e.g. a rotation of the screen) re-creates the chart: the position of the tooltip is outdated, so it is closed
+  resizeElement(screen.getByTestId('tidelineContainer').parentElement!, 500, 300)
+  expect(cbg).not.toBeInTheDocument()
+  expect(screen.getByTestId(`cbg_group_${CBG_ID}`)).toBeInTheDocument()
+  expect(screen.queryByTestId('cbg-touch-tooltip')).not.toBeInTheDocument()
 }
 
 export const checkDailyViewNarrowWindowCbgTooltip = async () => {

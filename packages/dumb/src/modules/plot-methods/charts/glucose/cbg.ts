@@ -48,7 +48,7 @@ import { type PlotSelection } from '../../../../models/plot-methods/plot-selecti
 import { type Pool } from '../../../../models/plot-methods/pool.model'
 import { getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
-import { addCbgTouch, type CbgTouchSelection, type OnCbgTouchFunction } from './cbg-touch'
+import { createCbgTouch, type CbgTouchSelection, type OnCbgTouchFunction } from './cbg-touch'
 
 // ID generator for consistent element identification
 const idGen = createIdGenerator(DailyPlotElement.Cbg)
@@ -110,8 +110,10 @@ export const plotCbg = (
 
   // Created once, so a touch in progress survives the re-renders
   let plotGroup: SVGGElement
+  // The touch can start anywhere on the BG area: the listeners are bound on the BG pool group
+  const selectPoolGroup = (): CbgTouchSelection => d3.select(plotGroup.parentNode as SVGGElement)
   const cbgTouch = options.onTouch
-    ? addCbgTouch({
+    ? createCbgTouch({
       getPlotGroup: () => plotGroup,
       getXScale: () => options.xScale!,
       getConfidentialModes: () => options.tidelineData.medicalData.confidentialModes,
@@ -119,7 +121,7 @@ export const plotCbg = (
     })
     : null
 
-  return (selection: PlotSelection<Cbg>): void => {
+  const plot: PlotFunction<Cbg> = (selection: PlotSelection<Cbg>): void => {
     // Initialize xScale from pool
     options.xScale = pool.xScale().copy()
 
@@ -172,9 +174,7 @@ export const plotCbg = (
 
     if (cbgTouch) {
       plotGroup = selection.node()!
-      // Bound on the BG pool group: the touch can start anywhere on the BG area
-      const poolGroup: CbgTouchSelection = d3.select(plotGroup.parentNode as SVGGElement)
-      poolGroup.call(cbgTouch)
+      selectPoolGroup().call(cbgTouch.add)
     }
 
     selection.each(function (this: SVGGElement) {
@@ -261,5 +261,12 @@ export const plotCbg = (
         })
     })
   }
-}
 
+  if (cbgTouch) {
+    plot.destroy = () => {
+      selectPoolGroup().call(cbgTouch.remove)
+    }
+  }
+
+  return plot
+}

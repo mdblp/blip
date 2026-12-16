@@ -55,6 +55,12 @@ export interface CbgTouchOptions {
 
 export type CbgTouchSelection = d3.Selection<SVGGElement, unknown, d3.BaseType, unknown>
 
+interface CbgTouchListeners {
+  add: (selection: CbgTouchSelection) => void
+  /** Also cancels the touch in progress, so a pending long-press shows nothing */
+  remove: (selection: CbgTouchSelection) => void
+}
+
 interface TouchPosition {
   clientX: number
   clientY: number
@@ -81,15 +87,16 @@ const isSmbgTarget = (target: EventTarget | null): boolean => {
  * a tap shows the nearest reading once. A quick swipe is left to the chart pan (see addSwipe).
  *
  * @param options - The CBG plot group, scale and confidential zones getters, and the callback receiving the nearest reading
- * @returns A function that adds the touch listeners when called with the BG pool group
+ * @returns The functions that add and remove the touch listeners when called with the BG pool group
  *
  * @example
  * ```typescript
- * poolGroup.call(addCbgTouch({ getPlotGroup, getXScale, getConfidentialModes, onTouch }))
- * poolGroup.call(removeCbgTouch)
+ * const cbgTouch = createCbgTouch({ getPlotGroup, getXScale, getConfidentialModes, onTouch })
+ * poolGroup.call(cbgTouch.add)
+ * poolGroup.call(cbgTouch.remove)
  * ```
  */
-export const addCbgTouch = (options: CbgTouchOptions): ((selection: CbgTouchSelection) => void) => {
+export const createCbgTouch = (options: CbgTouchOptions): CbgTouchListeners => {
   const { getPlotGroup, getXScale, getConfidentialModes, onTouch } = options
   /** The touch in progress on the BG area */
   let gesture: CbgTouch | null = null
@@ -194,7 +201,7 @@ export const addCbgTouch = (options: CbgTouchOptions): ((selection: CbgTouchSele
     }
   }
 
-  return (selection: CbgTouchSelection): void => {
+  const add = (selection: CbgTouchSelection): void => {
     selection
       .style('user-select', 'none')
       .style('-webkit-user-select', 'none')
@@ -204,9 +211,11 @@ export const addCbgTouch = (options: CbgTouchOptions): ((selection: CbgTouchSele
       .on('touchcancel.cbgTouch', cancel)
       .on('contextmenu.cbgTouch', onContextMenu)
   }
-}
 
-/** Remove the touch listeners added by addCbgTouch */
-export const removeCbgTouch = (selection: CbgTouchSelection): void => {
-  selection.on('.cbgTouch', null)
+  const remove = (selection: CbgTouchSelection): void => {
+    cancel()
+    selection.on('.cbgTouch', null)
+  }
+
+  return { add, remove }
 }

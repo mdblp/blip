@@ -72,7 +72,7 @@ export const SmbgDrawer: FunctionComponent<SmbgDrawerProps> = (props) => {
         }
         title={title}
         dateTitle={getDateTitleForBaseDatum(smbg, timePrefs)}
-        content={<>{lines.map((line) => <DailyDrawerLine key={line.label} {...line} />)}</>}
+        content={<>{lines.map((line) => <DailyDrawerLine key={line.label} {...line} units={bgPrefs.bgUnits} />)}</>}
         hasHeaderDivider
       />
     </DailyDrawer>
