@@ -70,6 +70,7 @@ export const CustomChangeChip: FC<CustomChangeChipProps> = ({ changeType, label 
       color={variantColor}
       variant="outlined"
       className={classes.customChip}
+      sx={label ? { height: 'auto', maxWidth: '100%', '& .MuiChip-label': { whiteSpace: 'normal', paddingBlock: 0.5 } } : undefined}
     />
   )
 }
