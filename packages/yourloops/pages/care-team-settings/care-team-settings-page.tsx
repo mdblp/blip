@@ -39,6 +39,9 @@ import { InfoAndMembersSection } from './sections/info-and-members-section'
 import { MonitoringAlertsSection } from './sections/monitoring-alerts-section'
 import Card from '@mui/material/Card'
 import SpinningLoader from '../../components/loaders/spinning-loader'
+import { TeamInformation } from '../../components/team/team-information'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 export const CareTeamSettingsPage: FC = () => {
   const { getTeam } = useTeam()
@@ -49,6 +52,8 @@ export const CareTeamSettingsPage: FC = () => {
   const isUserHcp = user?.isUserHcp()
 
   const { t } = useTranslation('yourloops')
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   setPageTitle(t('header-tab-care-team-settings'))
 
@@ -67,6 +72,11 @@ export const CareTeamSettingsPage: FC = () => {
       default:
         return <></>
     }
+  }
+
+  // On mobile, HCPs are redirected to the sections overview: only patients land here, and they only see the team information
+  if (isMobile) {
+    return team ? <TeamInformation team={team} /> : <SpinningLoader />
   }
 
   return (

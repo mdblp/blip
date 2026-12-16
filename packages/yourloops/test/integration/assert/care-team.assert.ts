@@ -383,6 +383,10 @@ export const checkCareTeamMonitoringAlertsConfiguration = async () => {
   expect(monitoringAlertsConfigurationSection).toHaveTextContent('Data not transmittedEvent trigger thresholdTime spent without uploaded data15%​Save')
 }
 
+export const checkPatientCareTeamNameInMobileHeader = () => {
+  expect(within(screen.getByTestId('app-main-header-mobile')).getByTestId('main-header-team-name')).toHaveTextContent(myFirstTeamName)
+}
+
 export const checkCareTeamLayoutForPatient = async () => {
   await screen.findByText('Team information')
 

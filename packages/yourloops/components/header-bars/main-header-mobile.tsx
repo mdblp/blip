@@ -27,7 +27,7 @@
 
 import React, { Dispatch, type FC, SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom'
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone'
 
 import { useTheme } from '@mui/material/styles'
@@ -93,8 +93,10 @@ const MainHeaderMobile: FC<MainHeaderProps> = (props) => {
   const { pathname } = useLocation()
   const { getTeam } = useTeam()
   const teamId = localStorage.getItem(LOCAL_STORAGE_SELECTED_TEAM_ID_KEY)
-  // The team context only exists for HCP, so only look the team up on the care team settings pages
-  const careTeamName = pathname.includes('/sections-overview') ? getTeam(teamId)?.name : undefined
+  // The team context only exists for HCP and patients, so only look the team up on the care team settings pages
+  const careTeamSettingsMatch = matchPath(AppUserRoute.CareTeamSettings, pathname)
+    ?? matchPath({ path: AppUserRoute.CareTeamSettingsSectionsOverview, end: false }, pathname)
+  const careTeamName = careTeamSettingsMatch ? getTeam(careTeamSettingsMatch.params.teamId)?.name : undefined
 
   const appBarRefCallback = (appMainHeaderElement: HTMLHeadElement): void => {
     if (appMainHeaderElement) {
@@ -173,7 +175,7 @@ const MainHeaderMobile: FC<MainHeaderProps> = (props) => {
             />
           </Link>
           {careTeamName &&
-            <Typography noWrap sx={{ flex: 1, minWidth: 0, textAlign: 'center' }} data-testid="main-header-team-name">
+            <Typography noWrap sx={{ flex: 1, minWidth: 0, textAlign: 'center', ml: 1 }} data-testid="main-header-team-name">
               {careTeamName}
             </Typography>
           }

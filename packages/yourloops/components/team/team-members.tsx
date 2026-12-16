@@ -133,7 +133,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
                sx={{ display: 'contents' }}>
             <CardHeader
               title={t('members')}
-              sx={isMobile ? { px: 2, pt: 0, pb: 2 } : undefined}
+              sx={isMobile ? { px: 2, py: 0 } : undefined}
             />
             {isMobile && !isUserAdmin &&
               <Box sx={{ pr: 2 }}>
@@ -142,7 +142,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
             }
           </Box>
 
-          <Box sx={isMobile ? { paddingX: 2, gap: 1, '& > button': { flex: 1 }, mb: 2 } : { paddingRight: 2 }}>
+          <Box sx={isMobile ? { paddingX: 2, gap: 1, display: 'flex', mb: 2 } : { paddingRight: 2 }}>
             {(!isMobile || isUserAdmin) &&
               <LeaveTeamButton team={team} />
             }

@@ -36,6 +36,7 @@ import {
   checkInfoSectionForNotTeamAdmin,
   checkLeaveTeamHcp,
   checkLeaveTeamPatient,
+  checkPatientCareTeamNameInMobileHeader,
   checkMembersSectionForNotTeamAdmin,
   checkRemoveAdminRole,
   checkRemoveMember,
@@ -84,6 +85,12 @@ export const testLeaveTeamHcp = async () => {
 
 export const testLeaveTeamPatient = async () => {
   await checkCareTeamLayoutForPatient()
+  await checkLeaveTeamPatient()
+}
+
+export const testLeaveTeamPatientMobile = async () => {
+  await checkCareTeamLayoutForPatient()
+  checkPatientCareTeamNameInMobileHeader()
   await checkLeaveTeamPatient()
 }
 
