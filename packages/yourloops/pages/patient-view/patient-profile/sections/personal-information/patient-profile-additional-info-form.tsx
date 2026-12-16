@@ -35,6 +35,7 @@ import { PhysicalActivityName } from 'medical-domain'
 import { type PatientProfile } from '../../../../../lib/patient/models/patient-profile.model'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
+import Typography from '@mui/material/Typography'
 import { Save } from '@mui/icons-material'
 import { errorTextFromException } from '../../../../../lib/utils'
 import { logError } from '../../../../../utils/error.util'
@@ -44,6 +45,8 @@ import { makeStyles } from 'tss-react/mui'
 import { Patient } from '../../../../../lib/patient/models/patient.model'
 import { useAuth } from '../../../../../lib/auth'
 import { inputBaseClasses } from '@mui/material/InputBase'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface AdditionalInfoFormProps {
   patient: Patient
@@ -53,12 +56,21 @@ interface AdditionalInfoFormProps {
 const useStyles = makeStyles()((theme) => ({
   formField: {
     marginBottom: theme.spacing(3),
-    width: '80%'
+    width: '80%',
+    [theme.breakpoints.down('sm')]: {
+      width: '100%'
+    }
   },
   openCommentsField: {
-    width: '90%'
+    width: '90%',
+    [theme.breakpoints.down('sm')]: {
+      width: '100%'
+    }
   }
 }))
+
+// On mobile, the fields are displayed in one column: drug treatment, profession, diet, hobby, physical activity, duration
+const MOBILE_LAST_FIELDS_ORDER = { xs: 1, sm: 0 }
 
 enum PatientProfileAdditionalInfoFormKey {
   DrugTreatment = 'drugTreatment',
@@ -81,6 +93,8 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
   const alert = useAlert()
   const { updatePatientProfile } = usePatient()
   const { classes } = useStyles()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const [additionalPatientProfileForm, setAdditionalPatientProfileForm] = useState<PatientProfile>(patient.profile)
   const [errors, setErrors] = useState<Partial<Record<PatientProfileAdditionalInfoFormKey, string>>>({})
   const [saveInProgress, setSaveInProgress] = useState<boolean>(false)
@@ -139,8 +153,8 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
   }
   return (
     <>
-      <Grid container spacing={3}>
-        <Grid size={6}>
+      <Grid container columnSpacing={3}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <TextField
             data-testid="additional-patient-profile-drug-treatment"
             label={t('drug-treatment-other-than-insulin')}
@@ -159,7 +173,29 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
             error={!!errors.drugTreatment}
             helperText={errors.drugTreatment}
           />
-
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6 }} sx={{ order: MOBILE_LAST_FIELDS_ORDER }}>
+          <Autocomplete
+            multiple
+            data-testid="additional-patient-profile-diet"
+            options={dietOptions}
+            getOptionLabel={(option) => t(option)}
+            limitTags={2}
+            freeSolo
+            className={classes.formField}
+            value={additionalPatientProfileForm.diet || []} // to prevent MUI error when no value is selected (controlled component)
+            onChange={(e, value) => onFieldChange(PatientProfileAdditionalInfoFormKey.Diet, value)}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                variant="outlined"
+                label={t('diet')}
+              />
+            )}
+            readOnly={!user.isUserPatient()}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <TextField
             data-testid="additional-patient-profile-profession"
             label={t('profession')}
@@ -178,7 +214,28 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
             error={!!errors.profession}
             helperText={errors.profession}
           />
-
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6 }} sx={{ order: MOBILE_LAST_FIELDS_ORDER }}>
+          <TextField
+            data-testid="additional-patient-profile-hobby"
+            label={t('hobby')}
+            variant="outlined"
+            className={classes.formField}
+            value={additionalPatientProfileForm.hobbies || ''}
+            onChange={(e) => {
+              onFieldChange(PatientProfileAdditionalInfoFormKey.Hobbies, e.target.value)
+              validateHobbies(e.target.value)
+            }}
+            slotProps={{
+              input: {
+                readOnly: !user.isUserPatient()
+              }
+            }}
+            error={!!errors.hobbies}
+            helperText={errors.hobbies}
+          />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6 }} sx={{ order: MOBILE_LAST_FIELDS_ORDER }}>
           <Autocomplete
             multiple
             data-testid="additional-patient-profile-physical-activity"
@@ -199,47 +256,7 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
             readOnly={!user.isUserPatient()}
           />
         </Grid>
-
-        <Grid size={6}>
-          <Autocomplete
-            multiple
-            data-testid="additional-patient-profile-diet"
-            options={dietOptions}
-            getOptionLabel={(option) => t(option)}
-            limitTags={2}
-            freeSolo
-            className={classes.formField}
-            value={additionalPatientProfileForm.diet || []} // to prevent MUI error when no value is selected (controlled component)
-            onChange={(e, value) => onFieldChange(PatientProfileAdditionalInfoFormKey.Diet, value)}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                variant="outlined"
-                label={t('diet')}
-              />
-            )}
-            readOnly={!user.isUserPatient()}
-          />
-
-          <TextField
-            data-testid="additional-patient-profile-hobby"
-            label={t('hobby')}
-            variant="outlined"
-            className={classes.formField}
-            value={additionalPatientProfileForm.hobbies || ''}
-            onChange={(e) => {
-              onFieldChange(PatientProfileAdditionalInfoFormKey.Hobbies, e.target.value)
-              validateHobbies(e.target.value)
-            }}
-            slotProps={{
-              input: {
-                readOnly: !user.isUserPatient()
-              }
-            }}
-            error={!!errors.hobbies}
-            helperText={errors.hobbies}
-          />
-
+        <Grid size={{ xs: 12, sm: 6 }} sx={{ order: MOBILE_LAST_FIELDS_ORDER }}>
           <TextField
             data-testid="additional-patient-profile-physical-activity-duration"
             label={t('duration-per-week')}
@@ -277,9 +294,15 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
         </Grid>
       </Grid>
 
+      {isMobile &&
+        <Typography variant="body2" component="label" htmlFor="open-comments-field" className="bold" sx={{ display: 'block', mb: 1 }}>
+          {t('open-comments')}
+        </Typography>
+      }
       <TextField
+        id="open-comments-field"
         data-testid="additional-patient-profile-open-comments"
-        label={t('open-comments')}
+        label={isMobile ? undefined : t('open-comments')}
         variant="outlined"
         multiline
         className={classes.openCommentsField}
@@ -313,7 +336,8 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
             disabled={saveButtonDisabled}
             onClick={save}
             data-testid="additional-patient-profile-save"
-            sx={{ minWidth: 120 }}
+            fullWidth={isMobile}
+            sx={isMobile ? { borderRadius: 4 } : { minWidth: 120 }}
           >
             {t('button-save')}
           </Button>

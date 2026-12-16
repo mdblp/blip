@@ -34,6 +34,7 @@ import { useAlert } from '../../../../components/utils/snackbar'
 import { useTranslation } from 'react-i18next'
 import Card from '@mui/material/Card'
 import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import CardHeader from '@mui/material/CardHeader'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
@@ -53,6 +54,7 @@ export const MONITORING_ALERTS_SECTION_ID = 'monitoring-alerts'
 export const AlertsSection: FC<AlertsSectionProps> = (props) => {
   const { patient, onUnsavedChangesChange } = props
   const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { t } = useTranslation('yourloops')
   const { deletePatientMonitoringAlertsParameters, updatePatientMonitoringAlertsParameters } = usePatientsContext()
   const alert = useAlert()
@@ -94,9 +96,9 @@ export const AlertsSection: FC<AlertsSectionProps> = (props) => {
 
   return (
     <Container data-testid="alerts-container">
-      <Card variant="outlined" sx={{ padding: theme.spacing(2) }}>
-        <CardHeader title={t('monitoring-alerts')} />
-        <CardContent>
+      <Card variant="outlined" sx={isMobile ? { border: 'none' } : { padding: theme.spacing(2) }}>
+        <CardHeader title={t('monitoring-alerts')} sx={isMobile ? { px: 0, pb: 1 } : undefined} />
+        <CardContent sx={isMobile ? { p: 0 } : undefined}>
           <section
             data-testid="monitoring-alerts-configuration-section"
             ref={monitoringAlertsSection}

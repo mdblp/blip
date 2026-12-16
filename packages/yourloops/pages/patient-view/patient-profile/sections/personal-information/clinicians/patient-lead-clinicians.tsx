@@ -52,6 +52,9 @@ import { usePatientsContext } from '../../../../../../lib/patient/patients.provi
 import SpinningLoader from '../../../../../../components/loaders/spinning-loader'
 import { usePatient } from '../../../../../../lib/patient/patient.provider'
 import AnalyticsApi, { ElementType } from '../../../../../../lib/analytics/analytics.api'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import { PersonCard, PersonCardLine } from '../../../../../../components/person-card/person-card'
 
 interface PatientLeadCliniciansProps {
   patientId: string
@@ -76,6 +79,8 @@ export const PatientLeadClinicians: FC<PatientLeadCliniciansProps> = (props) => 
   const { patientId, patientProfile, leadClinicians } = props
   const { t } = useTranslation()
   const { classes } = useStyles()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { user } = useAuth()
   const { refresh: refreshHcp, refreshInProgress: refreshInProgressHcp } = usePatientsContext()
   const { refresh: refreshPatient, refreshInProgress: refreshInProgressPatient } = usePatient()
@@ -130,11 +135,11 @@ export const PatientLeadClinicians: FC<PatientLeadCliniciansProps> = (props) => 
   return (
     <Box data-testid="patient-clinicians">
       <Box
-        sx={{ display: 'flex', justifyContent: 'space-between' }}
+        sx={{ display: 'flex', justifyContent: 'space-between', alignItems: isMobile ? 'center' : undefined, gap: 1 }}
       >
         <Typography
           variant="h6"
-          sx={{ marginBottom: 2 }}
+          sx={{ marginBottom: isMobile ? 0 : 2 }}
           data-testid="patient-clinicians-title"
         >
           {t('lead-clinicians')}
@@ -149,6 +154,7 @@ export const PatientLeadClinicians: FC<PatientLeadCliniciansProps> = (props) => 
               variant={leadCliniciansCount === 0 ? 'contained' : 'outlined'}
               disabled={!isAddClinicianEnabled}
               startIcon={<PersonAddIcon />}
+              sx={isMobile ? { borderRadius: 4 } : undefined}
               onClick={onClickAdd}
               data-testid="add-clinician-button"
             >
@@ -158,7 +164,7 @@ export const PatientLeadClinicians: FC<PatientLeadCliniciansProps> = (props) => 
         </Tooltip>
       </Box>
 
-      <Box sx={{ my: 3 }}>
+      <Box sx={{ my: isMobile ? 2 : 3 }}>
         <Typography
           variant="body1"
           data-testid="patient-clinicians-description"
@@ -169,7 +175,37 @@ export const PatientLeadClinicians: FC<PatientLeadCliniciansProps> = (props) => 
         <SpinningLoader />
       }
 
-      {hasLeadClinicians && !refreshInProgress &&
+      {hasLeadClinicians && !refreshInProgress && isMobile &&
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }} data-testid="clinicians-cards">
+          {leadCliniciansSorted.map((clinician: LeadClinician) => (
+            <PersonCard
+              key={clinician.id}
+              dataTestId={`clinician-row-${clinician.name}`}
+              avatar={getInitials(clinician.name) &&
+                <Avatar sx={{ bgcolor: 'var(--dark-blue-main)' }}>{getInitials(clinician.name)}</Avatar>
+              }
+              name={clinician.name || t('N/A')}
+              action={
+                <IconActionButton
+                  icon={<PersonRemoveIcon />}
+                  color="inherit"
+                  tooltip={t('button-remove-clinician')}
+                  aria-label={t('button-remove-clinician-named', { clinicianName: clinician.name })}
+                  data-testid="remove-clinician-button"
+                  onClick={() => {
+                    onClickRemove(clinician.id)
+                  }}
+                />
+              }
+            >
+              <PersonCardLine label={t('profession')} value={t(clinician.profession)} />
+              <PersonCardLine label={t('email')} value={clinician.email} />
+            </PersonCard>
+          ))}
+        </Box>
+      }
+
+      {hasLeadClinicians && !refreshInProgress && !isMobile &&
           <Card variant="outlined" data-testid="clinicians-table">
             <TableContainer>
               <Table>

@@ -29,6 +29,7 @@ YourLoops is a medical application for diabetes management developed by Diabeloo
 - Use destructuring for props
 - Style elements with MUI `<Box sx={...}>`, not `<div style={...}>`
 - Use theme spacing for margins, paddings and gaps (`sx={{ px: 2 }}`, `theme.spacing(2)`), not fixed px values like `'16px'`
+- Declare components as a named arrow function typed with `FC`: `export const MemberCard: FC<MemberCardProps> = (props) => {`. Do not use `function MemberRow(props: TeamMembersProps): JSX.Element {`
 
 ### Medical Domain
 - Use `medical-domain` package for units and medical calculations
