@@ -46,6 +46,8 @@ import { ParameterMemoDialog } from '../dialogs/parameter-memo-dialog'
 import { useAuth } from '../../lib/auth'
 import metrics from '../../lib/metrics'
 import { formatNumberForLang } from '../../lib/language'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface ParameterListProps {
   parameters: ParameterConfig[]
@@ -69,6 +71,8 @@ const PARAMETERS_WITH_MEMO = new Set([
 
 export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
   const { t } = useTranslation()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { user } = useAuth()
   const isHcp = user.isUserHcp()
 
@@ -113,11 +117,11 @@ export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
                     <Tooltip
                       title={isEllipsisActive(document.getElementById(`${parameter.name}-${index}`)) ? parameter.name : ''}>
                       <Typography
-                        className="is-ellipsis"
+                        className={isMobile ? undefined : 'is-ellipsis'}
                         variant="body2"
                         id={`${parameter.name}-${index}`}
                         sx={{
-                          maxWidth: PARAMETER_STRING_MAX_WIDTH
+                          maxWidth: isMobile ? '100%' : PARAMETER_STRING_MAX_WIDTH
                         }}
                       >
                         {t(`params|${parameter.name}`)}

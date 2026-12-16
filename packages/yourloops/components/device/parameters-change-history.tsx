@@ -124,7 +124,7 @@ export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ hist
                     data-testid={`parameters-group-${parametersChange.changeDate.substring(0, 10)}-${historyCurrentIndex}-rows-${index}`}
                     className={`${classes.parameterRow} parameter-change-row`}
                   >
-                    <TableCell>
+                    <TableCell sx={{ width: isMobile ? '40%' : undefined }}>
                       <Tooltip title={isEllipsisActive(document.getElementById(`${parameter.name}-${index}`)) ? parameter.name : ''}>
                         <Typography
                           className={isMobile ? undefined : 'is-ellipsis'}
@@ -140,9 +140,11 @@ export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ hist
                     </TableCell>
                     <TableCell align={isMobile ? 'right' : 'left'}>
                       {(() => {
+                        const showPreviousUnit = !isMobile || parameter.previousUnit !== parameter.unit
+                        const previousUnit = showPreviousUnit ? ` ${parameter.previousUnit}` : ''
                         const changeValue = (
                           <ChangeValue
-                            previousValue={parameter.previousValue ? `${formatParameterValue(parameter.previousValue, parameter.previousUnit)} ${parameter.previousUnit}` : parameter.previousValue}
+                            previousValue={parameter.previousValue ? `${formatParameterValue(parameter.previousValue, parameter.previousUnit)}${previousUnit}` : parameter.previousValue}
                             currentValue={`${formatParameterValue(parameter.value, parameter.unit)} ${parameter.unit}`}
                             withFormatting={true}
                           />
