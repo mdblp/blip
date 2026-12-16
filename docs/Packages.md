@@ -154,7 +154,7 @@ classDiagram
 | `Smbg`                    | Self-Monitored Blood Glucose readings         |
 | `ConfidentialModes`       | Base medical data type                        |
 | `DeviceParametersChanges` | Enumerated medical data types                 |
-| `EatingShortlyEvents`     | Meal declared without details event data      |
+| `AutoMealEvents`     | Meal declared without details event data      |
 | `Iob`                     | Insulin on board data                         |
 | `Messages`                | Notes data                                    |
 | `Wizard`                  | Meal and carbohydrate data                    |

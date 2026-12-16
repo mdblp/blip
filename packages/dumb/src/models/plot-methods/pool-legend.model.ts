@@ -34,7 +34,7 @@ export interface PoolLegendOptions {
 
 export interface BolusPoolLegendOptions extends PoolLegendOptions {
   /** Whether to display the "Meal without carb counting" entry */
-  shouldDisplayEatingShortly?: boolean
+  shouldDisplayAutoMeal?: boolean
 }
 
 export interface PoolLegendButtonOptions extends PoolLegendOptions {

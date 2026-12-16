@@ -75,8 +75,8 @@ import {
   CONFIDENTIAL_MODE_ID,
   CORRECTION_BOLUS_ID,
   DUBLIN_TIMEZONE,
-  EATING_SHORTLY_BOLUS_ID,
-  EATING_SHORTLY_EVENT_ID,
+  AUTO_MEAL_BOLUS_ID,
+  AUTO_MEAL_EVENT_ID,
   EVENT_SUPERPOSITION_ALARM_EVENT_MEDISAFE_OCCLUSION_ID,
   IOB_ID,
   MANUAL_BOLUS_ID,
@@ -226,8 +226,8 @@ export const checkDailyTidelineContainerTooltipsDblg2 = async () => {
   expect(await screen.findByTestId(`nightMode_group_${NIGHT_MODE_ID}`, {}, { timeout: 3000 })).toBeVisible() // This is used to wait for the container to be fully initialized
   await checkTidelineContainerElementTooltip(`nightMode_group_${NIGHT_MODE_ID}`, 'Night mode11:00 pmDuration10 hours')
   await checkTidelineContainerElementTooltip(`iob_group_${IOB_ID}`, 'Active insulin5:30 pmInsulin on board (IOB)Insulin25.00U')
-  await checkTidelineContainerElementTooltip(`bolus_eating_shortly_${EATING_SHORTLY_BOLUS_ID}`, 'Meal5:30 pmMeal without carb countingLoop modeBolus TypeStandardDelivered0.5U')
-  await checkTidelineContainerElementTooltip(`eatingShortly_group_${EATING_SHORTLY_EVENT_ID}`, 'Meal5:30 pmMeal without carb counting')
+  await checkTidelineContainerElementTooltip(`bolus_auto_meal_${AUTO_MEAL_BOLUS_ID}`, 'Meal5:30 pmMeal without carb countingLoop modeBolus TypeStandardDelivered0.5U')
+  await checkTidelineContainerElementTooltip(`autoMeal_group_${AUTO_MEAL_EVENT_ID}`, 'Meal5:30 pmMeal without carb counting')
   await checkTidelineContainerElementTooltip(`wizard_group_${WIZARD_WITHOUT_BOLUS_ID}`, `Meal9:10 pmCarbs30gEntered at${moment(WIZARD_INPUT_TIME).format('h:mm a')}No bolus recommended`)
   await checkTidelineContainerElementTooltip(`warmup_group_${WARMUP_G7_ID}`, 'Sensor8:00 pmSensor warmup')
 }
@@ -502,14 +502,14 @@ export const checkDailyViewMobileBolusDrawers = async () => {
   await checkDailyViewMobileDrawer(`bolus_pen_${PEN_BOLUS_ID}`, 'Pen9:55 pmDelivered4.05 U')
   await checkDailyViewMobileDrawer(`bolus_correction_${CORRECTION_BOLUS_ID}`, 'Correction6:15 pmIOB5.63 ULoop modeBolus TypeStandardDelivered1.54 U')
   await checkDailyViewMobileDrawer(`bolus_manual_${MANUAL_BOLUS_ID}`, 'Manual10:55 pmBolus TypeStandardDelivered5.05 U')
-  await checkDailyViewMobileDrawer(`bolus_eating_shortly_${EATING_SHORTLY_BOLUS_ID}`, 'Meal5:30 pmMeal without carb countingLoop modeBolus TypeStandardDelivered0.5 U')
+  await checkDailyViewMobileDrawer(`bolus_auto_meal_${AUTO_MEAL_BOLUS_ID}`, 'Meal5:30 pmMeal without carb countingLoop modeBolus TypeStandardDelivered0.5 U')
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_UNDELIVERED_ID}`, `Meal8:25 pmCarbs45 gHigh fat mealEntered at${moment(WIZARD_UNDELIVERED_INPUT_TIME).format('h:mm a')}IOB3.18 ULoop modeBolus TypeStandardRecommended25.0 UUndelivered2.70 UDelivered22.3 U`)
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_POSITIVE_OVERRIDE_ID}`, `Meal8:45 pmCarbs100 gEntered at${moment(WIZARD_POSITIVE_OVERRIDE_INPUT_TIME).format('h:mm a')}IOB3.12 ULoop modeBolus TypeStandardRecommended14.35 UOverride+5.00 UDelivered19.35 U`)
   await checkDailyViewMobileDrawer(`wizard_group_${WIZARD_WITHOUT_BOLUS_ID}`, `Meal9:10 pmCarbs30 gEntered at${moment(WIZARD_INPUT_TIME).format('h:mm a')}No bolus recommended`)
 }
 
-export const checkDailyViewMobileEatingShortlyDrawer = async () => {
-  await checkDailyViewMobileDrawer(`eatingShortly_group_${EATING_SHORTLY_EVENT_ID}`, 'Meal5:30 pmMeal without carb counting')
+export const checkDailyViewMobileAutoMealDrawer = async () => {
+  await checkDailyViewMobileDrawer(`autoMeal_group_${AUTO_MEAL_EVENT_ID}`, 'Meal5:30 pmMeal without carb counting')
 }
 
 export const checkDailyViewMobileBasalDrawers = async () => {

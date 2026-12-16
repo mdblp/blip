@@ -25,35 +25,33 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { type EatingShortlyEvent, type TimePrefs } from 'medical-domain'
+import Badge from '@mui/material/Badge'
 import React, { type FunctionComponent } from 'react'
-import { getEatingShortlyInfo } from '../../../utils/eating-shortly/eating-shortly.util'
-import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
-import { DailyDrawer } from '../common/daily-drawer'
-import { DailyDrawerSection } from '../common/daily-drawer-section'
-import { DailyDrawerLine } from '../common/daily-drawer-line'
-import { EatingShortlyIcon } from '../common/eating-shortly-icon'
+import { MealIcon } from './meal-icon'
 
-interface EatingShortlyDrawerProps {
-  datum: EatingShortlyEvent
-  timePrefs: TimePrefs
-  onClose: () => void
-}
+const AUTO_MEAL_COLOR = 'var(--bolus-auto-meal)'
 
-export const EatingShortlyDrawer: FunctionComponent<EatingShortlyDrawerProps> = (props) => {
-  const { datum: eatingShortly, timePrefs, onClose } = props
-
-  const { title, lines } = getEatingShortlyInfo()
-
+export const AutoMealIcon: FunctionComponent = () => {
   return (
-    <DailyDrawer onClose={onClose}>
-      <DailyDrawerSection
-        icon={<EatingShortlyIcon />}
-        title={title}
-        dateTitle={getDateTitleForBaseDatum(eatingShortly, timePrefs)}
-        content={<>{lines.map((line) => <DailyDrawerLine key={line.label} {...line} />)}</>}
-        hasHeaderDivider
-      />
-    </DailyDrawer>
+    <Badge
+      overlap="circular"
+      anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      badgeContent="A"
+      sx={(theme) => ({
+        '& .MuiBadge-badge': {
+          bgcolor: AUTO_MEAL_COLOR,
+          color: theme.palette.common.white,
+          border: `2px solid ${theme.palette.common.white}`,
+          fontWeight: 'bold',
+          width: 20,
+          height: 20,
+          minWidth: 0,
+          padding: 0,
+          borderRadius: '50%'
+        }
+      })}
+    >
+      <MealIcon backgroundColor={AUTO_MEAL_COLOR} />
+    </Badge>
   )
 }

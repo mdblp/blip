@@ -25,24 +25,24 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { EatingShortlyEvent } from 'medical-domain'
+import { AutoMealEvent } from 'medical-domain'
 import React, { FC } from 'react'
 import { DailyTooltipProps } from '../../../models/daily-tooltip-props.model'
 import colors from '../../../styles/colors.css'
 import commonStyles from '../../../styles/tooltip-common.css'
-import { getEatingShortlyInfo } from '../../../utils/eating-shortly/eating-shortly.util'
+import { getAutoMealInfo } from '../../../utils/auto-meal/auto-meal.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { TooltipLine } from '../common/tooltip-line/tooltip-line'
 import { DEFAULT_TOOLTIP_OFFSET, Tooltip } from '../common/tooltip/tooltip'
 
-export const EatingShortlyTooltip: FC<DailyTooltipProps<EatingShortlyEvent>> = (props) => {
-  const { datum: eatingShortly, position, side, timePrefs } = props
+export const AutoMealTooltip: FC<DailyTooltipProps<AutoMealEvent>> = (props) => {
+  const { datum: autoMeal, position, side, timePrefs } = props
 
-  const { title, lines } = getEatingShortlyInfo()
+  const { title, lines } = getAutoMealInfo()
 
   return (
     <Tooltip
-      dateTitle={getDateTitleForBaseDatum(eatingShortly, timePrefs)}
+      dateTitle={getDateTitleForBaseDatum(autoMeal, timePrefs)}
       title={title}
       backgroundColor={colors.greenBackground}
       position={position}

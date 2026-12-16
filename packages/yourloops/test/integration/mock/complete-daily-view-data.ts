@@ -99,8 +99,8 @@ import {
   CONFIDENTIAL_MODE_ID,
   Data,
   DUBLIN_TIMEZONE,
-  EATING_SHORTLY_BOLUS_ID,
-  EATING_SHORTLY_EVENT_ID,
+  AUTO_MEAL_BOLUS_ID,
+  AUTO_MEAL_EVENT_ID,
   EVENT_SUPERPOSITION_ALARM_EVENT_MEDISAFE_OCCLUSION_ID,
   EVENT_SUPERPOSITION_ALARM_EVENT_MEDISAFE_OCCLUSION_ID_2,
   EVENT_SUPERPOSITION_ALARM_EVENT_SUDDEN_RISE_IN_GLYCEMIA_ID,
@@ -181,12 +181,12 @@ export const getCompleteDailyViewDataDblg2 = (deviceName: DeviceSystem = DeviceS
   ]
 
   const boluses = data.bolus
-  const eatingShortlyBolus: Bolus = {
-    id: EATING_SHORTLY_BOLUS_ID,
+  const autoMealBolus: Bolus = {
+    id: AUTO_MEAL_BOLUS_ID,
     type: DatumType.Bolus,
     subType: BolusSubtype.Normal,
     normal: 0.5,
-    prescriptor: Prescriptor.EatingShortlyManagement,
+    prescriptor: Prescriptor.AutoMeal,
     epoch: 1659945600000,
     normalTime: '2022-08-08T15:30:00.000Z',
     timezone: 'Europe/Paris',
@@ -196,12 +196,12 @@ export const getCompleteDailyViewDataDblg2 = (deviceName: DeviceSystem = DeviceS
     source: Source.Diabeloop,
     wizard: null
   }
-  data.bolus = [...boluses, eatingShortlyBolus]
+  data.bolus = [...boluses, autoMealBolus]
 
-  data.eatingShortlyEvents = [{
-    id: EATING_SHORTLY_EVENT_ID,
-    guid: EATING_SHORTLY_EVENT_ID,
-    type: DatumType.EatingShortlyEvent,
+  data.autoMealEvents = [{
+    id: AUTO_MEAL_EVENT_ID,
+    guid: AUTO_MEAL_EVENT_ID,
+    type: DatumType.AutoMealEvent,
     epoch: 1659945600000,
     normalTime: '2022-08-08T15:30:00.000Z',
     timezone: 'Europe/Paris',
@@ -1623,7 +1623,7 @@ export const getCompleteDailyViewData = (deviceName: DeviceSystem = DeviceSystem
           "isoWeekday": WeekDays.Sunday
         }
       ],
-      eatingShortlyEvents: [],
+      autoMealEvents: [],
       iob: [],
       messages: [
         {
@@ -2138,7 +2138,7 @@ export const getTimezoneChangeData = (): Data => {
       ],
       confidentialModes: [],
       deviceParametersChanges: [],
-      eatingShortlyEvents: [],
+      autoMealEvents: [],
       iob: [],
       messages: [],
       meals: [],
@@ -2243,7 +2243,7 @@ export const getTargetValueChangesData = (): Data => {
           "isoWeekday": WeekDays.Sunday
         }
       ],
-      eatingShortlyEvents: [],
+      autoMealEvents: [],
       iob: [],
       messages: [],
       meals: [
@@ -2444,7 +2444,7 @@ export const getBolusAndBgGuidelinesNewDayData = (): Data => {
       ],
       confidentialModes: [],
       deviceParametersChanges: [],
-      eatingShortlyEvents: [],
+      autoMealEvents: [],
       iob: [],
       messages: [],
       meals: [],

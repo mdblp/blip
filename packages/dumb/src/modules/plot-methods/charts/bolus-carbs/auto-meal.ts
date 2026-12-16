@@ -26,10 +26,10 @@
  */
 
 import * as d3 from 'd3'
-import eatingShortlyIcon from 'eating-shortly.svg'
+import autoMealIcon from 'auto-meal.svg'
 import _ from 'lodash'
 
-import { type EatingShortlyEvent } from 'medical-domain'
+import { type AutoMealEvent } from 'medical-domain'
 import { PLOT_DIMENSIONS } from '../../../../models/constants/plot.constants'
 import { DailyPlotElement } from '../../../../models/enums/daily-plot-element.enum'
 import { type PlotFunction } from '../../../../models/plot-methods/plot-function.model'
@@ -40,50 +40,50 @@ import { drawCircle, drawImage, bindElementHoverOrTap, xPos } from '../../../../
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 
 // ID generator for consistent element identification
-const idGen = createIdGenerator(DailyPlotElement.EatingShortly)
+const idGen = createIdGenerator(DailyPlotElement.AutoMeal)
 
-// Image dimensions for eating shortly icon
+// Image dimensions for auto meal icon
 const IMAGE_WIDTH = 24
 const IMAGE_HEIGHT = 24
 const IMAGE_CENTER_Y = 6
 
-type EatingShortlyOptions = PlotOptions<EatingShortlyEvent>
+type AutoMealOptions = PlotOptions<AutoMealEvent>
 
-const defaults: Partial<EatingShortlyOptions> = {
+const defaults: Partial<AutoMealOptions> = {
   xScale: null
 }
 
 /**
- * Plot eating shortly events in the diabetes management timeline
+ * Plot auto meal events in the diabetes management timeline
  *
- * Eating shortly events represent occasions when the patient indicated they would be eating soon
+ * auto meal events represent occasions when the patient indicated they would be eating soon
  * but did not specify carbohydrate amounts. These are displayed as icons with surrounding circles.
  *
  * Visual Features:
  * - Circle background for visibility
- * - Icon overlay showing eating shortly symbol
+ * - Icon overlay showing auto meal symbol
  * - Positioned on timeline based on event timestamp
  *
  * @param pool - The rendering pool containing scale and dimensions
  * @param opts - Configuration options including scales, data, and event handlers
- * @returns A function that renders eating shortly events when called with a D3 selection
+ * @returns A function that renders auto meal events when called with a D3 selection
  *
  * @example
  * ```typescript
- * const plot = plotEatingShortly(pool, {
+ * const plot = plotAutoMeal(pool, {
  *   tidelineData,
  *   onElementHover: (event) => showTooltip(event.data)
  * })
  * selection.call(plot)
  * ```
  */
-export const plotEatingShortly = (
-  pool: Pool<EatingShortlyEvent>,
-  opts: Partial<EatingShortlyOptions> = {}
-): PlotFunction<EatingShortlyEvent> => {
-  const options = _.defaults(opts, defaults) as EatingShortlyOptions
+export const plotAutoMeal = (
+  pool: Pool<AutoMealEvent>,
+  opts: Partial<AutoMealOptions> = {}
+): PlotFunction<AutoMealEvent> => {
+  const options = _.defaults(opts, defaults) as AutoMealOptions
 
-  return (selection: PlotSelection<EatingShortlyEvent>): void => {
+  return (selection: PlotSelection<AutoMealEvent>): void => {
     // Initialize xScale from pool
     options.xScale = pool.xScale().copy()
 
@@ -95,46 +95,46 @@ export const plotEatingShortly = (
     const yPos = PLOT_DIMENSIONS.COMMON_RADIUS + PLOT_DIMENSIONS.COMMON_PADDING
 
     // Helper functions using closure variables
-    const getXPos = (d: EatingShortlyEvent): number => xPos(d, xScale)
-    const getImageX = (d: EatingShortlyEvent): number => getXPos(d) - IMAGE_WIDTH / 2
+    const getXPos = (d: AutoMealEvent): number => xPos(d, xScale)
+    const getImageX = (d: AutoMealEvent): number => getXPos(d) - IMAGE_WIDTH / 2
 
     // Enter callback: create new elements
-    const createEatingShortlyElements = (
-      enter: d3.Selection<d3.EnterElement, EatingShortlyEvent, SVGGElement, unknown>,
-      eatingShortlyGroupSelector: string
-    ): d3.Selection<SVGGElement, EatingShortlyEvent, SVGGElement, unknown> => {
+    const createAutoMealElements = (
+      enter: d3.Selection<d3.EnterElement, AutoMealEvent, SVGGElement, unknown>,
+      autoMealGroupSelector: string
+    ): d3.Selection<SVGGElement, AutoMealEvent, SVGGElement, unknown> => {
       const group = enter
         .append('g')
-        .classed(eatingShortlyGroupSelector, true)
+        .classed(autoMealGroupSelector, true)
         .attr('id', idGen.groupId)
-        .attr('data-testid', (d: EatingShortlyEvent) => idGen.testId(d))
+        .attr('data-testid', (d: AutoMealEvent) => idGen.testId(d))
 
       // Draw background circle for visibility
-      drawCircle<EatingShortlyEvent>(
+      drawCircle<AutoMealEvent>(
         group,
         getXPos,
         yPos,
-        'd3-circle-eating-shortly',
-        (d: EatingShortlyEvent) => idGen.elementId(d, 'circle')
+        'd3-circle-auto-meal',
+        (d: AutoMealEvent) => idGen.elementId(d, 'circle')
       )
 
-      // Draw eating shortly icon
-      drawImage<EatingShortlyEvent>(
+      // Draw auto meal icon
+      drawImage<AutoMealEvent>(
         group,
         getImageX,
         IMAGE_CENTER_Y,
         IMAGE_HEIGHT,
         IMAGE_WIDTH,
-        eatingShortlyIcon
+        autoMealIcon
       )
 
       return group
     }
 
     // Update callback: update existing elements
-    const updateEatingShortlyElements = (
-      update: d3.Selection<SVGGElement, EatingShortlyEvent, SVGGElement, unknown>
-    ): d3.Selection<SVGGElement, EatingShortlyEvent, SVGGElement, unknown> => {
+    const updateAutoMealElements = (
+      update: d3.Selection<SVGGElement, AutoMealEvent, SVGGElement, unknown>
+    ): d3.Selection<SVGGElement, AutoMealEvent, SVGGElement, unknown> => {
       // Update circle position and size
       update.select('circle')
         .attr('cx', getXPos)
@@ -151,30 +151,30 @@ export const plotEatingShortly = (
 
     selection.each(function (this: SVGGElement) {
       // Step 1: Get filtered data from pool
-      const eatingShortlyEvents = pool.filterDataForRender(
-        options.tidelineData.medicalData.eatingShortlyEvents
+      const autoMealEvents = pool.filterDataForRender(
+        options.tidelineData.medicalData.autoMealEvents
       )
-      const eatingShortlyGroupSelector = `d3-${DailyPlotElement.EatingShortly}-group`
+      const autoMealGroupSelector = `d3-${DailyPlotElement.AutoMeal}-group`
 
       // Step 2: Early exit if no data
-      if (eatingShortlyEvents.length < 1) {
-        d3.select(this).selectAll(`g.${eatingShortlyGroupSelector}`).remove()
+      if (autoMealEvents.length < 1) {
+        d3.select(this).selectAll(`g.${autoMealGroupSelector}`).remove()
         return
       }
 
       // Step 3: Data join with enter/update/exit pattern
-      const allEatingShortlyEvents = d3.select(this)
-        .selectAll<SVGGElement, EatingShortlyEvent>(`g.${eatingShortlyGroupSelector}`)
-        .data(eatingShortlyEvents, (d: EatingShortlyEvent) => d.id)
+      const allAutoMealEvents = d3.select(this)
+        .selectAll<SVGGElement, AutoMealEvent>(`g.${autoMealGroupSelector}`)
+        .data(autoMealEvents, (d: AutoMealEvent) => d.id)
 
-      const eatingShortlyGroup = allEatingShortlyEvents.join(
-        enter => createEatingShortlyElements(enter, eatingShortlyGroupSelector),
-        update => updateEatingShortlyElements(update),
+      const autoMealGroup = allAutoMealEvents.join(
+        enter => createAutoMealElements(enter, autoMealGroupSelector),
+        update => updateAutoMealElements(update),
         exit => exit.remove()
       )
 
       // Step 4: Set up event handlers
-      bindElementHoverOrTap(eatingShortlyGroup, options.onElementHover)
+      bindElementHoverOrTap(autoMealGroup, options.onElementHover)
         .on('mouseout', function (this: SVGGElement) {
           options.onElementOut()
         })

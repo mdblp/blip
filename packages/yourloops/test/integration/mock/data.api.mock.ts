@@ -61,7 +61,7 @@ export const WIZARD_BOLUS_LOW_OVERRIDE_ID = 'carbBolusId5'
 export const PEN_BOLUS_ID = 'penBolusId'
 export const CORRECTION_BOLUS_ID = 'correctionBolusId'
 export const MANUAL_BOLUS_ID = 'manualBolusId'
-export const EATING_SHORTLY_BOLUS_ID = 'eatingShortlyBolusId'
+export const AUTO_MEAL_BOLUS_ID = 'autoMealBolusId'
 
 export const CBG_ID = 'cbgId'
 export const SMBG_ID = 'smbgId'
@@ -123,7 +123,7 @@ export const EVENT_SUPERPOSITION_ALARM_EVENT_SUDDEN_RISE_IN_GLYCEMIA_ID = 'event
 export const EVENT_SUPERPOSITION_WARMUP_ID = 'eventSuperpositionWarmupId'
 export const EVENT_SUPERPOSITION_RESERVOIR_CHANGE_ID = 'eventSuperpositionReservoirChangeId'
 export const EVENT_SUPERPOSITION_PARAMETER_CHANGE_ID = 'eventSuperpositionParameterChangeId'
-export const EATING_SHORTLY_EVENT_ID = 'eatingShortlyEventId'
+export const AUTO_MEAL_EVENT_ID = 'autoMealEventId'
 export const IOB_ID = 'iobId'
 export const NIGHT_MODE_ID = 'nightModeId'
 export const NOTE_ID = 'noteId'
@@ -2014,7 +2014,7 @@ export const timeInRangeStatsTrendViewData: Data = {
     ],
     "confidentialModes": [],
     "deviceParametersChanges": [],
-    "eatingShortlyEvents": [],
+    "autoMealEvents": [],
     "iob": [],
     "messages": [],
     "meals": [],
@@ -2280,7 +2280,7 @@ export const twoWeeksOfCbg: Data = {
     ],
     "confidentialModes": [],
     "deviceParametersChanges": [],
-    "eatingShortlyEvents": [],
+    "autoMealEvents": [],
     "iob": [],
     "messages": [],
     "meals": [],

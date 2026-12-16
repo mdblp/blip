@@ -66,7 +66,7 @@ export const CSS_CLASSES = {
   BOLUS_MEAL: 'd3-bolus-meal',
   BOLUS_CORRECTION: 'd3-bolus-correction',
   BOLUS_PEN: 'd3-bolus-pen',
-  BOLUS_EATING_SHORTLY: 'd3-bolus-eating-shortly',
+  BOLUS_AUTO_MEAL: 'd3-bolus-auto-meal',
   BOLUS_UNDELIVERED: 'd3-bolus-undelivered',
 
   // Carb classes

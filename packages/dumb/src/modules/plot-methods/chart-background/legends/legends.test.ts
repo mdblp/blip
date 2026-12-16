@@ -112,7 +112,7 @@ describe('legends', () => {
     const legend = getLegend('bolus')
     expect(legend.textContent).not.toContain('Meal without carb counting')
     expect(legend.querySelectorAll('rect')).toHaveLength(5)
-    expect(legend.querySelector('rect.d3-bolus-eating-shortly')).toBeNull()
+    expect(legend.querySelector('rect.d3-bolus-auto-meal')).toBeNull()
 
     expect(getTransforms(legend, ':scope > text')).toEqual([
       null,
@@ -139,11 +139,11 @@ describe('legends', () => {
   })
 
   it('should draw the meal without carb counting entry in the bolus legend when asked to', () => {
-    plotBolusLegend(setup(), AXIS_GUTTER, { baseline: 4, shouldDisplayEatingShortly: true })
+    plotBolusLegend(setup(), AXIS_GUTTER, { baseline: 4, shouldDisplayAutoMeal: true })
 
     const legend = getLegend('bolus')
     expect(legend.textContent).toContain('Meal without carb counting')
-    expect(legend.querySelector('rect.d3-bolus.d3-rect-bolus-legend.d3-bolus-eating-shortly')).not.toBeNull()
+    expect(legend.querySelector('rect.d3-bolus.d3-rect-bolus-legend.d3-bolus-auto-meal')).not.toBeNull()
     expect(legend.querySelectorAll('rect')).toHaveLength(6)
   })
 

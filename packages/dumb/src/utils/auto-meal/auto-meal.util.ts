@@ -25,33 +25,12 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import Badge from '@mui/material/Badge'
-import React, { type FunctionComponent } from 'react'
-import { MealIcon } from './meal-icon'
+import { t } from 'i18next'
+import { type DailyDatumInfo } from '../../models/daily-datum-info.model'
 
-const EATING_SHORTLY_COLOR = 'var(--bolus-eating-shortly)'
-
-export const EatingShortlyIcon: FunctionComponent = () => {
-  return (
-    <Badge
-      overlap="circular"
-      anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-      badgeContent="A"
-      sx={(theme) => ({
-        '& .MuiBadge-badge': {
-          bgcolor: EATING_SHORTLY_COLOR,
-          color: theme.palette.common.white,
-          border: `2px solid ${theme.palette.common.white}`,
-          fontWeight: 'bold',
-          width: 20,
-          height: 20,
-          minWidth: 0,
-          padding: 0,
-          borderRadius: '50%'
-        }
-      })}
-    >
-      <MealIcon backgroundColor={EATING_SHORTLY_COLOR} />
-    </Badge>
-  )
+export const getAutoMealInfo = (): DailyDatumInfo => {
+  return {
+    title: t('Meal Bolus'),
+    lines: [{ label: t('meal-without-carb-counting') }]
+  }
 }

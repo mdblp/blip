@@ -459,11 +459,11 @@ const testData = {
       ]
     }
   ],
-  eatingShortlyEvents: [
+  autoMealEvents: [
     {
-      id: 'eating_shortly_event_id',
-      guid: 'eating_shortly_event_id',
-      type: DatumType.EatingShortlyEvent,
+      id: 'auto_meal_event_id',
+      guid: 'auto_meal_event_id',
+      type: DatumType.AutoMealEvent,
       epoch: 1659945600000,
       normalTime: '2022-08-08T15:30:00.000Z',
       timezone: 'Europe/Paris',

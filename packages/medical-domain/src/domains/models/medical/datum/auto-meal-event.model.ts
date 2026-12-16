@@ -28,7 +28,7 @@
 import BaseDatum from './basics/base-datum.model'
 import { DatumType } from './enums/datum-type.enum'
 
-export type EatingShortlyEvent = BaseDatum & {
+export type AutoMealEvent = BaseDatum & {
   guid: string
-  type: DatumType.EatingShortlyEvent
+  type: DatumType.AutoMealEvent
 }

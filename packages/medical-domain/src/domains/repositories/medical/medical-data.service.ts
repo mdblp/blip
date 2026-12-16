@@ -88,7 +88,7 @@ class MedicalDataService {
     cbg: [],
     confidentialModes: [],
     deviceParametersChanges: [],
-    eatingShortlyEvents: [],
+    autoMealEvents: [],
     iob: [],
     messages: [],
     meals: [],
@@ -238,8 +238,8 @@ class MedicalDataService {
     if (data.deviceParametersChanges) {
       this.medicalData.deviceParametersChanges = data.deviceParametersChanges
     }
-    if (data.eatingShortlyEvents) {
-      this.medicalData.eatingShortlyEvents = this.medicalData.eatingShortlyEvents.concat(data.eatingShortlyEvents)
+    if (data.autoMealEvents) {
+      this.medicalData.autoMealEvents = this.medicalData.autoMealEvents.concat(data.autoMealEvents)
     }
     if (data.iob) {
       this.medicalData.iob = this.medicalData.iob.concat(data.iob)

@@ -25,12 +25,35 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { t } from 'i18next'
-import { type DailyDatumInfo } from '../../models/daily-datum-info.model'
+import { type AutoMealEvent, type TimePrefs } from 'medical-domain'
+import React, { type FunctionComponent } from 'react'
+import { getAutoMealInfo } from '../../../utils/auto-meal/auto-meal.util'
+import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
+import { DailyDrawer } from '../common/daily-drawer'
+import { DailyDrawerSection } from '../common/daily-drawer-section'
+import { DailyDrawerLine } from '../common/daily-drawer-line'
+import { AutoMealIcon } from '../common/auto-meal-icon'
 
-export const getEatingShortlyInfo = (): DailyDatumInfo => {
-  return {
-    title: t('Meal Bolus'),
-    lines: [{ label: t('meal-without-carb-counting') }]
-  }
+interface AutoMealDrawerProps {
+  datum: AutoMealEvent
+  timePrefs: TimePrefs
+  onClose: () => void
+}
+
+export const AutoMealDrawer: FunctionComponent<AutoMealDrawerProps> = (props) => {
+  const { datum: autoMeal, timePrefs, onClose } = props
+
+  const { title, lines } = getAutoMealInfo()
+
+  return (
+    <DailyDrawer onClose={onClose}>
+      <DailyDrawerSection
+        icon={<AutoMealIcon />}
+        title={title}
+        dateTitle={getDateTitleForBaseDatum(autoMeal, timePrefs)}
+        content={<>{lines.map((line) => <DailyDrawerLine key={line.label} {...line} />)}</>}
+        hasHeaderDivider
+      />
+    </DailyDrawer>
+  )
 }

@@ -27,8 +27,8 @@ import {
   BolusTooltip,
   ChartFooter,
   ConfidentialTooltip,
-  EatingShortlyDrawer,
-  EatingShortlyTooltip,
+  AutoMealDrawer,
+  AutoMealTooltip,
   EventsSuperpositionDrawer,
   EventsSuperpositionPopover,
   IobDrawer,
@@ -125,7 +125,7 @@ class DailyChart extends React.Component {
       'onSMBGHover',
       'onCBGHover',
       'onCarbHover',
-      'onEatingShortlyHover',
+      'onAutoMealHover',
       'onReservoirHover',
       'onPhysicalHover',
       'onParameterHover',
@@ -471,7 +471,7 @@ class Daily extends React.Component {
                   onBasalHover={this.handleBasalHover}
                   onCBGHover={this.handleCBGHover}
                   onCarbHover={this.handleCarbHover}
-                  onEatingShortlyHover={this.handleEatingShortlyHover}
+                  onAutoMealHover={this.handleAutoMealHover}
                   onReservoirHover={this.handleReservoirHover}
                   onPhysicalHover={this.handlePhysicalHover}
                   onParameterHover={this.handleParameterHover}
@@ -631,7 +631,7 @@ class Daily extends React.Component {
     // Cancel any pending hover analytics for quick mouse movements
     const hoverTypes = [
       'daily-basal', 'daily-bolus', 'daily-smbg', 'daily-cbg',
-      'daily-carb', 'daily-eating-shortly', 'daily-iob', 'daily-reservoir-change',
+      'daily-carb', 'daily-auto-meal', 'daily-iob', 'daily-reservoir-change',
       'daily-physical-activity', 'daily-parameter', 'daily-warmup', 'daily-alarm-event',
       'daily-night-mode', 'daily-note', 'daily-time-change', 'daily-zen-mode', 'daily-confidential'
     ]
@@ -712,8 +712,8 @@ class Daily extends React.Component {
     this.openTooltipOrDrawer('daily-carb', RescueCarbsTooltip, RescueCarbsDrawer, datum, {})
   }
 
-  handleEatingShortlyHover = (datum) => {
-    this.openTooltipOrDrawer('daily-eating-shortly', EatingShortlyTooltip, EatingShortlyDrawer, datum, {})
+  handleAutoMealHover = (datum) => {
+    this.openTooltipOrDrawer('daily-auto-meal', AutoMealTooltip, AutoMealDrawer, datum, {})
   }
 
   handleIobHover = (datum) => {
@@ -788,11 +788,11 @@ class Daily extends React.Component {
     this.setState({ tooltip })
   }
 
-  handleBolusLegendClick = ({ shouldDisplayEatingShortly }) => {
+  handleBolusLegendClick = ({ shouldDisplayAutoMeal }) => {
     AnalyticsApi.trackClick('daily-bolus-legend', ElementType.Button)
     const drawer = (
       <BolusLegendDrawer
-        shouldDisplayEatingShortly={shouldDisplayEatingShortly}
+        shouldDisplayAutoMeal={shouldDisplayAutoMeal}
         onClose={this.handleDrawerClose}
       />)
     this.setState({ drawer })

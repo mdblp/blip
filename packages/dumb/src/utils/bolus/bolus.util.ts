@@ -59,8 +59,8 @@ export const getBolusType = (insulinEvent: Bolus | Wizard): BolusType => {
   if (bolus?.prescriptor === Prescriptor.Manual) {
     return BolusType.Manual
   }
-  if (bolus?.prescriptor === Prescriptor.EatingShortlyManagement) {
-    return BolusType.EatingShortly
+  if (bolus?.prescriptor === Prescriptor.AutoMeal) {
+    return BolusType.AutoMeal
   }
   if (bolus?.subType === BolusSubtype.Biphasic) {
     return BolusType.Meal
@@ -193,7 +193,7 @@ const getTitleByBolusType = (bolusType: BolusType): string => {
     case BolusType.Manual:
       return t('Manual Bolus')
     case BolusType.Meal:
-    case BolusType.EatingShortly:
+    case BolusType.AutoMeal:
       return t('Meal Bolus')
     case BolusType.Correction:
       return t('Correction')
@@ -213,7 +213,7 @@ const getMealLines = (wizard: Wizard | undefined, iob: number | undefined, bolus
   if (wizard?.inputMeal?.fat === WizardInputMealFat.Yes) {
     lines.push({ label: t('High fat meal') })
   }
-  if (bolusType === BolusType.EatingShortly) {
+  if (bolusType === BolusType.AutoMeal) {
     lines.push({ label: t('meal-without-carb-counting') })
   }
   if (wizard?.inputTime) {
