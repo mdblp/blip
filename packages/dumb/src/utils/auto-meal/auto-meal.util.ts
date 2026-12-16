@@ -31,6 +31,6 @@ import { type DailyDatumInfo } from '../../models/daily-datum-info.model'
 export const getAutoMealInfo = (): DailyDatumInfo => {
   return {
     title: t('Meal Bolus'),
-    lines: [{ label: t('meal-without-carb-counting') }]
+    lines: [{ label: t('auto-meal') }]
   }
 }

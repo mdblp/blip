@@ -54,7 +54,7 @@ export const getCarbsLegendEntries = (): LegendEntry[] => [
 export const getBolusLegendEntries = (shouldDisplayAutoMeal: boolean): LegendEntry[] => [
   { label: t('Meal Bolus'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_MEAL },
   ...(shouldDisplayAutoMeal ? [
-    { label: t('meal-without-carb-counting'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_AUTO_MEAL }
+    { label: t('auto-meal'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_AUTO_MEAL }
   ] : []),
   { label: t('Correction'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_CORRECTION },
   { label: t('Manual Bolus'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_MANUAL },

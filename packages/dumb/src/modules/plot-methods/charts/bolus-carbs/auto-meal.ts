@@ -47,6 +47,11 @@ const IMAGE_WIDTH = 24
 const IMAGE_HEIGHT = 24
 const IMAGE_CENTER_Y = 6
 
+// Badge "A" at the top right of the icon
+const BADGE_RADIUS = 5.5
+const BADGE_OFFSET_X = 9
+const BADGE_OFFSET_Y = -8.5
+
 type AutoMealOptions = PlotOptions<AutoMealEvent>
 
 const defaults: Partial<AutoMealOptions> = {
@@ -128,6 +133,24 @@ export const plotAutoMeal = (
         autoMealIcon
       )
 
+      group.append('circle')
+        .attr('class', 'd3-auto-meal-badge')
+        .attr('cx', (d: AutoMealEvent) => getXPos(d) + BADGE_OFFSET_X)
+        .attr('cy', yPos + BADGE_OFFSET_Y)
+        .attr('r', BADGE_RADIUS)
+        .attr('fill', 'white')
+
+      group.append('text')
+        .text('A')
+        .attr('class', 'd3-auto-meal-badge-text')
+        .attr('x', (d: AutoMealEvent) => getXPos(d) + BADGE_OFFSET_X)
+        .attr('y', yPos + BADGE_OFFSET_Y)
+        .attr('text-anchor', 'middle')
+        .attr('dominant-baseline', 'central')
+        .attr('font-size', 8)
+        .attr('font-weight', 'bold')
+        .style('fill', 'var(--bolus-auto-meal)')
+
       return group
     }
 
@@ -136,7 +159,7 @@ export const plotAutoMeal = (
       update: d3.Selection<SVGGElement, AutoMealEvent, SVGGElement, unknown>
     ): d3.Selection<SVGGElement, AutoMealEvent, SVGGElement, unknown> => {
       // Update circle position and size
-      update.select('circle')
+      update.select('circle:not(.d3-auto-meal-badge)')
         .attr('cx', getXPos)
         .attr('cy', yPos)
         .attr('r', PLOT_DIMENSIONS.COMMON_RADIUS)
@@ -145,6 +168,11 @@ export const plotAutoMeal = (
       update.select('image')
         .attr('x', getImageX)
         .attr('y', IMAGE_CENTER_Y)
+
+      update.select('.d3-auto-meal-badge')
+        .attr('cx', (d: AutoMealEvent) => getXPos(d) + BADGE_OFFSET_X)
+      update.select('.d3-auto-meal-badge-text')
+        .attr('x', (d: AutoMealEvent) => getXPos(d) + BADGE_OFFSET_X)
 
       return update
     }

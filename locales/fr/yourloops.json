@@ -469,7 +469,7 @@
   "meal-bolus": "Bolus Repas",
   "meal-carbs": "Repas",
   "meal-rescue-carb-information": "Informations sur les glucides des repas et les resucrages",
-  "meal-without-carb-counting": "Repas sans comptage des glucides",
+  "auto-meal": "Repas automatique",
   "medical-files": "Fichiers médicaux",
   "medical-report": "Rapport médical",
   "medical-report-delete-failed": "Échec de la suppression du compte rendu",

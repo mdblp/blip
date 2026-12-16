@@ -110,7 +110,7 @@ describe('legends', () => {
     plotBolusLegend(setup(), AXIS_GUTTER, { baseline: 4 })
 
     const legend = getLegend('bolus')
-    expect(legend.textContent).not.toContain('Meal without carb counting')
+    expect(legend.textContent).not.toContain('Auto Meal')
     expect(legend.querySelectorAll('rect')).toHaveLength(5)
     expect(legend.querySelector('rect.d3-bolus-auto-meal')).toBeNull()
 
@@ -142,7 +142,7 @@ describe('legends', () => {
     plotBolusLegend(setup(), AXIS_GUTTER, { baseline: 4, shouldDisplayAutoMeal: true })
 
     const legend = getLegend('bolus')
-    expect(legend.textContent).toContain('Meal without carb counting')
+    expect(legend.textContent).toContain('Auto Meal')
     expect(legend.querySelector('rect.d3-bolus.d3-rect-bolus-legend.d3-bolus-auto-meal')).not.toBeNull()
     expect(legend.querySelectorAll('rect')).toHaveLength(6)
   })

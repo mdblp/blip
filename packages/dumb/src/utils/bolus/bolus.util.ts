@@ -214,7 +214,7 @@ const getMealLines = (wizard: Wizard | undefined, iob: number | undefined, bolus
     lines.push({ label: t('High fat meal') })
   }
   if (bolusType === BolusType.AutoMeal) {
-    lines.push({ label: t('meal-without-carb-counting') })
+    lines.push({ label: t('auto-meal') })
   }
   if (wizard?.inputTime) {
     lines.push({ label: t('Entered at'), value: formatInputTime(wizard.inputTime, timePrefs) })
