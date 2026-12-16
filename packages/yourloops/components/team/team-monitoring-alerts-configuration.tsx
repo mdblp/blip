@@ -42,6 +42,8 @@ import { useParams } from 'react-router-dom'
 import { logError } from '../../utils/error.util'
 import { errorTextFromException } from '../../lib/utils'
 import CardHeader from '@mui/material/CardHeader'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 export interface TeamMonitoringAlertsConfigurationProps {
   team: Team
@@ -50,6 +52,8 @@ export interface TeamMonitoringAlertsConfigurationProps {
 function TeamMonitoringAlertsConfiguration(props: TeamMonitoringAlertsConfigurationProps): JSX.Element {
   const { team } = props
   const { classes: commonTeamClasses } = commonComponentStyles()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { t } = useTranslation('yourloops')
   const { refresh } = usePatientsContext()
   const alert = useAlert()
@@ -81,13 +85,14 @@ function TeamMonitoringAlertsConfiguration(props: TeamMonitoringAlertsConfigurat
 
   return (
     <div className={commonTeamClasses.root} data-testid="team-monitoring-alerts-configuration">
-      <div className={commonTeamClasses.categoryHeader}>
+      <Box className={commonTeamClasses.categoryHeader} sx={isMobile ? { marginBottom: 0 } : undefined}>
         <CardHeader
           title={t('monitoring-alerts-configuration')}
           data-testid="monitoring-alert-configuration-section"
+          sx={isMobile ? { px: 2, py: 0 } : undefined}
         />
-      </div>
-      <Box sx={{ paddingX: 3 }}>
+      </Box>
+      <Box sx={{ paddingX: isMobile ? 2 : 3 }}>
         <MonitoringAlertsTeamConfiguration
           displayInReadonly={!isCurrentUserTeamAdmin}
           monitoringAlertsParameters={team.monitoringAlertsParameters}

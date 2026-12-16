@@ -37,6 +37,7 @@ import { useAuth } from '../../lib/auth'
 import LeaveTeamDialog from '../dialogs/leave-team-dialog'
 import TeamUtils from '../../lib/team/team.util'
 import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import PatientApi from '../../lib/patient/patient.api'
 import metrics from '../../lib/metrics'
 import { AppUserRoute } from '../../models/enums/routes.enum'
@@ -54,6 +55,7 @@ function LeaveTeamButton(props: LeaveTeamButtonProps): JSX.Element {
   const { user } = useAuth()
   const navigate = useNavigate()
   const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { t } = useTranslation('yourloops')
   const [modalIsOpen, setModalIsOpen] = useState<boolean>(false)
 
@@ -105,7 +107,7 @@ function LeaveTeamButton(props: LeaveTeamButtonProps): JSX.Element {
         variant="outlined"
         color="primary"
         disableElevation
-        sx={{ marginRight: theme.spacing(2) }}
+        sx={isMobile ? { borderRadius: 4 } : { marginRight: theme.spacing(2) }}
         onClick={openLeaveTeamDialog}
       >
         {t('button-team-leave')}

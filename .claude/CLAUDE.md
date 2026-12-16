@@ -27,6 +27,8 @@ YourLoops is a medical application for diabetes management developed by Diabeloo
 - Use proper interface definitions for props
 - Import types with `type` keyword: `import { type FunctionComponent } from 'react'`
 - Use destructuring for props
+- Style elements with MUI `<Box sx={...}>`, not `<div style={...}>`
+- Use theme spacing for margins, paddings and gaps (`sx={{ px: 2 }}`, `theme.spacing(2)`), not fixed px values like `'16px'`
 
 ### Medical Domain
 - Use `medical-domain` package for units and medical calculations
