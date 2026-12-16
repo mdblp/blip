@@ -170,13 +170,14 @@ export const plotCbg = (
         .attr('r', PLOT_DIMENSIONS.CBG_IOB_RADIUS)
     }
 
-    selection.each(function (this: SVGGElement) {
-      plotGroup = this
-      if (cbgTouch) {
-        // Bound on the BG pool group: the touch can start anywhere on the BG area
-        (d3.select(this.parentNode as SVGGElement) as CbgTouchSelection).call(cbgTouch)
-      }
+    if (cbgTouch) {
+      plotGroup = selection.node()!
+      // Bound on the BG pool group: the touch can start anywhere on the BG area
+      const poolGroup: CbgTouchSelection = d3.select(plotGroup.parentNode as SVGGElement)
+      poolGroup.call(cbgTouch)
+    }
 
+    selection.each(function (this: SVGGElement) {
       // Step 1: Get filtered data from pool
       const medicalData = options.tidelineData.medicalData
       const cbgValues = pool.filterDataForRender(medicalData.cbg)

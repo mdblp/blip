@@ -28,9 +28,9 @@
 import styles from './tooltip-line.css'
 import { TooltipColor } from '../../../../models/enums/tooltip-color.enum'
 
-export const getClassByTooltipColor = (tooltipColor: TooltipColor): string => {
-  switch (tooltipColor) {
-    case TooltipColor.Undelivered:
-      return styles.colorUndelivered
+export const getClassByTooltipColor = (tooltipColor: TooltipColor): string | undefined => {
+  if (tooltipColor === TooltipColor.Undelivered) {
+    return styles.colorUndelivered
   }
+  return undefined
 }
