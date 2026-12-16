@@ -28,6 +28,7 @@
 import * as d3 from 'd3'
 import { fireEvent } from '@testing-library/react'
 import { type Cbg } from 'medical-domain'
+import { SWIPE_DIRECTION_THRESHOLD_PX } from '../../chart-background/swipe/swipe'
 import { addCbgTouch, type CbgTouchSelection, LONG_PRESS_DELAY_MS, removeCbgTouch } from './cbg-touch'
 
 describe('addCbgTouch', () => {
@@ -98,6 +99,18 @@ describe('addCbgTouch', () => {
     expect(parentTouchMove).toHaveBeenCalled()
   })
 
+  it.each([
+    ['horizontally', touches(4 + SWIPE_DIRECTION_THRESHOLD_PX)],
+    ['vertically', touches(4, 100 + SWIPE_DIRECTION_THRESHOLD_PX)]
+  ])('should ignore a touch that moves %s by exactly the swipe threshold', (_direction, position) => {
+    fireEvent.touchStart(pool, touches(4))
+    fireEvent.touchMove(pool, position)
+    jest.advanceTimersByTime(LONG_PRESS_DELAY_MS)
+    fireEvent.touchEnd(pool, { touches: [] })
+
+    expect(onTouch).not.toHaveBeenCalled()
+  })
+
   it('should show the nearest reading on a tap', () => {
     fireEvent.touchStart(pool, touches(8))
     fireEvent.touchEnd(pool, { touches: [] })
@@ -118,6 +131,15 @@ describe('addCbgTouch', () => {
 
   it('should ignore a tap on a SMBG reading', () => {
     fireEvent.touchStart(smbg, touches(8))
+    fireEvent.touchEnd(smbg, { touches: [] })
+
+    expect(onTouch).not.toHaveBeenCalled()
+  })
+
+  it('should ignore a long-press on a SMBG reading', () => {
+    fireEvent.touchStart(smbg, touches(8))
+    jest.advanceTimersByTime(LONG_PRESS_DELAY_MS)
+    fireEvent.touchMove(smbg, touches(4))
     fireEvent.touchEnd(smbg, { touches: [] })
 
     expect(onTouch).not.toHaveBeenCalled()

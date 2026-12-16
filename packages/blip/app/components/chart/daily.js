@@ -94,7 +94,7 @@ class DailyChart extends React.Component {
     onBolusHover: PropTypes.func.isRequired,
     onSMBGHover: PropTypes.func.isRequired,
     onCBGHover: PropTypes.func.isRequired,
-    onCBGTouch: PropTypes.func.isRequired,
+    onCBGTouch: PropTypes.func,
     onCarbHover: PropTypes.func.isRequired,
     onIobHover: PropTypes.func.isRequired,
     onReservoirHover: PropTypes.func.isRequired,
@@ -473,7 +473,8 @@ class Daily extends React.Component {
                   onSMBGHover={this.handleSMBGHover}
                   onBasalHover={this.handleBasalHover}
                   onCBGHover={this.handleCBGHover}
-                  onCBGTouch={this.handleCBGTouch}
+                  // With a mouse, the CBG tooltip is opened by handleCBGHover
+                  onCBGTouch={this.shouldOpenDrawer() ? this.handleCBGTouch : undefined}
                   onCarbHover={this.handleCarbHover}
                   onEatingShortlyHover={this.handleEatingShortlyHover}
                   onReservoirHover={this.handleReservoirHover}

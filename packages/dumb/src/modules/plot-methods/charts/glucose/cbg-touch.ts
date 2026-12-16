@@ -118,7 +118,8 @@ export const addCbgTouch = (options: CbgTouchOptions): ((selection: CbgTouchSele
 
   const onTouchStart = (event: TouchEvent): void => {
     cancel()
-    if (event.touches.length !== 1) {
+    // A touch on a SMBG reading opens its own drawer
+    if (event.touches.length !== 1 || isSmbgTarget(event.target)) {
       return
     }
     const { clientX, clientY } = event.touches[0]
@@ -154,18 +155,17 @@ export const addCbgTouch = (options: CbgTouchOptions): ((selection: CbgTouchSele
       showNearestCbg(gesture.position)
       return
     }
-    const hasMoved = Math.abs(clientX - gesture.start.clientX) > SWIPE_DIRECTION_THRESHOLD_PX ||
-      Math.abs(clientY - gesture.start.clientY) > SWIPE_DIRECTION_THRESHOLD_PX
+    const hasMoved = Math.abs(clientX - gesture.start.clientX) >= SWIPE_DIRECTION_THRESHOLD_PX ||
+      Math.abs(clientY - gesture.start.clientY) >= SWIPE_DIRECTION_THRESHOLD_PX
     if (hasMoved) {
       // A swipe: let the chart pan or the page scroll
       cancel()
     }
   }
 
-  const onTouchEnd = (event: TouchEvent): void => {
-    const isTap = gesture !== null && !gesture.isScrubbing
-    if (isTap && !isSmbgTarget(event.target)) {
-      showNearestCbg(gesture!.position)
+  const onTouchEnd = (): void => {
+    if (gesture !== null && !gesture.isScrubbing) {
+      showNearestCbg(gesture.position)
     }
     cancel()
   }

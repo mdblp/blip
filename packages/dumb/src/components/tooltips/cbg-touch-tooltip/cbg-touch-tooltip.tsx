@@ -106,6 +106,7 @@ export const CbgTouchTooltip: FunctionComponent<CbgTouchTooltipProps> = (props) 
           disableHoverListener
           disableFocusListener
           disableTouchListener
+          disableInteractive
           title={
             <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 2 }}>
               <span>

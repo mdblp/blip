@@ -569,6 +569,8 @@ export const checkDailyViewMobileCbgTouchTooltip = async () => {
   expect(screen.getByTestId('cbg-touch-tooltip')).toHaveTextContent('117mg/dL6:00 pm')
   fireEvent.touchEnd(cbg, { touches: [] })
   expect(screen.getByTestId('cbg-touch-tooltip')).toBeVisible()
+  // The label lets the touches through: touching it closes it
+  expect(within(screen.getByTestId('cbg-touch-tooltip')).getByRole('tooltip')).toHaveStyle('pointer-events: none')
   expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
 
   // The next touch closes it
@@ -585,6 +587,17 @@ export const checkDailyViewMobileCbgTouchTooltip = async () => {
   fireEvent.mouseOver(screen.getByTestId('cbg_group_cbg_2022-08-08T16:00:00'))
   expect(screen.getByTestId('cbg-touch-tooltip')).toHaveTextContent('117mg/dL6:00 pm')
   expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument()
+}
+
+export const checkDailyViewNarrowWindowCbgTooltip = async () => {
+  const cbg = await screen.findByTestId(`cbg_group_${CBG_ID}`, {}, { timeout: 3000 })
+
+  // With a mouse, a tap only opens the hover tooltip (the browser emulates the mouseover)
+  fireEvent.touchStart(cbg, { touches: [getCbgTouch(CBG_ID)] })
+  fireEvent.touchEnd(cbg, { touches: [] })
+  await userEvent.hover(cbg)
+  expect(screen.getByTestId('tooltip')).toBeVisible()
+  expect(screen.queryByTestId('cbg-touch-tooltip')).not.toBeInTheDocument()
 }
 
 export const checkDailyViewMobileTimeChangeDrawers = async () => {
