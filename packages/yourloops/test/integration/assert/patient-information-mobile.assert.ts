@@ -83,8 +83,8 @@ export const checkPatientAdditionalInformationFormMobile = (): void => {
     .map((field) => field.getAttribute('data-testid'))
   expect(fieldsInDomOrder).toEqual([
     'additional-patient-profile-drug-treatment',
-    'additional-patient-profile-profession',
     'additional-patient-profile-diet',
+    'additional-patient-profile-profession',
     'additional-patient-profile-hobby',
     'additional-patient-profile-physical-activity',
     'additional-patient-profile-physical-activity-duration',
