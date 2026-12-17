@@ -28,6 +28,8 @@
 import Box from '@mui/material/Box'
 import { BgUnit } from 'medical-domain'
 import React, { FC } from 'react'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import { DropdownWithLabel } from './dropdown-with-label'
 import { MonitoringAlertSubtitle } from './monitoring-alert-subtitle'
 import { MonitoringAlertTitle } from './monitoring-alert-title'
@@ -82,6 +84,8 @@ export const SingleAlertConfiguration: FC<SingleAlertConfigurationProps> = (prop
   } = props
 
   const hasTextFields = !!textFieldParams
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   return (
     <>
@@ -89,7 +93,7 @@ export const SingleAlertConfiguration: FC<SingleAlertConfigurationProps> = (prop
         label={title}
         icon={icon}
       />
-      <Box data-testid={dataTestId} sx={{ display: 'flex', mt: 2 }}>
+      <Box data-testid={dataTestId} sx={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 2 : 0, mt: 2 }}>
         {
           hasTextFields && (
             <Box sx={{ width: '100%' }}>
@@ -97,7 +101,7 @@ export const SingleAlertConfiguration: FC<SingleAlertConfigurationProps> = (prop
                 textFieldsSubtitle &&
                 <MonitoringAlertSubtitle label={textFieldsSubtitle} />
               }
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginRight: 3 }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: isMobile ? 1 : 0, width: '100%', marginRight: isMobile ? 0 : 3 }}>
                 <TextNumberValueWithLabel
                   dataTestId={textFieldParams.dataTestId}
                   label={textFieldParams.label}
@@ -134,7 +138,7 @@ export const SingleAlertConfiguration: FC<SingleAlertConfigurationProps> = (prop
             width: '100%',
             display: 'flex',
             flexDirection: 'column',
-            alignItems: hasTextFields ? 'flex-end' : 'flex-start'
+            alignItems: hasTextFields && !isMobile ? 'flex-end' : 'flex-start'
           }}
         >
           <DropdownWithLabel

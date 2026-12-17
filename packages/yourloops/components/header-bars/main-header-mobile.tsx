@@ -27,7 +27,7 @@
 
 import React, { Dispatch, type FC, SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, matchPath, useLocation, useNavigate } from 'react-router-dom'
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone'
 
 import { useTheme } from '@mui/material/styles'
@@ -37,6 +37,7 @@ import Avatar from '@mui/material/Avatar'
 import Badge from '@mui/material/Badge'
 import Box from '@mui/material/Box'
 import Toolbar from '@mui/material/Toolbar'
+import Typography from '@mui/material/Typography'
 
 import config from '../../lib/config/config'
 import { TeamSettingsMenuMemoized as TeamSettingsMenu } from '../menus/team-settings-menu'
@@ -50,6 +51,7 @@ import IconButton from '@mui/material/IconButton'
 import { useStyles } from './main-header-style'
 import { TeamSelectionAndSettings } from './team-selection-and-settings'
 import { useAuth } from '../../lib/auth'
+import { useTeam } from '../../lib/team'
 import { PatientView } from '../../enum/patient-view.enum'
 import { LOCAL_STORAGE_SELECTED_TEAM_ID_KEY } from '../../layout/hcp-layout'
 import { UserRole } from '../../lib/auth/models/enums/user-role.enum'
@@ -89,7 +91,12 @@ const MainHeaderMobile: FC<MainHeaderProps> = (props) => {
   const { user } = useAuth()
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  const { getTeam } = useTeam()
   const teamId = localStorage.getItem(LOCAL_STORAGE_SELECTED_TEAM_ID_KEY)
+  // The team context only exists for HCP and patients, so only look the team up on the care team settings pages
+  const careTeamSettingsMatch = matchPath(AppUserRoute.CareTeamSettings, pathname)
+    ?? matchPath({ path: AppUserRoute.CareTeamSettingsSectionsOverview, end: false }, pathname)
+  const careTeamName = careTeamSettingsMatch ? getTeam(careTeamSettingsMatch.params.teamId)?.name : undefined
 
   const appBarRefCallback = (appMainHeaderElement: HTMLHeadElement): void => {
     if (appMainHeaderElement) {
@@ -167,6 +174,11 @@ const MainHeaderMobile: FC<MainHeaderProps> = (props) => {
               className={mobileLogo}
             />
           </Link>
+          {careTeamName &&
+            <Typography noWrap sx={{ flex: 1, minWidth: 0, textAlign: 'center', ml: 1 }} data-testid="main-header-team-name">
+              {careTeamName}
+            </Typography>
+          }
           <Box
             sx={{
               display: "flex",
