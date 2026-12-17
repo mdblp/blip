@@ -77,4 +77,18 @@ export const checkPatientAdditionalInformationFormMobile = (): void => {
   expect(screen.getByTestId('additional-patient-profile-drug-treatment')).toBeVisible()
   expect(screen.getByTestId('additional-patient-profile-open-comments')).toBeVisible()
   expect(screen.getByTestId('additional-patient-profile-save')).toBeVisible()
+
+  // The DOM order must match the mobile layout, so that keyboard focus and screen readers follow it
+  const fieldsInDomOrder = Array.from(document.querySelectorAll('[data-testid^="additional-patient-profile-"]'))
+    .map((field) => field.getAttribute('data-testid'))
+  expect(fieldsInDomOrder).toEqual([
+    'additional-patient-profile-drug-treatment',
+    'additional-patient-profile-profession',
+    'additional-patient-profile-diet',
+    'additional-patient-profile-hobby',
+    'additional-patient-profile-physical-activity',
+    'additional-patient-profile-physical-activity-duration',
+    'additional-patient-profile-open-comments',
+    'additional-patient-profile-save'
+  ])
 }
