@@ -228,6 +228,7 @@ export const checkDailyTidelineContainerTooltipsDblg2 = async () => {
   await checkTidelineContainerElementTooltip(`iob_group_${IOB_ID}`, 'Active insulin5:30 pmInsulin on board (IOB)Insulin25.00U')
   await checkTidelineContainerElementTooltip(`bolus_auto_meal_${AUTO_MEAL_BOLUS_ID}`, 'Meal5:30 pmAuto MealLoop modeBolus TypeStandardDelivered0.5U')
   await checkTidelineContainerElementTooltip(`autoMeal_group_${AUTO_MEAL_EVENT_ID}`, 'Meal5:30 pmAuto Meal')
+  expect(screen.getByTestId(`autoMeal_group_${AUTO_MEAL_EVENT_ID}`)).toHaveTextContent('A') // Badge "A" on the icon
   await checkTidelineContainerElementTooltip(`wizard_group_${WIZARD_WITHOUT_BOLUS_ID}`, `Meal9:10 pmCarbs30gEntered at${moment(WIZARD_INPUT_TIME).format('h:mm a')}No bolus recommended`)
   await checkTidelineContainerElementTooltip(`warmup_group_${WARMUP_G7_ID}`, 'Sensor8:00 pmSensor warmup')
 }
