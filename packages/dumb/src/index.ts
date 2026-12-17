@@ -76,6 +76,7 @@ export { ParameterDrawer } from './components/daily-drawers/parameter-drawer/par
 export { PhysicalActivityDrawer } from './components/daily-drawers/physical-activity-drawer/physical-activity-drawer'
 export { RescueCarbsDrawer } from './components/daily-drawers/rescue-carbs-drawer/rescue-carbs-drawer'
 export { ReservoirChangeDrawer } from './components/daily-drawers/reservoir-change-drawer/reservoir-change-drawer'
+export { SmbgDrawer } from './components/daily-drawers/smbg-drawer/smbg-drawer'
 export { TimeChangeDrawer } from './components/daily-drawers/time-change-drawer/time-change-drawer'
 export { WarmUpDrawer } from './components/daily-drawers/warm-up-drawer/warm-up-drawer'
 export { ZenModeDrawer } from './components/daily-drawers/zen-mode-drawer/zen-mode-drawer'
@@ -85,6 +86,7 @@ export { AlarmEventTooltip } from './components/tooltips/alarm-event-tooltip/ala
 export { BasalTooltip } from './components/tooltips/basal-tooltip/basal-tooltip'
 export { BloodGlucoseTooltip } from './components/tooltips/blood-glucose-tooltip/blood-glucose-tooltip'
 export { BolusTooltip } from './components/tooltips/bolus-tooltip/bolus-tooltip'
+export { CbgTouchTooltip } from './components/tooltips/cbg-touch-tooltip/cbg-touch-tooltip'
 export { ConfidentialTooltip } from './components/tooltips/confidential-tooltip/confidential-tooltip'
 export {
   EventSuperpositionPopoverMemoized as EventsSuperpositionPopover

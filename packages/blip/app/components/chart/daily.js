@@ -22,6 +22,7 @@ import {
   BasalDrawer,
   BasalTooltip,
   BloodGlucoseTooltip,
+  CbgTouchTooltip,
   BolusDrawer,
   BolusLegendDrawer,
   BolusTooltip,
@@ -45,6 +46,7 @@ import {
   RescueCarbsTooltip,
   ReservoirChangeDrawer,
   ReservoirTooltip,
+  SmbgDrawer,
   TimeChangeDrawer,
   TimeChangeTooltip,
   WarmUpDrawer,
@@ -93,6 +95,7 @@ class DailyChart extends React.Component {
     onBolusHover: PropTypes.func.isRequired,
     onSMBGHover: PropTypes.func.isRequired,
     onCBGHover: PropTypes.func.isRequired,
+    onCBGTouch: PropTypes.func,
     onCarbHover: PropTypes.func.isRequired,
     onIobHover: PropTypes.func.isRequired,
     onReservoirHover: PropTypes.func.isRequired,
@@ -124,6 +127,7 @@ class DailyChart extends React.Component {
       'onBolusHover',
       'onSMBGHover',
       'onCBGHover',
+      'onCBGTouch',
       'onCarbHover',
       'onEatingShortlyHover',
       'onReservoirHover',
@@ -342,6 +346,8 @@ class Daily extends React.Component {
       title: this.getTitle(props.epochLocation),
       tooltip: null,
       drawer: null,
+      /** Separate from `tooltip`: the mouseout emulated by touch browsers must not close it */
+      cbgTouchTooltip: null,
       chartMounted: false
     }
 
@@ -374,12 +380,13 @@ class Daily extends React.Component {
   }
 
   onChartMounted() {
-    this.setState({ chartMounted: true })
+    // The position of an open CBG tooltip is outdated when the chart is re-created (e.g. after a resize)
+    this.setState({ chartMounted: true, cbgTouchTooltip: null })
   }
 
   render() {
     const { tidelineData, epochLocation, msRange, loading, timePrefs, isMobile } = this.props
-    const { inTransition, atMostRecent, tooltip, drawer, title } = this.state
+    const { inTransition, atMostRecent, tooltip, drawer, cbgTouchTooltip, title } = this.state
     const trackMetric = metrics.send
     const endpoints = this.getEndpoints()
     const dateFilter = {
@@ -470,6 +477,8 @@ class Daily extends React.Component {
                   onSMBGHover={this.handleSMBGHover}
                   onBasalHover={this.handleBasalHover}
                   onCBGHover={this.handleCBGHover}
+                  // With a mouse, the CBG tooltip is opened by handleCBGHover
+                  onCBGTouch={this.shouldOpenDrawer() ? this.handleCBGTouch : undefined}
                   onCarbHover={this.handleCarbHover}
                   onEatingShortlyHover={this.handleEatingShortlyHover}
                   onReservoirHover={this.handleReservoirHover}
@@ -512,6 +521,7 @@ class Daily extends React.Component {
           </Box>
         </Box>
         {tooltip}
+        {cbgTouchTooltip}
         {drawer}
       </div>
     )
@@ -701,11 +711,34 @@ class Daily extends React.Component {
   }
 
   handleSMBGHover = (datum) => {
-    this.openTooltip('daily-smbg', BloodGlucoseTooltip, datum, { isSmbg: true, bgPrefs: this.props.bgPrefs })
+    return this.openTooltipOrDrawer('daily-smbg', BloodGlucoseTooltip, SmbgDrawer, datum, { isSmbg: true, bgPrefs: this.props.bgPrefs })
   }
 
+  // Returns whether a tooltip was opened
   handleCBGHover = (datum) => {
+    // On touch screens, the CBG tooltip is opened by handleCBGTouch
+    if (this.shouldOpenDrawer()) {
+      return false
+    }
     this.openTooltip('daily-cbg', BloodGlucoseTooltip, datum, { bgPrefs: this.props.bgPrefs })
+    return true
+  }
+
+  handleCBGTouch = (cbg, pointRect, poolRect) => {
+    const cbgTouchTooltip = (
+      <CbgTouchTooltip
+        datum={cbg}
+        bgPrefs={this.props.bgPrefs}
+        timePrefs={{ timezoneAware: true, timezoneName: cbg.timezone }}
+        pointRect={pointRect}
+        poolRect={poolRect}
+        onClose={this.handleCBGTouchTooltipClose}
+      />)
+    this.setState({ cbgTouchTooltip })
+  }
+
+  handleCBGTouchTooltipClose = () => {
+    this.setState({ cbgTouchTooltip: null })
   }
 
   handleCarbHover = (datum) => {

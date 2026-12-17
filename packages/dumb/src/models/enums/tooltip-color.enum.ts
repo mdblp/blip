@@ -26,6 +26,5 @@
  */
 
 export enum TooltipColor {
-  DarkGray = 'DarkGray',
   Undelivered = 'Undelivered'
 }

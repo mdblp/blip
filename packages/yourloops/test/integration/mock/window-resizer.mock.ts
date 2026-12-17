@@ -25,6 +25,8 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+import { act } from 'react'
+
 export const mockWindowResizer = () => {
   delete window.ResizeObserver
   window.ResizeObserver = jest.fn().mockImplementation(() => ({
@@ -32,4 +34,17 @@ export const mockWindowResizer = () => {
     unobserve: jest.fn(),
     disconnect: jest.fn()
   }))
+}
+
+// Simulate a resize of an element, when ResizeObserver is mocked with mockWindowResizer()
+export const resizeElement = (element: Element, width: number, height: number) => {
+  const { calls, results } = (window.ResizeObserver as jest.Mock).mock
+  act(() => {
+    results.forEach(({ value: observer }, index) => {
+      if (observer.observe.mock.calls.some(([observed]: [Element]) => observed === element)) {
+        const onResize = calls[index][0]
+        onResize([{ target: element, contentRect: { width, height } }])
+      }
+    })
+  })
 }

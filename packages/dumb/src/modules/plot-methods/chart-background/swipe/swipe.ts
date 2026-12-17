@@ -30,7 +30,7 @@ import type * as d3 from 'd3'
 import { SwipeDirection } from '../../../../models/enums/swipe-direction.enum'
 
 /** Distance (in px) a finger moves before the swipe direction is locked */
-const SWIPE_DIRECTION_THRESHOLD_PX = 5
+export const SWIPE_DIRECTION_THRESHOLD_PX = 5
 
 interface Swipe {
   startX: number

@@ -25,8 +25,11 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+import { t } from 'i18next'
 import { isNumber } from 'lodash'
-import { type BgBounds, BgClass, type BgClasses, BgUnit, ClassificationType, defaultBgClasses } from 'medical-domain'
+import { type BgBounds, BgClass, type BgClasses, BgUnit, type Cbg, ClassificationType, defaultBgClasses, type Smbg } from 'medical-domain'
+import { type DailyDatumInfo, type DailyDatumLine } from '../../models/daily-datum-info.model'
+import { formatBgValue } from '../format/format.util'
 
 export const convertBgClassesToBgBounds = (bgClasses: BgClasses, bgUnits: BgUnit): BgBounds => {
   return {
@@ -66,4 +69,16 @@ export const getBgClass = (bgBounds: BgBounds, bgValue?: number, classificationT
     return BgClass.VeryHigh
   }
   return BgClass.Target
+}
+
+export const getBloodGlucoseInfo = (bloodGlucose: Cbg | Smbg, bgUnits: BgUnit, isSmbg?: boolean): DailyDatumInfo => {
+  const lines: DailyDatumLine[] = [{ label: t('BG'), value: formatBgValue(bloodGlucose.value, bgUnits), isBold: true }]
+  if (isSmbg) {
+    lines.push({ label: t('Calibration') })
+  }
+
+  return {
+    title: t('glycemia'),
+    lines
+  }
 }
