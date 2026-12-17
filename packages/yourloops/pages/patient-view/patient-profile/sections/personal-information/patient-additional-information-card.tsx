@@ -68,8 +68,8 @@ export const PatientAdditionalInformationCard: FC<PatientAdditionalInformationCa
       <PatientProfileCardLine
         dataTestId="physical-activity-duration"
         label={ isMobile ? t('duration-per-week-mobile') : t('duration-per-week')}
-        value={hours ? `${hours}` : t('N/A')}
-        suffix={hours ? t('hours') : undefined}
+        value={hours !== null && hours !== undefined ? `${hours}` : t('N/A')}
+        suffix={hours !== null && hours !== undefined ? t('hours') : undefined}
       />
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Typography variant="body2" className="bold">{t('open-comments')}</Typography>
