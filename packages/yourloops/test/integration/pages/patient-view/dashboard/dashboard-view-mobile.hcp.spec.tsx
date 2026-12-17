@@ -78,6 +78,6 @@ describe('Dashboard view for HCP', () => {
       renderPage(patientDashboardRoute)
     })
 
-    checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`)
+    await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`, 'Groby Patient1')
   })
 })

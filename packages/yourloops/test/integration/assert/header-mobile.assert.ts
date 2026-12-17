@@ -146,6 +146,7 @@ export const checkPatientHeaderMobile = async (fullName: string) => {
   const header = within(await screen.findByTestId('app-main-header-mobile', {}, { timeout: 3000 }))
   const bottomPartHeader = within(await screen.findByTestId('bottom-part-main-header', {}, { timeout: 3000 }))
   expect(header.getByLabelText('Open team menu')).toBeVisible()
+  expect(header.queryByTestId('main-header-patient-name')).not.toBeInTheDocument()
 
   expect(bottomPartHeader.getByTestId("download-report-mobile")).toBeVisible()
 
@@ -158,8 +159,9 @@ export const checkPatientHeaderMobile = async (fullName: string) => {
   checkHeader(header)
 }
 
-export const checkHCPAndCaregiverHeaderPatientViewMobile = async (fullName: string) => {
+export const checkHCPAndCaregiverHeaderPatientViewMobile = async (fullName: string, patientName: string) => {
   const header = within(await screen.findByTestId('app-main-header-mobile', {}, { timeout: 3000 }))
+  expect(await header.findByTestId('main-header-patient-name')).toHaveTextContent(patientName)
   const bottomPartHeader = within(await screen.findByTestId('bottom-part-main-header', {}, { timeout: 3000 }))
 
   expect(bottomPartHeader.getByTestId("download-report-mobile")).toBeVisible()
