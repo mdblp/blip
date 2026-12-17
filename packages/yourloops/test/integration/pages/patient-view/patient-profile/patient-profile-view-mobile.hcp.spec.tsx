@@ -96,7 +96,7 @@ describe('Patient profile view for HCP', () => {
     it('should render correct layout', async () => {
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
 
-      await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`)
+      await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`, 'Groby Patient1')
     })
 
     it('should render the sections overview in mobile version', async () => {
