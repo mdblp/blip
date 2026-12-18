@@ -88,7 +88,7 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
                     <Box
                       sx={{
                         display: "flex",
-                        justifyContent: isMobile ? "center" : "end",
+                        justifyContent: "end",
                         alignItems: "center",
                         gap: 1
                       }}>

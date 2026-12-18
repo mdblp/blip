@@ -94,7 +94,7 @@ export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ hist
                     <Box
                       sx={{
                         display: "flex",
-                        justifyContent: isMobile ? "center" : "end",
+                        justifyContent: "end",
                         alignItems: "center",
                         gap: 1
                       }}>

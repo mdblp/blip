@@ -76,6 +76,7 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
   return (
     <DeviceSectionContainer
       title={t('devices-and-current-parameters')}
+      mobileTitle={t('current-parameters')}
       subheader={`${t('last-upload:')} ${lastUploadDate}`}
       action={isMobile ? undefined : (
         <Box sx={{ marginTop: theme.spacing(3), display: 'flex', flexDirection: 'column',

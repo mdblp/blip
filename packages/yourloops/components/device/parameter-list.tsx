@@ -74,7 +74,7 @@ export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { user } = useAuth()
-  const isHcp = user.isUserHcp()
+  const isHcp = user.isUserHcp() && !isMobile
 
   const [selectedParameter, setSelectedParameter] = React.useState<ParameterConfig | null>(null)
 
