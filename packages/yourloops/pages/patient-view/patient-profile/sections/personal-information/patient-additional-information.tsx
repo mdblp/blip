@@ -53,8 +53,8 @@ export const PatientAdditionalInformation: FC<PatientAdditionalInformationProps>
           data-testid="additional-information-status-disclamer-label"
           severity="info"
           sx={{
-            marginBottom: 1,
-            width: '90%'
+            marginBottom: 2,
+            width: { xs: '100%', sm: '90%' }
           }}
         >
           {t('additional-information-disclaimer')}

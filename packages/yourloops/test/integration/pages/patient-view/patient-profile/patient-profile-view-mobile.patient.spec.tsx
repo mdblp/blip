@@ -34,6 +34,7 @@ import { act, screen } from '@testing-library/react'
 import { mockLeadCliniciansApi } from '../../../mock/clinicians.api.mock'
 import { mockErrorApi } from '../../../mock/error.api.mock'
 import { mockAnalyticsApi } from '../../../mock/analytics.api.mock'
+import { testPatientInformationMobileForPatient } from '../../../use-cases/patient-information-mobile'
 import { mockMobileScreen } from '../../../mock/mobile-screen.mock'
 import {
   testClickViewMoreInformation,
@@ -42,6 +43,8 @@ import {
 } from '../../../use-cases/patient-profile-sections-overview'
 import { UserRole } from '../../../../../lib/auth/models/enums/user-role.enum'
 import { mockPatientLogin } from '../../../mock/patient-login.mock'
+import PatientApi from '../../../../../lib/patient/patient.api'
+import { getTranslation } from '../../../../utils/i18n'
 
 describe('Patient profile view for HCP', () => {
   beforeEach(() => {
@@ -82,6 +85,14 @@ describe('Patient profile view for HCP', () => {
       testPatientProfileSectionsOverviewVisiblePatient()
     })
 
+    it('should render the information section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-information')
+
+      await testPatientInformationMobileForPatient()
+    })
+
     it('should be able to access the pages linked by the cards', async () => {
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
 
@@ -89,6 +100,17 @@ describe('Patient profile view for HCP', () => {
 
       await testClickViewMoreInformation()
       await testClickViewMoreLeadClinicians()
+    })
+
+    it('should not crash while the patient profile is still loading', async () => {
+      // The patient starts with no profile until getPatientInfo resolves
+      jest.spyOn(PatientApi, 'getPatientInfo').mockReturnValue(new Promise(() => undefined))
+
+      await renderPatientProfileSectionsOverviewPage(AppUserRoute.Dashboard)
+
+      expect(await screen.findByTestId('main-header-logo-link')).toBeVisible()
+      expect(screen.queryByText(getTranslation('app-crash-title'))).not.toBeInTheDocument()
+      expect(screen.queryByTestId('main-header-patient-name')).not.toBeInTheDocument()
     })
 
   })

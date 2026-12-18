@@ -41,6 +41,9 @@ import { mockLeadCliniciansApi } from '../../../mock/clinicians.api.mock'
 import { mockErrorApi } from '../../../mock/error.api.mock'
 import { mockAnalyticsApi } from '../../../mock/analytics.api.mock'
 import { checkHCPAndCaregiverHeaderPatientViewMobile } from '../../../assert/header-mobile.assert'
+import { testPatientInformationMobileForHcp } from '../../../use-cases/patient-information-mobile'
+import { testAlertsSectionMobile, testRangeSectionMobile } from '../../../use-cases/patient-range-alerts-mobile'
+import { testLeadCliniciansMobile } from '../../../use-cases/lead-clinicians-mobile'
 import { mockMobileScreen } from '../../../mock/mobile-screen.mock'
 import {
   testClickViewMoreAlerts,
@@ -93,13 +96,45 @@ describe('Patient profile view for HCP', () => {
     it('should render correct layout', async () => {
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
 
-      await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`)
+      await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`, 'Groby Patient1')
     })
 
     it('should render the sections overview in mobile version', async () => {
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
       await screen.findByTestId('patient-profile-overview-section-information')
       testPatientProfileSectionsOverviewVisibleHCP()
+    })
+
+    it('should render the information section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-information')
+
+      await testPatientInformationMobileForHcp()
+    })
+
+    it('should render the lead clinicians section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-lead-clinicians')
+
+      await testLeadCliniciansMobile()
+    })
+
+    it('should render the range section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-range')
+
+      await testRangeSectionMobile()
+    })
+
+    it('should render the monitoring alerts section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-alerts')
+
+      await testAlertsSectionMobile()
     })
 
     it('should be able to access the pages linked by the cards', async () => {
