@@ -65,7 +65,7 @@ export const checkDeviceSectionCardForDevicesHistory = async () => {
 export const checkClickViewMoreCurrentSettings = async () => {
   const viewMoreCurrentSettings = within(screen.getByTestId('device-view-overview-card-current-settings'))
   await userEvent.click(viewMoreCurrentSettings.getByText('View more'))
-  const CurrentSettingsSectionTitle = await screen.findByText('Devices and current settings')
+  const CurrentSettingsSectionTitle = await screen.findByText('Current settings')
   expect(CurrentSettingsSectionTitle).toBeInTheDocument()
   const header = within(await screen.findByTestId('bottom-part-main-header'))
   await userEvent.click(header.getByTestId('back-button'))
@@ -75,7 +75,7 @@ export const checkClickViewMoreCurrentSettings = async () => {
 export const checkClickViewMoreBasalSafety = async () => {
   const viewMoreBasalSafety = within(screen.getByTestId('device-view-overview-card-basal-safety'))
   await userEvent.click(viewMoreBasalSafety.getByText('View more'))
-  const basalSafetySectionTitle = await screen.findByText('Basal safety profile')
+  const basalSafetySectionTitle = await screen.findByText('Basal safety')
   expect(basalSafetySectionTitle).toBeInTheDocument()
   const header = within(await screen.findByTestId('bottom-part-main-header'))
   await userEvent.click(header.getByTestId('back-button'))
@@ -84,7 +84,7 @@ export const checkClickViewMoreBasalSafety = async () => {
 export const checkClickViewMoreSettingsHistory = async () => {
   const viewMoreSettingsHistory = within(screen.getByTestId('device-view-overview-card-parameters-history'))
   await userEvent.click(viewMoreSettingsHistory.getByText('View more'))
-  const settingsHistorySectionTitle = await screen.findByText('Settings change history')
+  const settingsHistorySectionTitle = await screen.findByText('Settings history')
   expect(settingsHistorySectionTitle).toBeInTheDocument()
   const header = within(await screen.findByTestId('bottom-part-main-header'))
   await userEvent.click(header.getByTestId('back-button'))
@@ -93,8 +93,50 @@ export const checkClickViewMoreSettingsHistory = async () => {
 export const checkClickViewMoreDevicesHistory = async () => {
   const viewMoreDevicesHistory = within(screen.getByTestId('device-view-overview-card-devices-history'))
   await userEvent.click(viewMoreDevicesHistory.getByText('View more'))
-  const devicesHistorySectionTitle = await screen.findByText('Devices change history')
+  const devicesHistorySectionTitle = await screen.findByText('Devices history')
   expect(devicesHistorySectionTitle).toBeInTheDocument()
   const header = within(await screen.findByTestId('bottom-part-main-header'))
   await userEvent.click(header.getByTestId('back-button'))
+}
+
+const openSectionFromOverviewMobile = async (cardTestId: string, sectionTestId: string, title: string) => {
+  await userEvent.click(within(screen.getByTestId(cardTestId)).getByText('View more'))
+  const section = await screen.findByTestId(sectionTestId)
+  expect(within(section).getByText(title)).toBeVisible()
+  return section
+}
+
+const backToOverviewMobile = async () => {
+  const header = within(await screen.findByTestId('bottom-part-main-header'))
+  await userEvent.click(header.getByTestId('back-button'))
+  await screen.findByTestId('device-view-overview-card-current-settings')
+}
+
+export const checkCurrentParametersSectionMobile = async () => {
+  const section = await openSectionFromOverviewMobile('device-view-overview-card-current-settings', 'current-parameters-section', 'Current settings')
+  expect(within(section).queryByRole('button', { name: 'Copy as text' })).not.toBeInTheDocument()
+  expect(within(section).queryByText('Download user guide')).not.toBeInTheDocument()
+  await backToOverviewMobile()
+}
+
+export const checkSafetyBasalSectionMobile = async () => {
+  await openSectionFromOverviewMobile('device-view-overview-card-basal-safety', 'safety-basal-profile-section', 'Basal safety')
+  await backToOverviewMobile()
+}
+
+export const checkParametersHistorySectionMobile = async () => {
+  const section = await openSectionFromOverviewMobile('device-view-overview-card-parameters-history', 'change-history-section', 'Settings history')
+  expect(within(section).getByRole('columnheader', { name: 'Value and Unit' })).toBeVisible()
+  expect(within(section).queryByRole('columnheader', { name: 'Type of change' })).not.toBeInTheDocument()
+  expect(within(section).queryByRole('columnheader', { name: 'Date' })).not.toBeInTheDocument()
+  expect(within(section).getByText('Added')).toBeVisible()
+  expect(within(section).getByText('Updated')).toBeVisible()
+  expect(within(section).getByText('Deleted')).toBeVisible()
+  await backToOverviewMobile()
+}
+
+export const checkDevicesHistorySectionMobile = async () => {
+  const section = await openSectionFromOverviewMobile('device-view-overview-card-devices-history', 'device-history-section', 'Devices history')
+  expect(within(section).queryByRole('columnheader', { name: 'Date' })).not.toBeInTheDocument()
+  await backToOverviewMobile()
 }
