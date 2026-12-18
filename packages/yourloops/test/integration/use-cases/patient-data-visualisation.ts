@@ -51,7 +51,7 @@ import {
   checkDailyViewMobileCalendarSelection,
   checkDailyViewMobileConfidentialMode,
   checkDailyViewMobileDateBeyondMostRecent,
-  checkDailyViewMobileEatingShortlyDrawer,
+  checkDailyViewMobileAutoMealDrawer,
   checkDailyViewMobileEventsSuperpositionDrawer,
   checkDailyViewMobileIobDrawer,
   checkDailyViewMobileNavigation,
@@ -219,7 +219,7 @@ export const testDailyViewMobileDrawers = async () => {
   await checkDailyViewMobilePhysicalActivityDrawers()
   await checkDailyViewMobileAlarmEventDrawers()
   await checkDailyViewMobileBolusDrawers()
-  await checkDailyViewMobileEatingShortlyDrawer()
+  await checkDailyViewMobileAutoMealDrawer()
   await checkDailyViewMobileRescueCarbsDrawers()
   await checkDailyViewMobileBolusLegendDrawer()
   await checkDailyViewMobileIobDrawer()

@@ -89,8 +89,8 @@ const getBolusClass = (wizard: Wizard, baseClass: string): string => {
       return `${baseClass} d3-bolus-correction`
     case BolusType.Pen:
       return `${baseClass} d3-bolus-pen`
-    case BolusType.EatingShortly:
-      return `${baseClass} d3-bolus-eating-shortly`
+    case BolusType.AutoMeal:
+      return `${baseClass} d3-bolus-auto-meal`
     default:
       return baseClass
   }

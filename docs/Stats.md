@@ -126,9 +126,9 @@ Events are organized by page for easy reference.
 #### `daily-carb`
 - **Type:** Hover
 - **Description:** Tracks when a user hovers over a carbohydrate entry (including rescue carbs)
-#### `daily-eating-shortly`
+#### `daily-auto-meal`
 - **Type:** Hover
-- **Description:** Tracks when a user hovers over an "eating shortly" event marker
+- **Description:** Tracks when a user hovers over an "auto meal" event marker
 #### `daily-iob`
 - **Type:** Hover
 - **Description:** Tracks when a user hovers over an insulin on board (IOB) data point on the IOB curve

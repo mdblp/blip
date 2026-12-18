@@ -105,7 +105,7 @@ function getBasalBolusData(basalsData: Basal[], bolus: Bolus[], mealBoluses: Wiz
     return total
   }, 0)
 
-  const mealWithoutCarbCountingBoluses = filteredBolus.filter((bolus) => bolus.prescriptor === Prescriptor.EatingShortlyManagement)
+  const mealWithoutCarbCountingBoluses = filteredBolus.filter((bolus) => bolus.prescriptor === Prescriptor.AutoMeal)
   const totalMealWithoutCarbCountingBoluses = mealWithoutCarbCountingBoluses.reduce((total, bolus) => {
     return total + bolus.normal
   }, 0)

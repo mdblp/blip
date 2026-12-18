@@ -62,8 +62,8 @@ const getDataTestId = (d: Bolus): string => {
   if (d.prescriptor === Prescriptor.Manual) {
     return `bolus_manual_${d.id}`
   }
-  if (d.prescriptor === Prescriptor.EatingShortlyManagement) {
-    return `bolus_eating_shortly_${d.id}`
+  if (d.prescriptor === Prescriptor.AutoMeal) {
+    return `bolus_auto_meal_${d.id}`
   }
   if (getBolusType(d) === BolusType.Correction) {
     return `bolus_correction_${d.id}`
@@ -86,8 +86,8 @@ const getBolusClass = (bolus: Bolus, baseClass: string): string => {
       return `${baseClass} d3-bolus-correction`
     case BolusType.Pen:
       return `${baseClass} d3-bolus-pen`
-    case BolusType.EatingShortly:
-      return `${baseClass} d3-bolus-eating-shortly`
+    case BolusType.AutoMeal:
+      return `${baseClass} d3-bolus-auto-meal`
     default:
       return baseClass
   }
@@ -126,7 +126,7 @@ const getMaxValue = (bolus: Bolus): number => {
  * - **Meal**: Bolus for carbohydrate coverage (blue)
  * - **Correction**: Bolus to correct high blood glucose (orange, half width)
  * - **Pen**: Insulin delivered via injection pen
- * - **Eating Shortly**: Bolus for imminent carbohydrate intake
+ * - **auto meal**: Bolus for imminent carbohydrate intake
  *
  * Visual Features:
  * - Delivered insulin shown as solid colored rectangle

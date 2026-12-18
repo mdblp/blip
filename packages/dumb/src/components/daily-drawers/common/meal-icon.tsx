@@ -25,7 +25,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import eatingShortlyIcon from 'eating-shortly.svg'
+import autoMealIcon from 'auto-meal.svg'
 import React, { type FunctionComponent } from 'react'
 import { DailyDrawerAvatar } from './daily-drawer-avatar'
 
@@ -38,7 +38,7 @@ export const MealIcon: FunctionComponent<MealIconProps> = (props) => {
 
   return (
     <DailyDrawerAvatar backgroundColor={backgroundColor}>
-      <img src={eatingShortlyIcon} alt="" height={32} />
+      <img src={autoMealIcon} alt="" height={32} />
     </DailyDrawerAvatar>
   )
 }

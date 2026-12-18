@@ -27,7 +27,7 @@
 
 export enum BolusType {
   Correction = 'Correction',
-  EatingShortly = 'EatingShortly',
+  AutoMeal = 'AutoMeal',
   Manual = 'Manual',
   Meal = 'Meal',
   Pen = 'Pen',
