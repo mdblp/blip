@@ -116,7 +116,7 @@ export const mockdataFromApi = {
   ],
   confidentialModes: [],
   deviceParametersChanges: [],
-  autoMealEvents: [],
+  eatingShortlyEvents: [],
   iob: [],
   messages: [],
   meals: [
@@ -253,7 +253,7 @@ export const medicalServiceResult = {
   ],
   confidentialModes: [],
   deviceParametersChanges: [],
-  autoMealEvents: [],
+  eatingShortlyEvents: [],
   iob: [],
   messages: [],
   meals: [

@@ -52,7 +52,7 @@ interface MedicalData {
   cbg: Cbg[]
   confidentialModes: ConfidentialMode[]
   deviceParametersChanges: DeviceParameterChange[]
-  autoMealEvents: AutoMealEvent[]
+  eatingShortlyEvents: AutoMealEvent[]
   iob: Iob[]
   meals: Meal[]
   messages: Note[]

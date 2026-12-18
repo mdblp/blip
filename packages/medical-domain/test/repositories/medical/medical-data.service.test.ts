@@ -459,7 +459,7 @@ const testData = {
       ]
     }
   ],
-  autoMealEvents: [
+  eatingShortlyEvents: [
     {
       id: 'auto_meal_event_id',
       guid: 'auto_meal_event_id',

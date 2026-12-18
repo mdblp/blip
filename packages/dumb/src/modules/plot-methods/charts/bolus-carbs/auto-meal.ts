@@ -48,9 +48,9 @@ const IMAGE_HEIGHT = 24
 const IMAGE_CENTER_Y = 6
 
 // Badge "A" at the top right of the icon
-const BADGE_RADIUS = 5.5
-const BADGE_OFFSET_X = 9
-const BADGE_OFFSET_Y = -8.5
+const BADGE_RADIUS = 6.5
+const BADGE_OFFSET_X = 10.5
+const BADGE_OFFSET_Y = -9.5
 
 type AutoMealOptions = PlotOptions<AutoMealEvent>
 
@@ -138,7 +138,9 @@ export const plotAutoMeal = (
         .attr('cx', (d: AutoMealEvent) => getXPos(d) + BADGE_OFFSET_X)
         .attr('cy', yPos + BADGE_OFFSET_Y)
         .attr('r', BADGE_RADIUS)
-        .attr('fill', 'white')
+        .attr('stroke', 'white')
+        .attr('stroke-width', 1.5)
+        .style('fill', 'var(--bolus-auto-meal)')
 
       group.append('text')
         .text('A')
@@ -147,9 +149,9 @@ export const plotAutoMeal = (
         .attr('y', yPos + BADGE_OFFSET_Y)
         .attr('text-anchor', 'middle')
         .attr('dominant-baseline', 'central')
-        .attr('font-size', 8)
+        .attr('font-size', 9)
         .attr('font-weight', 'bold')
-        .style('fill', 'var(--bolus-auto-meal)')
+        .attr('fill', 'white')
 
       return group
     }
@@ -180,7 +182,7 @@ export const plotAutoMeal = (
     selection.each(function (this: SVGGElement) {
       // Step 1: Get filtered data from pool
       const autoMealEvents = pool.filterDataForRender(
-        options.tidelineData.medicalData.autoMealEvents
+        options.tidelineData.medicalData.eatingShortlyEvents
       )
       const autoMealGroupSelector = `d3-${DailyPlotElement.AutoMeal}-group`
 

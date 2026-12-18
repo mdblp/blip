@@ -198,7 +198,7 @@ export const getCompleteDailyViewDataDblg2 = (deviceName: DeviceSystem = DeviceS
   }
   data.bolus = [...boluses, autoMealBolus]
 
-  data.autoMealEvents = [{
+  data.eatingShortlyEvents = [{
     id: AUTO_MEAL_EVENT_ID,
     guid: AUTO_MEAL_EVENT_ID,
     type: DatumType.AutoMealEvent,
@@ -1623,7 +1623,7 @@ export const getCompleteDailyViewData = (deviceName: DeviceSystem = DeviceSystem
           "isoWeekday": WeekDays.Sunday
         }
       ],
-      autoMealEvents: [],
+      eatingShortlyEvents: [],
       iob: [],
       messages: [
         {
@@ -2138,7 +2138,7 @@ export const getTimezoneChangeData = (): Data => {
       ],
       confidentialModes: [],
       deviceParametersChanges: [],
-      autoMealEvents: [],
+      eatingShortlyEvents: [],
       iob: [],
       messages: [],
       meals: [],
@@ -2243,7 +2243,7 @@ export const getTargetValueChangesData = (): Data => {
           "isoWeekday": WeekDays.Sunday
         }
       ],
-      autoMealEvents: [],
+      eatingShortlyEvents: [],
       iob: [],
       messages: [],
       meals: [
@@ -2444,7 +2444,7 @@ export const getBolusAndBgGuidelinesNewDayData = (): Data => {
       ],
       confidentialModes: [],
       deviceParametersChanges: [],
-      autoMealEvents: [],
+      eatingShortlyEvents: [],
       iob: [],
       messages: [],
       meals: [],

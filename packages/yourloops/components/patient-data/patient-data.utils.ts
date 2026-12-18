@@ -233,7 +233,7 @@ export class PatientDataUtils {
       cbg: [],
       confidentialModes: [],
       deviceParametersChanges: [],
-      autoMealEvents: [],
+      eatingShortlyEvents: [],
       iob: [],
       messages: [],
       meals: [],
