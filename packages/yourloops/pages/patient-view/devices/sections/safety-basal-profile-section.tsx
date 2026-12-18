@@ -66,7 +66,7 @@ export const SafetyBasalProfileSection: FC<SafetyBasalProfileSectionProps> = ({ 
   const noDataMessage = deviceSystem === DeviceSystem.Dblg1 ? t('safety-basal-profile-values-not-available-update-dblg1') : t('safety-basal-profile-values-not-available')
 
   return (
-    <DeviceSectionContainer title={t('safety-basal-profile')} testId="safety-basal-profile-section">
+    <DeviceSectionContainer title={t('safety-basal-profile')} mobileTitle={t('basal-safety-profile-short')} testId="safety-basal-profile-section">
         {hasSafetyBasal
           ? <Card variant="outlined">
             <TableContainer data-testid="safety-basal-profile-table">
