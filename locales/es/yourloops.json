@@ -469,7 +469,7 @@
   "meal-bolus": "Bolo de comida",
   "meal-carbs": "Carbohidratos de comidas",
   "meal-rescue-carb-information": "Información sobre carbohidratos de las comidas y de rescate",
-  "auto-meal": "Comida automática",
+  "meal-without-carb-counting": "Comida sin conteo de carbohidratos",
   "medical-files": "Historias clínicas",
   "medical-report": "Parte médico",
   "medical-report-delete-failed": "Error al eliminar parte médico",

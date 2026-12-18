@@ -469,7 +469,7 @@
   "meal-bolus": "Maaltijdbolus",
   "meal-carbs": "Maaltijdkoolhydraten",
   "meal-rescue-carb-information": "Informatie over maaltijd- en rescue-koolhydraten",
-  "auto-meal": "Automatische maaltijd",
+  "meal-without-carb-counting": "Maaltijd zonder koolhydraattelling",
   "medical-files": "Medische dossiers",
   "medical-report": "Medisch rapport",
   "medical-report-delete-failed": "Medisch rapport verwijderen is mislukt",

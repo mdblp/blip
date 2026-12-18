@@ -469,7 +469,7 @@
   "meal-bolus": "Bolo del pasto",
   "meal-carbs": "Carboidrati pasto",
   "meal-rescue-carb-information": "Informazioni su carboidrati dei pasti e di soccorso",
-  "auto-meal": "Pasto automatico",
+  "meal-without-carb-counting": "Pasto senza conteggio dei carboidrati",
   "medical-files": "File medici",
   "medical-report": "Referto medico",
   "medical-report-delete-failed": "Eliminazione del referto medico non riuscita",
