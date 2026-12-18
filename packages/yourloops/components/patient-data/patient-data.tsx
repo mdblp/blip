@@ -93,16 +93,17 @@ export const PatientData: FunctionComponent<PatientDataProps> = ({ patient }: Pa
   const [appState, setAppState] = useState<AppState | null>(null)
   const dateOfBirthHidden = ConfigService.getDateOfBirthHidden()
   const { setPatientName } = useHeaderPatientName()
-  const { firstName, lastName, fullName } = patient.profile
+  // Undefined until the patient info is fetched, e.g. right after a page reload
+  const profile = patient.profile
 
   // A patient sees their own data, so their name is only shown to HCPs and caregivers
   useEffect(() => {
-    if (user.isUserPatient()) {
+    if (user.isUserPatient() || !profile) {
       return
     }
-    setPatientName(getUserName(firstName, lastName, fullName))
+    setPatientName(getUserName(profile.firstName, profile.lastName, profile.fullName))
     return () => setPatientName(undefined)
-  }, [firstName, lastName, fullName, setPatientName, user])
+  }, [profile, setPatientName, user])
 
   useEffect(() => {
     const appStateFromAuth = getAndClearAppState()
