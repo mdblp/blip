@@ -94,7 +94,7 @@ export { DeviceChangeName } from './domains/models/medical/datum/enums/device-ch
 export { DeviceEventSubtype } from './domains/models/medical/datum/enums/device-event-subtype.enum'
 export { DeviceSystem } from './domains/models/medical/datum/enums/device-system.enum'
 export { type DurationValue } from './domains/models/medical/datum/basics/duration.model'
-export { EatingShortlyEvent } from './domains/models/medical/datum/eating-shortly-event.model'
+export { AutoMealEvent } from './domains/models/medical/datum/auto-meal-event.model'
 export { Iob } from './domains/models/medical/datum/iob.datum'
 export { type NightMode } from './domains/models/medical/datum/night-mode.model'
 export { type Parameter } from './domains/models/medical/datum/device-parameter-change.model'

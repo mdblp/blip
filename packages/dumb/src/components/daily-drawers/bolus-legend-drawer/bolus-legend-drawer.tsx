@@ -35,12 +35,12 @@ import { DailyDrawer } from '../common/daily-drawer'
 import { LegendSection } from './legend-section'
 
 interface BolusLegendDrawerProps {
-  shouldDisplayEatingShortly: boolean
+  shouldDisplayAutoMeal: boolean
   onClose: () => void
 }
 
 export const BolusLegendDrawer: FunctionComponent<BolusLegendDrawerProps> = (props) => {
-  const { shouldDisplayEatingShortly, onClose } = props
+  const { shouldDisplayAutoMeal, onClose } = props
 
   return (
     <DailyDrawer onClose={onClose}>
@@ -49,7 +49,7 @@ export const BolusLegendDrawer: FunctionComponent<BolusLegendDrawerProps> = (pro
       <Box sx={{ overflowY: 'auto', minHeight: 0 }}>
         <LegendSection title={t('Carbohydrates')} entries={getCarbsLegendEntries()} />
         <Divider sx={{ marginX: 2 }} />
-        <LegendSection title={t('Bolus')} entries={getBolusLegendEntries(shouldDisplayEatingShortly)} />
+        <LegendSection title={t('Bolus')} entries={getBolusLegendEntries(shouldDisplayAutoMeal)} />
       </Box>
     </DailyDrawer>
   )

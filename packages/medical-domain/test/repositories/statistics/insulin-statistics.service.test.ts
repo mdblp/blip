@@ -38,7 +38,7 @@ import {
   MS_IN_HOUR,
   manualBolusData,
   buildSingleWizardData,
-  buildSingleEatingShortlyBolusData
+  buildSingleAutoMealBolusData
 } from '../../mock/data.statistics.mock'
 import { ManualBolusAverageStatistics } from '../../../src/domains/models/statistics/basal-bolus-statistics.model'
 
@@ -70,11 +70,11 @@ describe('getBasalBolusData', () => {
   it('should return the total basal and bolus insulin delivery when viewing 1 day', () => {
     const basals = buildBasalsData(basalsData)
     const bolus = buildBolusData(bolusData)
-    const eatingShortlyBolus = buildSingleEatingShortlyBolusData()
+    const autoMealBolus = buildSingleAutoMealBolusData()
     const wizard = buildSingleWizardData(bolus[0].id)
     const biphasicWizard = buildSingleWizardData(bolus[1].id)
 
-    const basalBolusData = BasalBolusStatisticsService.getBasalBolusData(basals, [...bolus, eatingShortlyBolus], [wizard, biphasicWizard], 1, dateFilterOneDay, 0)
+    const basalBolusData = BasalBolusStatisticsService.getBasalBolusData(basals, [...bolus, autoMealBolus], [wizard, biphasicWizard], 1, dateFilterOneDay, 0)
     const expectBasalBolusData = {
       totalCorrectiveBolusesAndBasals: 16.5,
       totalManualBoluses: 0,

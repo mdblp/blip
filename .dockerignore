@@ -2,7 +2,6 @@
 .gitignore
 npm-debug.log
 config/*
-!config/local.sh
 !config/env.docker.sh
 coverage
 node_modules

@@ -164,8 +164,8 @@ const getBgLegendItems = (): LegendItem[] => [
   title('Dexcom CGM -', 0, `${CSS_CLASSES.LEGEND_TEXT} ${CSS_CLASSES.LEGEND_TEXT_DEXCOM}`)
 ]
 
-const getBolusLegendItems = (shouldDisplayEatingShortly: boolean): LegendItem[] => [
-  ...getBolusLegendEntries(shouldDisplayEatingShortly).reverse().flatMap((entry: LegendEntry) => [
+const getBolusLegendItems = (shouldDisplayAutoMeal: boolean): LegendItem[] => [
+  ...getBolusLegendEntries(shouldDisplayAutoMeal).reverse().flatMap((entry: LegendEntry) => [
     text(entry.label, -SHAPE_MARGIN),
     entry.shape === LegendShape.Ride ? bolusRide : rect(`${BOLUS_LEGEND_CLASSES} ${entry.className}`)
   ]),
@@ -311,15 +311,15 @@ export const plotBgLegend = (pool: LabelsLayerPool, axisGutter: number, { baseli
  *
  * @example
  * ```typescript
- * plotBolusLegend(poolBolus, chart.axisGutter(), { baseline: 4, shouldDisplayEatingShortly: true })
+ * plotBolusLegend(poolBolus, chart.axisGutter(), { baseline: 4, shouldDisplayAutoMeal: true })
  * ```
  */
 export const plotBolusLegend = (
   pool: LabelsLayerPool,
   axisGutter: number,
-  { baseline, shouldDisplayEatingShortly = false, horizontalMargin = 0 }: BolusPoolLegendOptions
+  { baseline, shouldDisplayAutoMeal = false, horizontalMargin = 0 }: BolusPoolLegendOptions
 ): void => {
-  drawLegend(pool, axisGutter, LegendName.Bolus, baseline, getBolusLegendItems(shouldDisplayEatingShortly), horizontalMargin)
+  drawLegend(pool, axisGutter, LegendName.Bolus, baseline, getBolusLegendItems(shouldDisplayAutoMeal), horizontalMargin)
 }
 
 /**

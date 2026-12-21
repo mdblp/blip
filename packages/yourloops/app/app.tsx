@@ -41,6 +41,7 @@ import MetricsLocationListener from '../components/MetricsLocationListener'
 import { AuthContextProvider } from '../lib/auth'
 
 import appConfig from '../lib/config/config'
+import metrics from '../lib/metrics'
 import { MainLobby } from './main-lobby'
 
 interface AppState {
@@ -53,6 +54,7 @@ const Auth0ProviderWithNavigate: FC<{ children: ReactNode }> = ({ children }) =>
   const redirectUri = globalThis.location.origin
 
   const onRedirectCallback = (appState?: AppState) => {
+    metrics.setLoginPending()
     const returnTo = appState?.returnTo ?? '/'
 
     if (appState?.appStateJSON) {
