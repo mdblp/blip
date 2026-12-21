@@ -51,10 +51,10 @@ export const getCarbsLegendEntries = (): LegendEntry[] => [
   { label: t('Rescuecarbs'), shape: LegendShape.Circle, className: CSS_CLASSES.RESCUE_CARB_LEGEND_CIRCLE }
 ]
 
-export const getBolusLegendEntries = (shouldDisplayEatingShortly: boolean): LegendEntry[] => [
+export const getBolusLegendEntries = (shouldDisplayAutoMeal: boolean): LegendEntry[] => [
   { label: t('Meal Bolus'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_MEAL },
-  ...(shouldDisplayEatingShortly ? [
-    { label: t('meal-without-carb-counting'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_EATING_SHORTLY }
+  ...(shouldDisplayAutoMeal ? [
+    { label: t('auto-meal'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_AUTO_MEAL }
   ] : []),
   { label: t('Correction'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_CORRECTION },
   { label: t('Manual Bolus'), shape: LegendShape.Rect, className: CSS_CLASSES.BOLUS_MANUAL },

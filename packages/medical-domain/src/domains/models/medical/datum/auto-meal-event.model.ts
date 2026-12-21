@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026, Diabeloop
+ * Copyright (c) 2025, Diabeloop
  *
  * All rights reserved.
  *
@@ -25,12 +25,10 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { t } from 'i18next'
-import { type DailyDatumInfo } from '../../models/daily-datum-info.model'
+import BaseDatum from './basics/base-datum.model'
+import { DatumType } from './enums/datum-type.enum'
 
-export const getEatingShortlyInfo = (): DailyDatumInfo => {
-  return {
-    title: t('Meal Bolus'),
-    lines: [{ label: t('meal-without-carb-counting') }]
-  }
+export type AutoMealEvent = BaseDatum & {
+  guid: string
+  type: DatumType.AutoMealEvent
 }

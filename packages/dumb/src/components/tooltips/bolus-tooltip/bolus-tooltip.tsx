@@ -42,7 +42,7 @@ const getColorByBolusType = (bolusType: BolusType): string => {
     case BolusType.Manual:
       return colors.darkBlueBackground
     case BolusType.Meal:
-    case BolusType.EatingShortly:
+    case BolusType.AutoMeal:
       return colors.greenBackground
     case BolusType.Correction:
       return colors.blueBackground

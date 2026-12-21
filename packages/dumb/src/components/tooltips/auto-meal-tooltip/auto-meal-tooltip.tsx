@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026, Diabeloop
+ * Copyright (c) 2025-2026, Diabeloop
  *
  * All rights reserved.
  *
@@ -25,33 +25,34 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import Badge from '@mui/material/Badge'
-import React, { type FunctionComponent } from 'react'
-import { MealIcon } from './meal-icon'
+import { AutoMealEvent } from 'medical-domain'
+import React, { FC } from 'react'
+import { DailyTooltipProps } from '../../../models/daily-tooltip-props.model'
+import colors from '../../../styles/colors.css'
+import commonStyles from '../../../styles/tooltip-common.css'
+import { getAutoMealInfo } from '../../../utils/auto-meal/auto-meal.util'
+import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
+import { TooltipLine } from '../common/tooltip-line/tooltip-line'
+import { DEFAULT_TOOLTIP_OFFSET, Tooltip } from '../common/tooltip/tooltip'
 
-const EATING_SHORTLY_COLOR = 'var(--bolus-eating-shortly)'
+export const AutoMealTooltip: FC<DailyTooltipProps<AutoMealEvent>> = (props) => {
+  const { datum: autoMeal, position, side, timePrefs } = props
 
-export const EatingShortlyIcon: FunctionComponent = () => {
+  const { title, lines } = getAutoMealInfo()
+
   return (
-    <Badge
-      overlap="circular"
-      anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-      badgeContent="A"
-      sx={(theme) => ({
-        '& .MuiBadge-badge': {
-          bgcolor: EATING_SHORTLY_COLOR,
-          color: theme.palette.common.white,
-          border: `2px solid ${theme.palette.common.white}`,
-          fontWeight: 'bold',
-          width: 20,
-          height: 20,
-          minWidth: 0,
-          padding: 0,
-          borderRadius: '50%'
-        }
-      })}
-    >
-      <MealIcon backgroundColor={EATING_SHORTLY_COLOR} />
-    </Badge>
+    <Tooltip
+      dateTitle={getDateTitleForBaseDatum(autoMeal, timePrefs)}
+      title={title}
+      backgroundColor={colors.greenBackground}
+      position={position}
+      side={side}
+      offset={DEFAULT_TOOLTIP_OFFSET}
+      content={
+        <div className={commonStyles.containerFlex}>
+          {lines.map((line) => <TooltipLine key={line.label} {...line} />)}
+        </div>
+      }
+    />
   )
 }

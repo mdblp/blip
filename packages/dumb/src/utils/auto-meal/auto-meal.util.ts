@@ -25,35 +25,12 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { type EatingShortlyEvent, type TimePrefs } from 'medical-domain'
-import React, { type FunctionComponent } from 'react'
-import { getEatingShortlyInfo } from '../../../utils/eating-shortly/eating-shortly.util'
-import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
-import { DailyDrawer } from '../common/daily-drawer'
-import { DailyDrawerSection } from '../common/daily-drawer-section'
-import { DailyDrawerLine } from '../common/daily-drawer-line'
-import { EatingShortlyIcon } from '../common/eating-shortly-icon'
+import { t } from 'i18next'
+import { type DailyDatumInfo } from '../../models/daily-datum-info.model'
 
-interface EatingShortlyDrawerProps {
-  datum: EatingShortlyEvent
-  timePrefs: TimePrefs
-  onClose: () => void
-}
-
-export const EatingShortlyDrawer: FunctionComponent<EatingShortlyDrawerProps> = (props) => {
-  const { datum: eatingShortly, timePrefs, onClose } = props
-
-  const { title, lines } = getEatingShortlyInfo()
-
-  return (
-    <DailyDrawer onClose={onClose}>
-      <DailyDrawerSection
-        icon={<EatingShortlyIcon />}
-        title={title}
-        dateTitle={getDateTitleForBaseDatum(eatingShortly, timePrefs)}
-        content={<>{lines.map((line) => <DailyDrawerLine key={line.label} {...line} />)}</>}
-        hasHeaderDivider
-      />
-    </DailyDrawer>
-  )
+export const getAutoMealInfo = (): DailyDatumInfo => {
+  return {
+    title: t('Meal Bolus'),
+    lines: [{ label: t('auto-meal') }]
+  }
 }
