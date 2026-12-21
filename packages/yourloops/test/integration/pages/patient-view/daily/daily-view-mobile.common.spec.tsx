@@ -45,6 +45,7 @@ import {
   testDailyViewChartMobile,
   testDailyViewMobileDateBeyondMostRecent,
   testDailyViewMobileDrawers,
+  testDailyViewNarrowWindowWithMouse,
   testDailyViewXAxisMobileTimezoneChange
 } from '../../../use-cases/patient-data-visualisation'
 import { renderPage } from '../../../utils/render'
@@ -109,6 +110,16 @@ describe('Daily view on mobile for anyone', () => {
     })
 
     await testDailyViewMobileDrawers()
+  })
+
+  it('should only open the hover tooltip when tapping a CBG in a narrow window with a mouse', async () => {
+    mockMobileScreen('hover')
+    mockDataAPI(getCompleteDailyViewDataDblg2())
+    await act(async () => {
+      renderPage(dailyRoute)
+    })
+
+    await testDailyViewNarrowWindowWithMouse()
   })
 
   it('should label each hourly tick in the timezone in effect at its time', async () => {
