@@ -27,14 +27,11 @@
 
 import { BgClass, type Cbg, ClassificationType, type Smbg } from 'medical-domain'
 import React, { type FunctionComponent } from 'react'
-import { useTranslation } from 'react-i18next'
 import { type BgPrefs } from '../../../models/blood-glucose.model'
 import { DailyTooltipProps } from '../../../models/daily-tooltip-props.model'
-import { TooltipColor } from '../../../models/enums/tooltip-color.enum'
 import colors from '../../../styles/colors.css'
 import commonStyles from '../../../styles/tooltip-common.css'
-import { convertBgClassesToBgBounds, getBgClass } from '../../../utils/blood-glucose/blood-glucose.util'
-import { formatBgValue } from '../../../utils/format/format.util'
+import { convertBgClassesToBgBounds, getBgClass, getBloodGlucoseInfo } from '../../../utils/blood-glucose/blood-glucose.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
 import { TooltipLine } from '../common/tooltip-line/tooltip-line'
 import { DEFAULT_TOOLTIP_OFFSET, Tooltip } from '../common/tooltip/tooltip'
@@ -46,9 +43,7 @@ interface BloodGlucoseTooltipProps extends DailyTooltipProps<Cbg | Smbg> {
 
 export const BloodGlucoseTooltip: FunctionComponent<BloodGlucoseTooltipProps> = (props) => {
   const { bgPrefs, datum: data, position, side, timePrefs, isSmbg } = props
-  const { t } = useTranslation('main')
-
-  const formattedValue = formatBgValue(data.value, bgPrefs.bgUnits)
+  const { title, lines } = getBloodGlucoseInfo(data, bgPrefs.bgUnits, isSmbg)
 
   const bgClass = getBgClass(
     convertBgClassesToBgBounds(bgPrefs.bgClasses, bgPrefs.bgUnits),
@@ -75,16 +70,12 @@ export const BloodGlucoseTooltip: FunctionComponent<BloodGlucoseTooltipProps> = 
       position={position}
       side={side}
       backgroundColor={getColorClass(bgClass)}
-      title={t('glycemia')}
+      title={title}
       dateTitle={getDateTitleForBaseDatum(data, timePrefs)}
       offset={DEFAULT_TOOLTIP_OFFSET}
       content={
         <div className={commonStyles.containerFlex}>
-          <TooltipLine label={t('BG')} value={formattedValue} isBold />
-          {
-            isSmbg &&
-            <TooltipLine label={t('Calibration')} customColor={TooltipColor.DarkGray} />
-          }
+          {lines.map((line) => <TooltipLine key={line.label} {...line} />)}
         </div>
       }
     />

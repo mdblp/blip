@@ -73,6 +73,10 @@
   --bg-tight-range: var(--info-color-light);
   --bg-high: var(--warning-color-light);
   --bg-very-high: var(--warning-color-main);
+  /* Hovered or touched CBG reading */
+  --bg-low-focus: #9d1d36;
+  --bg-target-focus: #006c95;
+  --bg-high-focus: #a9611f;
   --text-hover: #00D3D9;
   --blue-green-light: #12D3D8;
   --gray-medium: #989897;

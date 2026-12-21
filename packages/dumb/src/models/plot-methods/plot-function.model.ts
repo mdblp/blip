@@ -27,4 +27,8 @@
 
 import { PlotSelection } from './plot-selection.model'
 
-export type PlotFunction<T> = (selection: PlotSelection<T>) => void
+export interface PlotFunction<T> {
+  (selection: PlotSelection<T>): void
+  /** Called when the chart is destroyed */
+  destroy?: () => void
+}

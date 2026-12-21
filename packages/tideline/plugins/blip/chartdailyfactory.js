@@ -354,6 +354,7 @@ function chartDailyFactory(parentElement, tidelineData, epochLocation, options =
     bgUnits: chart.options.bgUnits,
     bgClasses: chart.options.bgClasses,
     onElementHover: options.onCBGHover,
+    onTouch: options.onCBGTouch,
     onElementOut: options.onTooltipOut
   }))
 

@@ -35,7 +35,7 @@ import { type PlotOptions } from '../../../../models/plot-methods/plot-options.m
 import { type PlotSelection } from '../../../../models/plot-methods/plot-selection.model'
 import { type Pool } from '../../../../models/plot-methods/pool.model'
 import { convertBgClassesToBgBounds, getBgClass } from '../../../../utils/blood-glucose/blood-glucose.util'
-import { getTooltipContainer } from '../../../../utils/daily-chart/daily-chart.util'
+import { bindElementHoverOrTap } from '../../../../utils/daily-chart/daily-chart.util'
 import { createIdGenerator } from '../../../../utils/id-generator/id-generator.util'
 
 // ID generator for consistent element identification
@@ -199,15 +199,7 @@ export const plotSmbg = (
       const highlight = pool.highlight<SVGCircleElement>(smbgCircles)
 
       // Step 5: Set up event handlers
-      smbgCircles
-        .on('mouseover', function (this: SVGCircleElement, _event: MouseEvent, d: Smbg) {
-          highlight.on(d3.select(this))
-          options.onElementHover({
-            data: d,
-            rect: getTooltipContainer(this as unknown as SVGGElement),
-            class: categorize(d)
-          })
-        })
+      bindElementHoverOrTap(smbgCircles, options.onElementHover, (element) => highlight.on(d3.select(element)))
         .on('mouseout', function (this: SVGCircleElement) {
           highlight.off()
           options.onElementOut()
