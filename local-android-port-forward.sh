@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Opens the local YourLoops stack on an Android phone plugged in over USB.
-# Usage: ./mobile-debug.sh [up|down|status]
+# Usage: ./local-android-port-forward.sh [up|down|status]
 # Before the first run, in Chrome on the phone: chrome://flags, enable
 # "Enable command line on non-rooted devices", then relaunch Chrome.
 set -euo pipefail
