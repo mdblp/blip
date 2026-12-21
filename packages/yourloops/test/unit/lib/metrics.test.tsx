@@ -96,23 +96,33 @@ describe('Metrics', () => {
     expect(window._paq[0][3]).toBe(2)
   })
 
-  it('should set the userId', () => {
+  it('should set the userId and role without login event on a page reload', () => {
     const user = loggedInUsers.getCaregiver()
     metrics.setUser(user)
     expect(window._paq).toEqual([
       ['setUserId', user.id],
-      ['setCustomVariable', 1, 'UserRole', user.role, 'page'],
+      ['setCustomDimension', 1, user.role],
+      ['setCustomVariable', 1, 'UserRole', user.role, 'page']
+    ])
+  })
+
+  it('should track the login event once after a login redirect', () => {
+    const user = loggedInUsers.getCaregiver()
+    metrics.setLoginPending()
+    metrics.setUser(user)
+    metrics.setUser(user)
+    expect(window._paq.filter((call) => call[0] === 'trackEvent')).toEqual([
       ['trackEvent', 'registration', 'login', user.role]
     ])
   })
 
-  it('shouldmockReset() the userId', () => {
+  it('should reset the userId and role but keep the visitor cookie', () => {
     metrics.resetUser()
     expect(window._paq).toEqual([
       ['trackEvent', 'registration', 'logout'],
+      ['deleteCustomDimension', 1],
       ['deleteCustomVariable', 1, 'page'],
-      ['resetUserId'],
-      ['deleteCookies']
+      ['resetUserId']
     ])
   })
 

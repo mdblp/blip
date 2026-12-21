@@ -38,7 +38,10 @@ const customVariables = {
   page: new Map<string, number>(),
   visit: new Map<string, number>()
 }
+/** Visit-scope custom dimension "role", to create with this id on each Matomo site */
+const ROLE_DIMENSION_ID = 1
 let metricsEnabled = false
+let isLoginPending = false
 let currentMetricsURL = '/'
 
 const logDisabledMetricsConfiguration = _.once(() => {
@@ -203,18 +206,24 @@ const metrics = {
   setUser: (user: User): void => {
     const matomoPaq: unknown[] | undefined = window._paq
     if (config.METRICS_SERVICE === 'matomo' && _.isObject(matomoPaq)) {
-      matomoPaq.push(['setUserId', user.id])
+      matomoPaq.push(['setUserId', user.id], ['setCustomDimension', ROLE_DIMENSION_ID, user.role])
       metrics.setVariable('UserRole', user.role)
-      matomoPaq.push(['trackEvent', 'registration', 'login', user.role])
+      if (isLoginPending) {
+        isLoginPending = false
+        matomoPaq.push(['trackEvent', 'registration', 'login', user.role])
+      }
     }
+  },
+  /** Called after the Auth0 login redirect, so the next setUser() tracks a real login and not a page reload */
+  setLoginPending: (): void => {
+    isLoginPending = true
   },
   resetUser: (): void => {
     const matomoPaq: unknown[] | undefined = window._paq
     if (config.METRICS_SERVICE === 'matomo' && _.isObject(matomoPaq)) {
-      matomoPaq.push(['trackEvent', 'registration', 'logout'])
+      matomoPaq.push(['trackEvent', 'registration', 'logout'], ['deleteCustomDimension', ROLE_DIMENSION_ID])
       metrics.deleteVariable('UserRole')
       matomoPaq.push(['resetUserId'])
-      matomoPaq.push(['deleteCookies']) // Reset visitor id
     }
   },
   setLanguage: (language: string): void => {
