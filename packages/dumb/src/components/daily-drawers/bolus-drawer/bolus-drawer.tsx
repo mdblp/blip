@@ -39,7 +39,7 @@ import { DailyDrawer } from '../common/daily-drawer'
 import { DailyDrawerAvatar } from '../common/daily-drawer-avatar'
 import { DailyDrawerSection } from '../common/daily-drawer-section'
 import { DailyDrawerLine } from '../common/daily-drawer-line'
-import { EatingShortlyIcon } from '../common/eating-shortly-icon'
+import { AutoMealIcon } from '../common/auto-meal-icon'
 import { MealIcon } from '../common/meal-icon'
 
 interface BolusDrawerProps {
@@ -68,8 +68,8 @@ const getIconByBolusType = (bolusType: BolusType): JSX.Element => {
           <EditIcon />
         </DailyDrawerAvatar>
       )
-    case BolusType.EatingShortly:
-      return <EatingShortlyIcon />
+    case BolusType.AutoMeal:
+      return <AutoMealIcon />
     case BolusType.Meal:
       return <MealIcon backgroundColor={colors.bolusMeal} />
     default:

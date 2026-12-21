@@ -238,13 +238,13 @@ export const buildSingleWizardData = (bolusId: string): Wizard => {
   } as Wizard
 }
 
-export const buildSingleEatingShortlyBolusData = (): Bolus => {
+export const buildSingleAutoMealBolusData = (): Bolus => {
   return {
-    id: 'eating-shortly-bolus-id',
+    id: 'auto-meal-bolus-id',
     type: DatumType.Bolus,
     subType: BolusSubtype.Normal,
     normal: 0.5,
-    prescriptor: Prescriptor.EatingShortlyManagement,
+    prescriptor: Prescriptor.AutoMeal,
     epoch: 1517454000000,
     normalTime: '2018-02-01T03:00:00.000Z',
     timezone: 'Europe/Paris',

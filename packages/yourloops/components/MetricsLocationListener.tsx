@@ -38,9 +38,8 @@ import metrics from '../lib/metrics'
 const trackPageView = _.debounce(() => {
   metrics.send('metrics', 'trackPageView')
 }, 1000)
-const RE_PATIENT_URL = /^\/[0-9a-f]+\/?(.*)/
-const RE_CAREGIVER_URL = /^\/patient\/[0-9a-f]+\/?(.*)/
-const RE_HCP_URL = /^\/patient\/[0-9a-f]+\/?(.*)/
+const RE_TEAM_ID = /^\/teams\/(?!private(?:\/|$))[^/]+/
+const RE_PATIENT_ID = /\/patients\/[^/]+/
 const CONFIDENTIALS_PARAMS = ['signupEmail', 'signupKey', 'resetKey', 'login']
 
 export default function MetricsLocationListener(): null {
@@ -49,23 +48,9 @@ export default function MetricsLocationListener(): null {
   const locSearch = location.search
 
   React.useEffect(() => {
-    let pathname: string | null = null
-    let match = locPathname.match(RE_PATIENT_URL)
-    if (match) {
-      pathname = `/userid/${match[1]}`
-    }
-    match = !pathname ? locPathname.match(RE_CAREGIVER_URL) : null
-    if (match) {
-      pathname = `/patient/userid/${match.length > 1 ? match[1] : ''}`
-    }
-    match = !pathname ? locPathname.match(RE_HCP_URL) : null
-    if (match) {
-      pathname = `/patient/userid/${match.length > 1 ? match[1] : ''}`
-    }
-
-    if (!pathname) {
-      pathname = locPathname
-    }
+    let pathname = locPathname
+      .replace(RE_TEAM_ID, '/teams/teamid')
+      .replace(RE_PATIENT_ID, '/patients/userid')
 
     const searchParams = new URLSearchParams(locSearch)
     let nParams = 0

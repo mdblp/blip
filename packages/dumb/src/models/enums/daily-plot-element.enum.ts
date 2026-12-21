@@ -33,7 +33,7 @@ export enum DailyPlotElement {
   ConfidentialMode = 'confidential',
   DailyXAxis = 'dailyXAxis',
   DeviceParameterChange = 'param',
-  EatingShortly = 'eatingShortly',
+  AutoMeal = 'autoMeal',
   EventSuperposition = 'eventSuperposition',
   Guidelines = 'guidelines',
   Iob = 'iob',

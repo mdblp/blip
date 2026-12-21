@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Diabeloop
+ * Copyright (c) 2026, Diabeloop
  *
  * All rights reserved.
  *
@@ -25,10 +25,33 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import BaseDatum from './basics/base-datum.model'
-import { DatumType } from './enums/datum-type.enum'
+import Badge from '@mui/material/Badge'
+import React, { type FunctionComponent } from 'react'
+import { MealIcon } from './meal-icon'
 
-export type EatingShortlyEvent = BaseDatum & {
-  guid: string
-  type: DatumType.EatingShortlyEvent
+const AUTO_MEAL_COLOR = 'var(--bolus-auto-meal)'
+
+export const AutoMealIcon: FunctionComponent = () => {
+  return (
+    <Badge
+      overlap="circular"
+      anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      badgeContent="A"
+      sx={(theme) => ({
+        '& .MuiBadge-badge': {
+          bgcolor: AUTO_MEAL_COLOR,
+          color: theme.palette.common.white,
+          border: `2px solid ${theme.palette.common.white}`,
+          fontWeight: 'bold',
+          width: 20,
+          height: 20,
+          minWidth: 0,
+          padding: 0,
+          borderRadius: '50%'
+        }
+      })}
+    >
+      <MealIcon backgroundColor={AUTO_MEAL_COLOR} />
+    </Badge>
+  )
 }

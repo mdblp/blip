@@ -71,7 +71,7 @@ const alias = {
   'active-insulin.svg': path.resolve(__dirname, '../../branding/active-insulin/active-insulin.svg'),
   'calibration.svg': path.resolve(__dirname, '../../branding/calibration/calibration.svg'),
   'basal.svg': path.resolve(__dirname, '../../branding/basal/basal.svg'),
-  'eating-shortly.svg': path.resolve(__dirname, '../../branding/eating-shortly/eating-shortly.svg'),
+  'auto-meal.svg': path.resolve(__dirname, '../../branding/auto-meal/auto-meal.svg'),
   'hyperglycemia-event.svg': path.resolve(__dirname, '../../branding/alarm-event/hyperglycemia-event.svg'),
   'hypoglycemia-event.svg': path.resolve(__dirname, '../../branding/alarm-event/hypoglycemia-event.svg'),
   'manual-bolus.svg': path.resolve(__dirname, '../../branding/manual-bolus/manual-bolus.svg'),

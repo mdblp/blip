@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025-2026, Diabeloop
+ * Copyright (c) 2026, Diabeloop
  *
  * All rights reserved.
  *
@@ -25,34 +25,35 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { EatingShortlyEvent } from 'medical-domain'
-import React, { FC } from 'react'
-import { DailyTooltipProps } from '../../../models/daily-tooltip-props.model'
-import colors from '../../../styles/colors.css'
-import commonStyles from '../../../styles/tooltip-common.css'
-import { getEatingShortlyInfo } from '../../../utils/eating-shortly/eating-shortly.util'
+import { type AutoMealEvent, type TimePrefs } from 'medical-domain'
+import React, { type FunctionComponent } from 'react'
+import { getAutoMealInfo } from '../../../utils/auto-meal/auto-meal.util'
 import { getDateTitleForBaseDatum } from '../../../utils/tooltip/tooltip.util'
-import { TooltipLine } from '../common/tooltip-line/tooltip-line'
-import { DEFAULT_TOOLTIP_OFFSET, Tooltip } from '../common/tooltip/tooltip'
+import { DailyDrawer } from '../common/daily-drawer'
+import { DailyDrawerSection } from '../common/daily-drawer-section'
+import { DailyDrawerLine } from '../common/daily-drawer-line'
+import { AutoMealIcon } from '../common/auto-meal-icon'
 
-export const EatingShortlyTooltip: FC<DailyTooltipProps<EatingShortlyEvent>> = (props) => {
-  const { datum: eatingShortly, position, side, timePrefs } = props
+interface AutoMealDrawerProps {
+  datum: AutoMealEvent
+  timePrefs: TimePrefs
+  onClose: () => void
+}
 
-  const { title, lines } = getEatingShortlyInfo()
+export const AutoMealDrawer: FunctionComponent<AutoMealDrawerProps> = (props) => {
+  const { datum: autoMeal, timePrefs, onClose } = props
+
+  const { title, lines } = getAutoMealInfo()
 
   return (
-    <Tooltip
-      dateTitle={getDateTitleForBaseDatum(eatingShortly, timePrefs)}
-      title={title}
-      backgroundColor={colors.greenBackground}
-      position={position}
-      side={side}
-      offset={DEFAULT_TOOLTIP_OFFSET}
-      content={
-        <div className={commonStyles.containerFlex}>
-          {lines.map((line) => <TooltipLine key={line.label} {...line} />)}
-        </div>
-      }
-    />
+    <DailyDrawer onClose={onClose}>
+      <DailyDrawerSection
+        icon={<AutoMealIcon />}
+        title={title}
+        dateTitle={getDateTitleForBaseDatum(autoMeal, timePrefs)}
+        content={<>{lines.map((line) => <DailyDrawerLine key={line.label} {...line} />)}</>}
+        hasHeaderDivider
+      />
+    </DailyDrawer>
   )
 }

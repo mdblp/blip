@@ -27,7 +27,7 @@
 
 enum Prescriptor {
   Auto = 'auto',
-  EatingShortlyManagement = 'auto-esm',
+  AutoMeal = 'auto-esm',
   Hybrid = 'hybrid',
   Manual = 'manual'
 }

@@ -68,7 +68,7 @@ export { AlarmEventDrawer } from './components/daily-drawers/alarm-event-drawer/
 export { BasalDrawer } from './components/daily-drawers/basal-drawer/basal-drawer'
 export { BolusDrawer } from './components/daily-drawers/bolus-drawer/bolus-drawer'
 export { BolusLegendDrawer } from './components/daily-drawers/bolus-legend-drawer/bolus-legend-drawer'
-export { EatingShortlyDrawer } from './components/daily-drawers/eating-shortly-drawer/eating-shortly-drawer'
+export { AutoMealDrawer } from './components/daily-drawers/auto-meal-drawer/auto-meal-drawer'
 export { EventsSuperpositionDrawer } from './components/daily-drawers/events-superposition-drawer/events-superposition-drawer'
 export { IobDrawer } from './components/daily-drawers/iob-drawer/iob-drawer'
 export { NightModeDrawer } from './components/daily-drawers/night-mode-drawer/night-mode-drawer'
@@ -91,7 +91,7 @@ export { ConfidentialTooltip } from './components/tooltips/confidential-tooltip/
 export {
   EventSuperpositionPopoverMemoized as EventsSuperpositionPopover
 } from './components/tooltips/events-superposition-popover/events-superposition-popover'
-export { EatingShortlyTooltip } from './components/tooltips/eating-shortly-tooltip/eating-shortly-tooltip'
+export { AutoMealTooltip } from './components/tooltips/auto-meal-tooltip/auto-meal-tooltip'
 export { IobTooltip } from './components/tooltips/iob-tooltip/iob-tooltip'
 export { NightModeTooltip } from './components/tooltips/night-mode-tooltip/night-mode-tooltip'
 export { NoteTooltip } from './components/tooltips/note-tooltip/note-tooltip'
@@ -121,7 +121,7 @@ export { plotScrollBar } from './modules/plot-methods/chart-background/scroll-ba
 export { addSwipe, removeSwipe } from './modules/plot-methods/chart-background/swipe/swipe'
 export { plotDailyXAxis } from './modules/plot-methods/chart-background/axes/daily-x-axis'
 export { plotDeviceParameterChange } from './modules/plot-methods/charts/events/device-parameter-change'
-export { plotEatingShortly } from './modules/plot-methods/charts/bolus-carbs/eating-shortly'
+export { plotAutoMeal } from './modules/plot-methods/charts/bolus-carbs/auto-meal'
 export { plotEventSuperposition } from './modules/plot-methods/charts/events/event-superposition'
 export { plotGuidelines } from './modules/plot-methods/chart-background/guidelines/guidelines'
 export { getMaxIobValue, plotIob } from './modules/plot-methods/charts/active-insulin/iob'
