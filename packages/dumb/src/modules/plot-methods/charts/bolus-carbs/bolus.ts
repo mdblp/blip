@@ -126,7 +126,7 @@ const getMaxValue = (bolus: Bolus): number => {
  * - **Meal**: Bolus for carbohydrate coverage (blue)
  * - **Correction**: Bolus to correct high blood glucose (orange, half width)
  * - **Pen**: Insulin delivered via injection pen
- * - **auto meal**: Bolus for imminent carbohydrate intake
+ * - **Auto meal**: Bolus for imminent carbohydrate intake
  *
  * Visual Features:
  * - Delivered insulin shown as solid colored rectangle

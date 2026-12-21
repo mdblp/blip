@@ -106,7 +106,7 @@ describe('legends', () => {
     expect(circles[0].getAttribute('r')).toBe('4.75')
   })
 
-  it('should draw the bolus legend without the meal without carb counting entry by default', () => {
+  it('should draw the bolus legend without the auto meal entry by default', () => {
     plotBolusLegend(setup(), AXIS_GUTTER, { baseline: 4 })
 
     const legend = getLegend('bolus')
@@ -138,7 +138,7 @@ describe('legends', () => {
     expect(ride.querySelectorAll('path')).toHaveLength(2)
   })
 
-  it('should draw the meal without carb counting entry in the bolus legend when asked to', () => {
+  it('should draw the auto meal entry in the bolus legend when asked to', () => {
     plotBolusLegend(setup(), AXIS_GUTTER, { baseline: 4, shouldDisplayAutoMeal: true })
 
     const legend = getLegend('bolus')

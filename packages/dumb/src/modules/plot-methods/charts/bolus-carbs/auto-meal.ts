@@ -61,7 +61,7 @@ const defaults: Partial<AutoMealOptions> = {
 /**
  * Plot auto meal events in the diabetes management timeline
  *
- * auto meal events represent occasions when the patient indicated they would be eating soon
+ * Auto meal events represent occasions when the patient indicated they would be eating soon
  * but did not specify carbohydrate amounts. These are displayed as icons with surrounding circles.
  *
  * Visual Features:
