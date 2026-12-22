@@ -38,7 +38,7 @@ import Typography from '@mui/material/Typography'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import Box from '@mui/material/Box'
 import { formatParameterValue, PARAMETER_STRING_MAX_WIDTH, sortHistory } from './utils/device.utils'
-import { type ParametersChange } from 'medical-domain'
+import { ChangeType, type ParametersChange, type PumpSettingsParameter } from 'medical-domain'
 import IconButton from '@mui/material/IconButton'
 import { useTheme } from '@mui/material/styles'
 import { formatDateWithMomentLongFormat, isEllipsisActive } from '../../lib/utils'
@@ -46,6 +46,7 @@ import { CustomChangeChip } from './custom-change-chip'
 import classes from './device.css'
 import Tooltip from '@mui/material/Tooltip'
 import { ChangeValue } from './change-value'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface ParametersChangeHistoryProps {
   goToDailySpecificDate: (date: number) => void
@@ -56,6 +57,7 @@ interface ParametersChangeHistoryProps {
 export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ history, goToDailySpecificDate, timezone }) => {
   const theme = useTheme()
   const { t } = useTranslation()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   const onClickChangeDate = (date: number): void => {
     goToDailySpecificDate(date)
@@ -63,90 +65,119 @@ export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ hist
   }
   sortHistory(history)
 
+  // On mobile, the previous unit is shown only when it differs from the current one
+  const getChangeValue = (parameter: PumpSettingsParameter): JSX.Element => {
+    const showPreviousUnit = !isMobile || parameter.previousUnit !== parameter.unit
+    const previousUnit = showPreviousUnit ? ` ${parameter.previousUnit}` : ''
+    return (
+      <ChangeValue
+        previousValue={parameter.previousValue ? `${formatParameterValue(parameter.previousValue, parameter.previousUnit)}${previousUnit}` : parameter.previousValue}
+        currentValue={`${formatParameterValue(parameter.value, parameter.unit)} ${parameter.unit}`}
+        withFormatting={true}
+      />
+    )
+  }
+
   return (
-    <Card variant="outlined" data-testid="history-parameter-table">
-      <TableContainer>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>{t('Parameter')}</TableCell>
-              <TableCell>{t('Value')}</TableCell>
-              <TableCell align="right">{t('type-of-change')}</TableCell>
-              <TableCell align="right">{t('date')}</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {history.map((parametersChange, historyCurrentIndex) => (
-              <React.Fragment key={`${parametersChange.changeDate}-${historyCurrentIndex}`}>
-                <TableRow sx={{ backgroundColor: 'var(--primary-color-background)' }} className="change-date-row">
-                  <TableCell colSpan={5}>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        justifyContent: "end",
-                        alignItems: "center",
-                        gap: 1
-                      }}>
-                      <IconButton
-                        size="small"
-                        color="primary"
-                        data-testid={`daily-button-link-${parametersChange.changeDate}`}
-                        sx={{ padding: 0 }}
-                        onClick={() => {
-                          onClickChangeDate(new Date(parametersChange.changeDate).getTime())
-                        }}
-                      >
-                        <OpenInNewIcon fontSize="small" />
-                      </IconButton>
-                      <Typography
-                        variant="body2"
-                        sx={{ color: theme.palette.primary.main }}
-                      >
-                        {formatDateWithMomentLongFormat(new Date(parametersChange.changeDate), 'llll', timezone)}
-                      </Typography>
-                    </Box>
-                  </TableCell>
-                </TableRow>
-                {parametersChange.parameters.map((parameter, index) => (
-                  <TableRow
-                    key={`${parameter.effectiveDate}-${index}`}
-                    data-testid={`parameters-group-${parametersChange.changeDate.substring(0, 10)}-${historyCurrentIndex}-rows-${index}`}
-                    className={`${classes.parameterRow} parameter-change-row`}
-                  >
-                    <TableCell>
-                      <Tooltip title={isEllipsisActive(document.getElementById(`${parameter.name}-${index}`)) ? parameter.name : ''}>
-                        <Typography
-                          className="is-ellipsis"
-                          variant="body2"
-                          id={`${parameter.name}-${index}`}
-                          sx={{
-                            maxWidth: PARAMETER_STRING_MAX_WIDTH
+    <>
+      {isMobile &&
+        <Box sx={{ display: 'flex', gap: 1, marginBottom: theme.spacing(2) }}>
+          <CustomChangeChip changeType={ChangeType.Added} />
+          <CustomChangeChip changeType={ChangeType.Updated} />
+          <CustomChangeChip changeType={ChangeType.Deleted} />
+        </Box>
+      }
+      <Card variant="outlined" data-testid="history-parameter-table">
+        <TableContainer>
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell>{t('Parameter')}</TableCell>
+                <TableCell align={isMobile ? 'right' : 'left'}>{isMobile ? t('value-and-unit') : t('Value')}</TableCell>
+                {!isMobile &&
+                  <>
+                    <TableCell align="right">{t('type-of-change')}</TableCell>
+                    <TableCell align="right">{t('date')}</TableCell>
+                  </>
+                }
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {history.map((parametersChange, historyCurrentIndex) => (
+                <React.Fragment key={`${parametersChange.changeDate}-${historyCurrentIndex}`}>
+                  <TableRow sx={{ backgroundColor: 'var(--primary-color-background)' }} className="change-date-row">
+                    <TableCell colSpan={5}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "end",
+                          alignItems: "center",
+                          gap: 1
+                        }}>
+                        <IconButton
+                          size="small"
+                          color="primary"
+                          data-testid={`daily-button-link-${parametersChange.changeDate}`}
+                          sx={{ padding: 0 }}
+                          onClick={() => {
+                            onClickChangeDate(new Date(parametersChange.changeDate).getTime())
                           }}
                         >
-                          {t(`params|${parameter.name}`)}
+                          <OpenInNewIcon fontSize="small" />
+                        </IconButton>
+                        <Typography
+                          variant="body2"
+                          sx={{ color: theme.palette.primary.main }}
+                        >
+                          {formatDateWithMomentLongFormat(new Date(parametersChange.changeDate), 'llll', timezone)}
                         </Typography>
-                      </Tooltip>
-                    </TableCell>
-                    <TableCell>
-                      <ChangeValue
-                        previousValue={parameter.previousValue ? `${formatParameterValue(parameter.previousValue, parameter.previousUnit)} ${parameter.previousUnit}` : parameter.previousValue}
-                        currentValue={`${formatParameterValue(parameter.value, parameter.unit)} ${parameter.unit}`}
-                        withFormatting={true}
-                      />
-                    </TableCell>
-                    <TableCell align="right">
-                      <CustomChangeChip changeType={parameter.changeType} />
-                    </TableCell>
-                    <TableCell align="right">
-                      {formatDateWithMomentLongFormat(new Date(parameter.effectiveDate), 'llll', timezone)}
+                      </Box>
                     </TableCell>
                   </TableRow>
-                ))}
-              </React.Fragment>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Card>
+                  {parametersChange.parameters.map((parameter, index) => (
+                    <TableRow
+                      key={`${parameter.effectiveDate}-${index}`}
+                      data-testid={`parameters-group-${parametersChange.changeDate.substring(0, 10)}-${historyCurrentIndex}-rows-${index}`}
+                      className={`${classes.parameterRow} parameter-change-row`}
+                    >
+                      <TableCell sx={{ width: isMobile ? '40%' : undefined }}>
+                        <Tooltip title={isEllipsisActive(document.getElementById(`${parameter.name}-${index}`)) ? parameter.name : ''}>
+                          <Typography
+                            className={isMobile ? undefined : 'is-ellipsis'}
+                            variant="body2"
+                            id={`${parameter.name}-${index}`}
+                            sx={{
+                              maxWidth: isMobile ? '100%' : PARAMETER_STRING_MAX_WIDTH
+                            }}
+                          >
+                            {t(`params|${parameter.name}`)}
+                          </Typography>
+                        </Tooltip>
+                      </TableCell>
+                      <TableCell align={isMobile ? 'right' : 'left'}>
+                        {isMobile
+                          ? <CustomChangeChip changeType={parameter.changeType} label={getChangeValue(parameter)} />
+                          : getChangeValue(parameter)
+                        }
+                      </TableCell>
+                      {!isMobile &&
+                        <>
+                          <TableCell align="right">
+                            <CustomChangeChip changeType={parameter.changeType} />
+                          </TableCell>
+                          <TableCell align="right">
+                            {formatDateWithMomentLongFormat(new Date(parameter.effectiveDate), 'llll', timezone)}
+                          </TableCell>
+                        </>
+                      }
+                    </TableRow>
+                  ))}
+                </React.Fragment>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Card>
+    </>
   )
 }
