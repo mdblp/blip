@@ -48,6 +48,8 @@ export const checkRangeSectionMobile = async (): Promise<void> => {
   checkFloatingLabel('hypoglycemia-field', getTranslation('range-hypoglycemia'))
   checkFloatingLabel('severe-hypoglycemia-field', getTranslation('range-severe-hypoglycemia'))
   expect(screen.getByTestId('range-config-save')).toBeVisible()
+  // Full width on mobile, like the save buttons of the other patient profile sections
+  expect(screen.getByTestId('range-config-save')).toHaveClass('MuiButton-fullWidth')
 }
 
 export const checkAlertsSectionMobile = async (): Promise<void> => {

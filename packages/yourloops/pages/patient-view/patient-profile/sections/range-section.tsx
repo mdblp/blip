@@ -522,6 +522,7 @@ export const RangeSection: FC<RangeSectionProps> = (props) => {
                 startIcon={<Save />}
                 disabled={saveButtonDisabled}
                 onClick={save}
+                fullWidth={isMobile}
                 sx={isMobile ? { borderRadius: 4 } : undefined}
                 data-testid="range-config-save"
               >

@@ -106,6 +106,15 @@ describe('Patient profile view for HCP', () => {
       testPatientProfileSectionsOverviewVisibleHCP()
     })
 
+    it('should show N/A in the overview for missing profile information, like the information section', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+      const informationCard = within(await screen.findByTestId('patient-profile-overview-section-information'))
+
+      // patient1 has no medical data, so no equipment date
+      expect(informationCard.getByText('Equipment date').closest('li')).toHaveTextContent(/^Equipment dateN\/A$/)
+      expect(informationCard.getByText('Weight').closest('li')).toHaveTextContent(/^Weight70 Kg$/)
+    })
+
     it('should render the information section in mobile version', async () => {
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
 

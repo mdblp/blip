@@ -29,31 +29,24 @@ export const PatientProfileSectionsOverviewCards: FC<PatientProfileSectionsOverv
   const { pathname } = useLocation()
   const urlPrefix = pathname.substring(0, pathname.lastIndexOf('/'))
 
-  const formattedDate =
-    formatDateWithMomentShortFormat(
-      patientInfo.equipmentDate,
-      t('short-date')
-    )
-
   const isNA = (formattedString: string): boolean => !formattedString || /n\/?a/i.test(formattedString)
+
+  // equipmentDate is already N/A when missing: formatting it would display "Invalid date"
+  const formattedDate = isNA(patientInfo.equipmentDate)
+    ? ''
+    : formatDateWithMomentShortFormat(patientInfo.equipmentDate, t('short-date'))
+
+  // Same placeholder as the information section, so a missing field reads the same in both places
+  const valueOrNA = (formattedString: string): string => isNA(formattedString) ? t('N/A') : formattedString
 
   const getTableProfileInformation = (): { value: string, label: string }[] => {
 
     return [
-      { label: t('age'), value: isNA(patientInfo.age) ? '' : patientInfo.age },
-      {
-        label: t(`params|${DblParameter.Weight}`),
-        value: isNA(formatNumberForLang(patientInfo.weight)) ? '' : formatNumberForLang(patientInfo.weight)
-      },
-      {
-        label: t(`params|${DblParameter.Height}`),
-        value: isNA(formatNumberForLang(patientInfo.height)) ? '' : formatNumberForLang(patientInfo.height)
-      },
-      { label: t('equipment-date'), value: isNA(formattedDate) ? '' : formattedDate },
-      {
-        label: t(`params|${DblParameter.InsulinType}`),
-        value: isNA(patientInfo.insulinType) ? '' : patientInfo.insulinType
-      }
+      { label: t('age'), value: valueOrNA(patientInfo.age) },
+      { label: t(`params|${DblParameter.Weight}`), value: valueOrNA(formatNumberForLang(patientInfo.weight)) },
+      { label: t(`params|${DblParameter.Height}`), value: valueOrNA(formatNumberForLang(patientInfo.height)) },
+      { label: t('equipment-date'), value: valueOrNA(formattedDate) },
+      { label: t(`params|${DblParameter.InsulinType}`), value: valueOrNA(patientInfo.insulinType) }
     ]
   }
 
