@@ -33,7 +33,7 @@ import { GenericListCard } from '../../../../../components/generic-list-card/gen
 import { cardStyle } from '../../../../../components/overview-cards/card-style'
 import { PatientDiabeticProfileChip } from '../../../../../components/chips/patient-diabetic-profile-chip'
 import { getUserName } from '../../../../../lib/auth/user.util'
-import { formatNumberForLang } from '../../../../../lib/language'
+import { formatNumberForLang, MISSING_NUMERIC_VALUE } from '../../../../../lib/language'
 import { type Patient } from '../../../../../lib/patient/models/patient.model'
 import { PatientProfileCardLine } from '../../box/patient-profile-card-line'
 import { getPatientDisplayInfo } from './patient-personal-information.util'
@@ -65,20 +65,20 @@ export const PatientInformationCard: FC<PatientInformationCardProps> = ({ patien
         value={<PatientDiabeticProfileChip patientDiabeticType={patient.diabeticProfile.type} />}
       />
       {dateOfBirthHidden
-        ? <PatientProfileCardLine dataTestId="age" label={t('age')} value={patientInfo.age} />
+        ? <PatientProfileCardLine dataTestId="age" label={t('age')} value={profile.birthdate ? patientInfo.age : MISSING_NUMERIC_VALUE} />
         : <PatientProfileCardLine dataTestId="date-of-birth" label={t('date-of-birth')} value={profile.birthdate ? formatBirthdate(profile.birthdate) : t('N/A')} />
       }
       <PatientProfileCardLine dataTestId="gender" label={t('gender')} value={patientInfo.gender} />
       <PatientProfileCardLine
         dataTestId="weight"
         label={t(`params|${DblParameter.Weight}`)}
-        value={profile.weight?.value ? formatNumberForLang(`${profile.weight.value}`) : t('N/A')}
+        value={profile.weight?.value ? formatNumberForLang(`${profile.weight.value}`) : MISSING_NUMERIC_VALUE}
         suffix={profile.weight?.value ? profile.weight.unit : undefined}
       />
       <PatientProfileCardLine
         dataTestId="height"
         label={t(`params|${DblParameter.Height}`)}
-        value={profile.height?.value ? formatNumberForLang(`${profile.height.value}`) : t('N/A')}
+        value={profile.height?.value ? formatNumberForLang(`${profile.height.value}`) : MISSING_NUMERIC_VALUE}
         suffix={profile.height?.value ? profile.height.unit : undefined}
       />
       <PatientProfileCardLine dataTestId="email" label={t('email')} value={profile.email || t('N/A')} />
@@ -86,7 +86,7 @@ export const PatientInformationCard: FC<PatientInformationCardProps> = ({ patien
       <PatientProfileCardLine
         dataTestId="hba1c"
         label={t('hba1c')}
-        value={hasA1c ? `${formatNumberForLang(`${a1c.value}`)}%` : t('N/A')}
+        value={hasA1c ? `${formatNumberForLang(`${a1c.value}`)}%` : MISSING_NUMERIC_VALUE}
         suffix={hasA1c ? `(${formatDate(a1c.date)})` : undefined}
       />
       <PatientProfileCardLine dataTestId="glycemia-units" label={t('glycemia-units')} value={patientInfo.dbUnits} />

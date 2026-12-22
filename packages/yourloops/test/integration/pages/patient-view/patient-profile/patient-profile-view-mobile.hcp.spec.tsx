@@ -33,7 +33,9 @@ import { mockUserApi } from '../../../mock/user.api.mock'
 import { mockPatientApiForHcp } from '../../../mock/patient.api.mock'
 import { mockDataAPI } from '../../../mock/data.api.mock'
 import { renderPage } from '../../../utils/render'
-import { patient1Id } from '../../../data/patient.api.data'
+import { patient1Id, patient1Info } from '../../../data/patient.api.data'
+import PatientApi from '../../../../../lib/patient/patient.api'
+import { UserInviteStatus } from '../../../../../lib/team/models/enums/user-invite-status.enum'
 import { AppUserRoute } from '../../../../../models/enums/routes.enum'
 import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -106,13 +108,29 @@ describe('Patient profile view for HCP', () => {
       testPatientProfileSectionsOverviewVisibleHCP()
     })
 
-    it('should show N/A in the overview for missing profile information, like the information section', async () => {
+    it('should show -- for a missing number and N/A for a missing text, in the overview and the information section', async () => {
+      const patientWithoutMeasures = {
+        ...patient1Info,
+        invitationStatus: UserInviteStatus.Accepted,
+        profile: { ...patient1Info.profile, birthdate: undefined, weight: undefined, height: undefined },
+        settings: { ...patient1Info.settings, a1c: undefined }
+      }
+      jest.spyOn(PatientApi, 'getPatientsForHcp').mockResolvedValue([patientWithoutMeasures])
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
       const informationCard = within(await screen.findByTestId('patient-profile-overview-section-information'))
 
+      expect(informationCard.getByText('Age').closest('li')).toHaveTextContent(/^Age--$/)
+      expect(informationCard.getByText('Weight').closest('li')).toHaveTextContent(/^Weight--$/)
+      expect(informationCard.getByText('Height').closest('li')).toHaveTextContent(/^Height--$/)
       // patient1 has no medical data, so no equipment date
       expect(informationCard.getByText('Equipment date').closest('li')).toHaveTextContent(/^Equipment dateN\/A$/)
-      expect(informationCard.getByText('Weight').closest('li')).toHaveTextContent(/^Weight70 Kg$/)
+
+      await userEvent.click(informationCard.getByText('View more'))
+      const informationSection = within(await screen.findByTestId('patient-information-card'))
+      expect(informationSection.getByTestId('weight-value')).toHaveTextContent(/^--$/)
+      expect(informationSection.getByTestId('height-value')).toHaveTextContent(/^--$/)
+      expect(informationSection.getByTestId('hba1c-value')).toHaveTextContent(/^--$/)
+      expect(informationSection.getByTestId('date-of-birth-value')).toHaveTextContent(/^N\/A$/)
     })
 
     it('should render the information section in mobile version', async () => {

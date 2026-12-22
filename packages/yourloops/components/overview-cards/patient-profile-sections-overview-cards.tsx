@@ -11,7 +11,7 @@ import { Patient } from '../../lib/patient/models/patient.model'
 import {
   getPatientDisplayInfo
 } from '../../pages/patient-view/patient-profile/sections/personal-information/patient-personal-information.util'
-import { formatNumberForLang } from '../../lib/language'
+import { formatNumberForLang, MISSING_NUMERIC_VALUE } from '../../lib/language'
 import Box from '@mui/material/Box'
 import { formatDateWithMomentShortFormat } from '../../lib/utils'
 import { useLocation } from 'react-router-dom'
@@ -36,15 +36,22 @@ export const PatientProfileSectionsOverviewCards: FC<PatientProfileSectionsOverv
     ? ''
     : formatDateWithMomentShortFormat(patientInfo.equipmentDate, t('short-date'))
 
-  // Same placeholder as the information section, so a missing field reads the same in both places
+  // Same placeholders as the information section: -- for a missing number, N/A for a missing text
   const valueOrNA = (formattedString: string): string => isNA(formattedString) ? t('N/A') : formattedString
+  const { birthdate, weight, height } = patient.profile
 
   const getTableProfileInformation = (): { value: string, label: string }[] => {
 
     return [
-      { label: t('age'), value: valueOrNA(patientInfo.age) },
-      { label: t(`params|${DblParameter.Weight}`), value: valueOrNA(formatNumberForLang(patientInfo.weight)) },
-      { label: t(`params|${DblParameter.Height}`), value: valueOrNA(formatNumberForLang(patientInfo.height)) },
+      { label: t('age'), value: birthdate ? patientInfo.age : MISSING_NUMERIC_VALUE },
+      {
+        label: t(`params|${DblParameter.Weight}`),
+        value: weight?.value ? formatNumberForLang(patientInfo.weight) : MISSING_NUMERIC_VALUE
+      },
+      {
+        label: t(`params|${DblParameter.Height}`),
+        value: height?.value ? formatNumberForLang(patientInfo.height) : MISSING_NUMERIC_VALUE
+      },
       { label: t('equipment-date'), value: valueOrNA(formattedDate) },
       { label: t(`params|${DblParameter.InsulinType}`), value: valueOrNA(patientInfo.insulinType) }
     ]

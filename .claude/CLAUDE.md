@@ -35,7 +35,13 @@ YourLoops is a medical application for diabetes management developed by Diabeloo
 - Use `medical-domain` package for units and medical calculations
 - Always use `Unit.InsulinUnit` for insulin measurements
 - Round insulin values using `roundToOneDecimal()` utility
-- Handle weight parameters with proper fallbacks (`'--'` if no weight)
+
+### Missing values
+- A missing numeric value (weight, height, age, HbA1c, durations, counts, stats) is displayed as `--`: use `MISSING_NUMERIC_VALUE` from `lib/language.ts`. Never `N/A` or `-`
+- A missing text value (name, email, profession, insulin type, free comments) is displayed as `t('N/A')`. Never `--` or `-`
+- A missing date (birth date, equipment date, invitation date, consent date) is displayed as `t('N/A')`, like text. Never format a missing date: it displays "Invalid date"
+- Choose the placeholder by the field's type, not by the screen: a field reads the same on desktop, on mobile and in overview cards
+- Drop the unit or suffix when the value is missing: `--`, not `-- kg`
 
 ### Internationalization
 - Use `i18next` for all user-facing text

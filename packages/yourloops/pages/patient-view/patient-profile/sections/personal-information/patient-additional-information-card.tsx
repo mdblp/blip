@@ -34,6 +34,7 @@ import { useTranslation } from 'react-i18next'
 import { GenericListCard } from '../../../../../components/generic-list-card/generic-list-card'
 import { cardStyle } from '../../../../../components/overview-cards/card-style'
 import { type Patient } from '../../../../../lib/patient/models/patient.model'
+import { MISSING_NUMERIC_VALUE } from '../../../../../lib/language'
 import { PatientProfileCardLine } from '../../box/patient-profile-card-line'
 
 interface PatientAdditionalInformationCardProps {
@@ -68,7 +69,7 @@ export const PatientAdditionalInformationCard: FC<PatientAdditionalInformationCa
       <PatientProfileCardLine
         dataTestId="physical-activity-duration"
         label={ isMobile ? t('duration-per-week-mobile') : t('duration-per-week')}
-        value={hours !== null && hours !== undefined ? `${hours}` : t('N/A')}
+        value={hours !== null && hours !== undefined ? `${hours}` : MISSING_NUMERIC_VALUE}
         suffix={hours !== null && hours !== undefined ? t('hours') : undefined}
       />
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>

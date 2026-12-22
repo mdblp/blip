@@ -118,9 +118,11 @@ const getLangName = (languageCode: LanguageCode): string => {
   return _.get(locales, `resources.${languageCode}.name`, 'en')
 }
 
+/** How a missing numeric value is displayed. A missing text value is displayed as t('N/A') */
+export const MISSING_NUMERIC_VALUE = '--'
+
 const formatNumberForLang = (decimal: number | string, minimumFractionDigit?: number): string => {
-  /* Some missing values are represented as --, so we keep it */
-  if (decimal === '--') {
+  if (decimal === MISSING_NUMERIC_VALUE) {
     return decimal
   }
   const lang= getCurrentLang()
