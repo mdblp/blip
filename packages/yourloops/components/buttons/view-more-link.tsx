@@ -66,7 +66,7 @@ export const useScrollAfterNavigation = (): void => {
   const shouldScrollToTop = state?.[SCROLL_TO_TOP_STATE_KEY] === true
 
   useLayoutEffect(() => {
-    if (false && navigationType === NavigationType.Pop && typeof savedScrollY === 'number') {
+    if (navigationType === NavigationType.Pop && typeof savedScrollY === 'number') {
       window.scrollTo(0, savedScrollY)
     } else if (shouldScrollToTop) {
       window.scrollTo(0, 0)
