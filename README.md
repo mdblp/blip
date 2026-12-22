@@ -54,6 +54,7 @@ For detailed documentation, see the [Developer Guide](docs/StartHere.md):
 - [Build and Deployment](#build-and-deployment)
 - [Configuration](#configuration)
 - [Run a Production Server Locally](#run-a-production-server-locally)
+- [Running the App Locally on an Android Device](#running-the-app-locally-on-an-android-device)
 - [Debugging](#debugging)
 - [Linting](#linting)
 - [Running the Tests](#running-the-tests)
@@ -138,6 +139,40 @@ You can specify the HTTP port using the `PORT` env var:
 ```bash
 $ PORT=3001 npm run server
 ```
+
+## Running the app locally on an Android device
+
+The `local-android-port-forward.sh` script opens the local stack in Chrome on an Android phone plugged in over USB, to test the mobile views on a real touch screen.
+It forwards the ports of the API (3000), the dev server (3001) and the mock Auth0 (3043) from the phone to the computer, and starts Chrome on the phone with options that resolve `api-public` and `mockauth0` to the computer and accept the mock Auth0 certificate.
+
+### Prerequisites (once)
+
+- `adb` is installed on the computer (Android SDK Platform Tools)
+- On the phone, the developer options and the USB debugging are enabled
+- In Chrome on the phone, open `chrome://flags`, enable "Enable command line on non-rooted devices", then relaunch Chrome
+
+### Each time the phone is plugged in
+
+The port forwarding is lost when the phone is unplugged.
+
+1. Start the local stack and the dev server (`npm run start-dev`)
+2. Plug the phone in and accept the USB debugging prompt
+3. Forward the ports and restart Chrome on the phone:
+```bash
+$ ./local-android-port-forward.sh up
+```
+4. On the phone, open http://localhost:3001
+5. To get the DevTools, open `chrome://inspect/#devices` in Chrome on the computer
+
+Other commands:
+```bash
+# Show the forwarded ports and the Chrome options
+$ ./local-android-port-forward.sh status
+# Remove the port forwarding and the Chrome options
+$ ./local-android-port-forward.sh down
+```
+
+After `down`, the "Enable command line on non-rooted devices" flag can be set back to Default.
 
 ## Debugging
 
