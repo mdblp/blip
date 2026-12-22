@@ -27,11 +27,11 @@
 
 import React, { type FunctionComponent } from 'react'
 import styles from './loop-mode-stat.css'
-import { useTranslation } from 'react-i18next'
 import { SimpleValue } from '../common/simple-value'
 import { Unit } from 'medical-domain'
 import Box from '@mui/material/Box'
 import { formatNumberForLang } from '../stats.util'
+import { EMPTY_DATA_PLACEHOLDER } from '../../../models/stats.model'
 
 interface LoopModePercentageDetailProps {
   percentageValue: number
@@ -41,7 +41,6 @@ interface LoopModePercentageDetailProps {
 
 export const LoopModePercentageDetail: FunctionComponent<LoopModePercentageDetailProps> = (props) => {
   const { percentageValue, duration, valueClassName } = props
-  const { t } = useTranslation('main')
   const isPercentageValid = !Number.isNaN(percentageValue)
 
   return (
@@ -56,7 +55,7 @@ export const LoopModePercentageDetail: FunctionComponent<LoopModePercentageDetai
           <SimpleValue value={formatNumberForLang(percentageValue)} suffix={Unit.Percent} valueClassName={valueClassName} />
           <Box className={styles.duration}>{duration}</Box>
         </>
-        : <SimpleValue value={t('N/A')} suffix={''} valueClassName={valueClassName} />
+        : <SimpleValue value={EMPTY_DATA_PLACEHOLDER} suffix={''} valueClassName={valueClassName} />
       }
     </Box>
   )

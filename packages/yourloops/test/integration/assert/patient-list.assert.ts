@@ -462,7 +462,7 @@ export const checkPatientListHideShowColumns = async () => {
 
   await checkTooltipsColumnHeader(dataGridCurrentRows)
 
-  expect(dataGridCurrentRows).toHaveTextContent(`PatientProfileAgeDate of birthGenderSystemLead cliniciansMonitoring alertsMessagesTIRGMIBelow rangeCVLast data updateActionsFlag patient patient1@diabeloop.frGroby Patient1Type 1${PATIENT_AGE}Jan 1, 1980FemaleDBLG2YBNo new messages from the patient0%N/A0%N/AN/AFlag patient z-no-data@patient.frPatient Z - No DataType 1${PATIENT_AGE}Jan 1, 1980FemaleDBLG1N/ANo new messages from the patient0%N/A0%N/AN/AFlag patient patient-mmol@diabeloop.frPerotto PatientMmolType 1${PATIENT_AGE}Jan 1, 1980MaleDBLG1N/ANo new messages from the patient0%N/A0%N/AN/AFlag patient patient2@diabeloop.frRouis Patient2Type 1${PATIENT_AGE}Jan 1, 1980FemaleDBLG1TCNo new messages from the patient0%N/A0%N/AN/AFlag patient patient3@diabeloop.frSrairi Patient3Type 1${PATIENT_AGE}Jan 1, 1980MaleDBLG1YRTCHRCNCFNo new messages from the patient0%N/A0%N/AN/A`)
+  expect(dataGridCurrentRows).toHaveTextContent(`PatientProfileAgeDate of birthGenderSystemLead cliniciansMonitoring alertsMessagesTIRGMIBelow rangeCVLast data updateActionsFlag patient patient1@diabeloop.frGroby Patient1Type 1${PATIENT_AGE}Jan 1, 1980FemaleDBLG2YBNo new messages from the patient0%--0%--N/AFlag patient z-no-data@patient.frPatient Z - No DataType 1${PATIENT_AGE}Jan 1, 1980FemaleDBLG1N/ANo new messages from the patient0%--0%--N/AFlag patient patient-mmol@diabeloop.frPerotto PatientMmolType 1${PATIENT_AGE}Jan 1, 1980MaleDBLG1N/ANo new messages from the patient0%--0%--N/AFlag patient patient2@diabeloop.frRouis Patient2Type 1${PATIENT_AGE}Jan 1, 1980FemaleDBLG1TCNo new messages from the patient0%--0%--N/AFlag patient patient3@diabeloop.frSrairi Patient3Type 1${PATIENT_AGE}Jan 1, 1980MaleDBLG1YRTCHRCNCFNo new messages from the patient0%--0%--N/A`)
 
   await userEvent.click(columnSettingsButton)
   const columnSettingsPopoverForReset = screen.getByRole('presentation')
@@ -644,7 +644,7 @@ export const checkPatientListTooltipsNoData = async (): Promise<void> => {
   await userEvent.hover(noDataPatientTimeSpentOutOfRangeIcon)
   const timeSpentOutOfRangeTooltip = await screen.findByRole('tooltip')
   expect(timeSpentOutOfRangeTooltip).toBeVisible()
-  expect(timeSpentOutOfRangeTooltip).toHaveTextContent('Out of the range: N/A')
+  expect(timeSpentOutOfRangeTooltip).toHaveTextContent('Out of the range: --')
   expect(timeSpentOutOfRangeTooltip).toHaveTextContent('Alert triggered when more than 5% of time over the period considered are off target (50-140 mg/dL).')
   expect(timeSpentOutOfRangeTooltip).toHaveTextContent('This value can be modified either in the care team settings or patient by patient.')
   await userEvent.unhover(noDataPatientTimeSpentOutOfRangeIcon)
@@ -657,7 +657,7 @@ export const checkPatientListTooltipsNoData = async (): Promise<void> => {
   await userEvent.hover(noDataPatientHypoglycemiaIcon)
   const hypoglycemiaTooltip = await screen.findByRole('tooltip')
   expect(hypoglycemiaTooltip).toBeVisible()
-  expect(hypoglycemiaTooltip).toHaveTextContent('Hypoglycemia: N/A')
+  expect(hypoglycemiaTooltip).toHaveTextContent('Hypoglycemia: --')
   expect(hypoglycemiaTooltip).toHaveTextContent('Alert triggered when 10% of time below 40 mg/dL threshold over the period considered.')
   expect(hypoglycemiaTooltip).toHaveTextContent('This value can be modified either in the care team settings or patient by patient.')
   await userEvent.unhover(noDataPatientHypoglycemiaIcon)
@@ -670,7 +670,7 @@ export const checkPatientListTooltipsNoData = async (): Promise<void> => {
   await userEvent.hover(noDataPatientHyperglycemiaIcon)
   const hyperglycemiaTooltip = await screen.findByRole('tooltip')
   expect(hyperglycemiaTooltip).toBeVisible()
-  expect(hyperglycemiaTooltip).toHaveTextContent('Hyperglycemia: N/A')
+  expect(hyperglycemiaTooltip).toHaveTextContent('Hyperglycemia: --')
   expect(hyperglycemiaTooltip).toHaveTextContent('Alert triggered when 25% of time above 250 mg/dL threshold over the period considered.')
   expect(hyperglycemiaTooltip).toHaveTextContent('This value can be modified either in the care team settings or patient by patient.')
   await userEvent.unhover(noDataPatientHyperglycemiaIcon)

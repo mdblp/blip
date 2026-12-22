@@ -395,7 +395,7 @@ describe('Patient utils', () => {
       expect(PatientUtils.getGenderLabel(Gender.Indeterminate)).toEqual('gender-i')
       expect(PatientUtils.getGenderLabel(Gender.Female)).toEqual('gender-f')
       expect(PatientUtils.getGenderLabel(Gender.Male)).toEqual('gender-m')
-      expect(PatientUtils.getGenderLabel(Gender.NotDefined)).toEqual('-')
+      expect(PatientUtils.getGenderLabel(Gender.NotDefined)).toEqual('N/A')
     })
   })
 
@@ -408,9 +408,9 @@ describe('Patient utils', () => {
       expect(PatientUtils.formatPercentageValue(0)).toEqual('0%')
     })
 
-    it('should return N/A if the value is not defined', () => {
-      expect(PatientUtils.formatPercentageValue(undefined)).toEqual('N/A')
-      expect(PatientUtils.formatPercentageValue(null)).toEqual('N/A')
+    it('should return -- if the value is not defined', () => {
+      expect(PatientUtils.formatPercentageValue(undefined)).toEqual('--')
+      expect(PatientUtils.formatPercentageValue(null)).toEqual('--')
     })
   })
 

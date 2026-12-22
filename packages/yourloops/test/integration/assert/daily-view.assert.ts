@@ -831,7 +831,7 @@ export const checkDailyViewMobileStats = async (router: Router) => {
     'time-in-tight-range-chart': 'Time In Tight Range0m0%70-140mg/dL',
     'total-carbs-stat': 'Total of declared carbs--Meal carbs--Rescue carbs--',
     'container-insulin-stats': 'Total Delivered Insulin--Meal bolus-- %0UBasal & correction bolus-- %0U',
-    'loop-mode-stat': 'Time In Loop ModeONOFFN/AN/A',
+    'loop-mode-stat': 'Time In Loop ModeONOFF----',
     'average-glucose-stat': 'Avg. Glucose (CGM)mg/dL189',
     'cbg-standard-deviation-stat': 'Standard Deviationmg/dL--',
     'coefficient-of-variation-stat': 'CV (CGM)--'

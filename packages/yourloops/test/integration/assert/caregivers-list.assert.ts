@@ -75,6 +75,10 @@ export const checkAddCaregiverSuccess = async (newCaregiverEmail: string) => {
   const inviteSuccessfulSnackbar = screen.getByTestId('alert-snackbar')
   expect(inviteSuccessfulSnackbar).toHaveTextContent('Invite sent!')
   await userEvent.click(within(inviteSuccessfulSnackbar).getByTitle('Close'))
+
+  // A pending caregiver has no name yet: N/A, as for any missing text
+  const pendingCaregiverRow = await screen.findByTestId(`patient-caregivers-table-row-${newCaregiverEmail}`)
+  expect(pendingCaregiverRow).toHaveTextContent(`N/AN/A${newCaregiverEmail}`)
 }
 
 export const checkAddCaregiverCancel = async () => {
