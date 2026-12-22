@@ -38,8 +38,14 @@ interface PatientProfileCardLineProps {
 export const PatientProfileCardLine: FC<PatientProfileCardLineProps> = ({ label, value, suffix, dataTestId }) => {
   return (
     <>
-      <Typography variant="body2" sx={{ flexShrink: 0 }}>{label}</Typography>
-      <Typography variant="body2" component="div" sx={{ textAlign: 'right', wordBreak: 'break-word' }} data-testid={`${dataTestId}-value`}>
+      {/* The label wraps on narrow screens, the value keeps at least 40% of the row */}
+      <Typography variant="body2" sx={{ minWidth: 0, paddingRight: 2 }}>{label}</Typography>
+      <Typography
+        variant="body2"
+        component="div"
+        sx={{ minWidth: '40%', textAlign: 'right', wordBreak: 'break-word' }}
+        data-testid={`${dataTestId}-value`}
+      >
         <span className="bold">{value}</span>
         {suffix && ` ${suffix}`}
       </Typography>

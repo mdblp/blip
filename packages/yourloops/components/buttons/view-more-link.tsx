@@ -25,9 +25,9 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import React, { FC } from 'react'
+import React, { FC, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Link } from '@mui/material'
 import { AppUserRoute } from '../../models/enums/routes.enum'
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight'
@@ -49,18 +49,41 @@ export const linkStyle = makeStyles()(() => {
   }
 })
 
+const SCROLL_TO_TOP_STATE_KEY = 'scrollToTop'
+
+/**
+ * Opens a section reached through a ViewMoreLink at its top: the window keeps the overview's scroll position otherwise.
+ * It runs as a layout effect, after the section is in the DOM and before the browser paints, so the overview never
+ * visibly jumps to the top first.
+ */
+export const useScrollToTopAfterViewMore = (): void => {
+  const location = useLocation()
+  const shouldScrollToTop = (location.state as Record<string, unknown> | null)?.[SCROLL_TO_TOP_STATE_KEY] === true
+
+  useLayoutEffect(() => {
+    if (shouldScrollToTop) {
+      window.scrollTo(0, 0)
+    }
+  }, [location.key, shouldScrollToTop])
+}
+
 export const ViewMoreLink: FC<ViewMoreLinkProps> = (props) => {
   const { dataTestId, targetRoute } = props
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { classes } = linkStyle()
 
+  // The scroll itself happens once the section is rendered, see useScrollToTopAfterViewMore
+  const onClick = (): void => {
+    navigate(targetRoute, { state: { [SCROLL_TO_TOP_STATE_KEY]: true } })
+  }
+
   return (
 
     <Link
       className={classes.links}
       component="button"
-      onClick={() => navigate(targetRoute)}
+      onClick={onClick}
       underline="none"
       data-testid={dataTestId}
     >

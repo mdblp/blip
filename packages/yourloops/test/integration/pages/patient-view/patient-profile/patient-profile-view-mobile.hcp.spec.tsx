@@ -35,7 +35,8 @@ import { mockDataAPI } from '../../../mock/data.api.mock'
 import { renderPage } from '../../../utils/render'
 import { patient1Id } from '../../../data/patient.api.data'
 import { AppUserRoute } from '../../../../../models/enums/routes.enum'
-import { act, screen } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { mockDblCommunicationApi } from '../../../mock/dbl-communication.api'
 import { mockLeadCliniciansApi } from '../../../mock/clinicians.api.mock'
 import { mockErrorApi } from '../../../mock/error.api.mock'
@@ -146,6 +147,23 @@ describe('Patient profile view for HCP', () => {
       await testClickViewMoreLeadClinicians()
       await testClickViewMoreRange()
       await testClickViewMoreAlerts()
+    })
+
+    it('should open a section at the top of the page when the overview is scrolled', async () => {
+      // Scrolling before the section is rendered would make the overview visibly jump to the top first
+      const sectionShownAtScroll: boolean[] = []
+      const scrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => {
+        sectionShownAtScroll.push(screen.queryByText('Monitoring alerts') !== null)
+      })
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      const alertsCard = within(await screen.findByTestId('patient-profile-overview-section-alerts'))
+      await userEvent.click(alertsCard.getByText('View more'))
+
+      expect(await screen.findByText('Monitoring alerts')).toBeInTheDocument()
+      expect(scrollToSpy).toHaveBeenCalledWith(0, 0)
+      expect(sectionShownAtScroll).toEqual([true])
+      scrollToSpy.mockRestore()
     })
 
   })

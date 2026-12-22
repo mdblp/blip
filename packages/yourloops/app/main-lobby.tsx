@@ -55,6 +55,7 @@ import { AppRoute } from '../models/enums/routes.enum'
 import { ConsentPage } from '../pages/consent/consent-page'
 import Box from '@mui/material/Box'
 import { VerifyEmailResultPage } from '../pages/verify-email/verify-email-result-page'
+import { useScrollToTopAfterViewMore } from '../components/buttons/view-more-link'
 import { SignupInformationPage } from '../pages/signup-information/signup-information-page'
 import { DblCommunicationPage } from '../pages/dbl-communication/dbl-communication'
 import { useQueryParams } from '../lib/custom-hooks/query-params.hook'
@@ -172,6 +173,7 @@ export const MainLobby: FC = () => {
   }
 
   useIdleTimer({ timeout: ConfigService.getIdleTimeout(), onIdle })
+  useScrollToTopAfterViewMore()
 
   if ((!isCurrentRoutePublic || !isCurrentRouteAlwaysAccessible) && isLoading) {
     return <React.Fragment />
