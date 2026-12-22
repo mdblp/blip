@@ -170,3 +170,14 @@ export const checkSwitchToDailyTabOpensAtTopMobile = async () => {
   expect(devicesPageShownAtScroll).toEqual([false])
   scrollToSpy.mockRestore()
 }
+
+export const checkBackToOverviewRestoresScrollMobile = async () => {
+  const scrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
+  Object.defineProperty(window, 'scrollY', { value: 300, configurable: true })
+  await userEvent.click(within(screen.getByTestId('device-view-overview-card-basal-safety')).getByText('View more'))
+  await screen.findByTestId('safety-basal-profile-section')
+  Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
+  await backToOverviewMobile()
+  expect(scrollToSpy).toHaveBeenLastCalledWith(0, 300)
+  scrollToSpy.mockRestore()
+}

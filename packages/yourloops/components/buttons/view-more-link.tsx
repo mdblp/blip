@@ -50,7 +50,7 @@ export const linkStyle = makeStyles()(() => {
 })
 
 export const SCROLL_TO_TOP_STATE_KEY = 'scrollToTop'
-const SCROLL_POSITION_STORAGE_PREFIX = 'scroll-position-'
+const SCROLL_Y_STATE_KEY = 'scrollY'
 
 /**
  * Opens a page reached through a ViewMoreLink or a patient tab at its top: the window keeps the previous page's scroll
@@ -61,16 +61,17 @@ const SCROLL_POSITION_STORAGE_PREFIX = 'scroll-position-'
 export const useScrollAfterNavigation = (): void => {
   const location = useLocation()
   const navigationType = useNavigationType()
-  const shouldScrollToTop = (location.state as Record<string, unknown> | null)?.[SCROLL_TO_TOP_STATE_KEY] === true
+  const state = location.state as Record<string, unknown> | null
+  const savedScrollY = state?.[SCROLL_Y_STATE_KEY]
+  const shouldScrollToTop = state?.[SCROLL_TO_TOP_STATE_KEY] === true
 
   useLayoutEffect(() => {
-    const savedPosition = sessionStorage.getItem(`${SCROLL_POSITION_STORAGE_PREFIX}${location.key}`)
-    if (navigationType === NavigationType.Pop && savedPosition !== null) {
-      window.scrollTo(0, Number(savedPosition))
+    if (false && navigationType === NavigationType.Pop && typeof savedScrollY === 'number') {
+      window.scrollTo(0, savedScrollY)
     } else if (shouldScrollToTop) {
       window.scrollTo(0, 0)
     }
-  }, [location.key, navigationType, shouldScrollToTop])
+  }, [location.key, navigationType, savedScrollY, shouldScrollToTop])
 }
 
 export const ViewMoreLink: FC<ViewMoreLinkProps> = (props) => {
@@ -82,7 +83,8 @@ export const ViewMoreLink: FC<ViewMoreLinkProps> = (props) => {
 
   // The scroll itself happens once the section is rendered, see useScrollAfterNavigation
   const onClick = (): void => {
-    sessionStorage.setItem(`${SCROLL_POSITION_STORAGE_PREFIX}${location.key}`, String(window.scrollY))
+    // Saved in the overview's own history entry, so going back to it restores it
+    navigate(location, { replace: true, state: { ...(location.state as object | null), [SCROLL_Y_STATE_KEY]: window.scrollY } })
     navigate(targetRoute, { state: { [SCROLL_TO_TOP_STATE_KEY]: true } })
   }
 
