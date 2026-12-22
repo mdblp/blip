@@ -69,13 +69,15 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
 
   sortDeviceChangeHistory(history)
 
+  const mobileCellSx = isMobile ? { borderBottom: 'none', py: 1 } : undefined
+
   return (
     <Card variant="outlined" data-testid="device-history-table">
       <TableContainer>
-        <Table>
+        <Table sx={{ tableLayout: isMobile ? 'fixed' : undefined }}>
           <TableHead>
             <TableRow>
-              <TableCell>{t('device-history-title')}</TableCell>
+              <TableCell sx={{ width: isMobile ? '40%' : undefined }}>{t('device-history-title')}</TableCell>
               <TableCell align={isMobile ? 'right' : 'left'}>{t('Value')}</TableCell>
               {!isMobile && <TableCell align="right">{t('date')}</TableCell>}
             </TableRow>
@@ -84,7 +86,7 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
             {history?.map((devicesChange, historyCurrentIndex) => (
               <React.Fragment key={`${devicesChange.changeDate}-${historyCurrentIndex}`}>
                 <TableRow sx={{ backgroundColor: 'var(--primary-color-background)' }} className="change-date-row">
-                  <TableCell colSpan={5}>
+                  <TableCell colSpan={isMobile ? 2 : 3} sx={{ py: isMobile ? 1 : undefined }}>
                     <Box
                       sx={{
                         display: "flex",
@@ -118,7 +120,7 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
                     data-testid={`devices-group-${devicesChange.changeDate.substring(0, 10)}-${historyCurrentIndex}-rows-${index}`}
                     className={`${classes.parameterRow} parameter-change-row`}
                   >
-                    <TableCell>
+                    <TableCell sx={mobileCellSx}>
                       <Tooltip title={isEllipsisActive(document.getElementById(`${device.name}-${index}`)) ? device.name : ''}>
                         <Typography
                           className={isMobile ? undefined : 'is-ellipsis'}
@@ -132,8 +134,8 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
                         </Typography>
                       </Tooltip>
                     </TableCell>
-                    <TableCell align={isMobile ? 'right' : 'left'}>
-                      <ChangeValue previousValue={device.previousValue} currentValue={device.value} withFormatting={false} />
+                    <TableCell align={isMobile ? 'right' : 'left'} sx={mobileCellSx}>
+                      <ChangeValue previousValue={device.previousValue} currentValue={device.value} withFormatting={false} isMobileLayout={isMobile} />
                     </TableCell>
                     {!isMobile &&
                       <TableCell align="right">

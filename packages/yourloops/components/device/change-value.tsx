@@ -35,10 +35,11 @@ interface ChangeValueProps {
   previousValue?: string
   currentValue: string
   withFormatting: boolean
+  isMobileLayout?: boolean
 }
 
 export const ChangeValue: FC<ChangeValueProps> = (props) => {
-  const { previousValue, currentValue, withFormatting } = props
+  const { previousValue, currentValue, withFormatting, isMobileLayout } = props
   const theme = useTheme()
 
   return (
@@ -47,7 +48,13 @@ export const ChangeValue: FC<ChangeValueProps> = (props) => {
         display: "flex",
         alignItems: "center",
         flexWrap: "wrap",
-        whiteSpace: "nowrap"
+        whiteSpace: "nowrap",
+        ...(isMobileLayout && {
+          whiteSpace: "normal",
+          justifyContent: "flex-end",
+          overflowWrap: "break-word",
+          "& > span": { minWidth: 0 }
+        })
       }}>
       {previousValue &&
         <>

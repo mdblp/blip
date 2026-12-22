@@ -35,7 +35,6 @@ import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface DeviceSectionContainerProps {
   title: string
-  mobileTitle: string
   subheader?: string
   action?: ReactNode
   testId: string
@@ -43,14 +42,14 @@ interface DeviceSectionContainerProps {
 }
 
 export const DeviceSectionContainer: FC<DeviceSectionContainerProps> = (props) => {
-  const { title, mobileTitle, subheader, action, testId, children } = props
+  const { title, subheader, action, testId, children } = props
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   if (isMobile) {
     return (
       <Box sx={{ padding: theme.spacing(2), boxSizing: 'border-box', minWidth: 0, width: '100%', maxWidth: '100vw' }} data-testid={testId}>
-        <CardHeader title={mobileTitle} subheader={subheader} sx={{ p: 0 }} />
+        <CardHeader title={title} subheader={subheader} sx={{ p: 0 }} />
         <Box sx={{ marginTop: theme.spacing(2) }}>{children}</Box>
       </Box>
     )

@@ -99,8 +99,13 @@ export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
             <TableHead className={classes.header}>
               <TableRow>
                 <TableCell>{t('Parameter')}</TableCell>
-                <TableCell align="right">{t('Value')}</TableCell>
-                <TableCell align="right">{t('Unit')}</TableCell>
+                {isMobile
+                  ? <TableCell align="right">{t('value-and-unit')}</TableCell>
+                  : <>
+                    <TableCell align="right">{t('Value')}</TableCell>
+                    <TableCell align="right">{t('Unit')}</TableCell>
+                  </>
+                }
                 {isHcp &&
                   <TableCell></TableCell>
                 }
@@ -128,8 +133,13 @@ export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
                       </Typography>
                     </Tooltip>
                   </TableCell>
-                  <TableCell align="right">{formatNumberForLang(formatParameterValue(parameter.value, parameter.unit))}</TableCell>
-                  <TableCell align="right">{parameter.unit}</TableCell>
+                  {isMobile
+                    ? <TableCell align="right">{`${formatNumberForLang(formatParameterValue(parameter.value, parameter.unit))} ${parameter.unit}`}</TableCell>
+                    : <>
+                      <TableCell align="right">{formatNumberForLang(formatParameterValue(parameter.value, parameter.unit))}</TableCell>
+                      <TableCell align="right">{parameter.unit}</TableCell>
+                    </>
+                  }
                   {isHcp &&
                     <TableCell align="center" padding="none">
                       {hasMemo(parameter.name) &&

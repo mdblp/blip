@@ -37,7 +37,9 @@ import {
   checkCurrentParametersSectionMobile,
   checkSafetyBasalSectionMobile,
   checkParametersHistorySectionMobile,
-  checkDevicesHistorySectionMobile
+  checkDevicesHistorySectionMobile,
+  checkDevicesHistorySectionOpensAtTopMobile,
+  checkSwitchToDailyTabOpensAtTopMobile
 } from '../assert/device-view-sections-overview.assert'
 
 export const testDeviceSectionsOverviewVisibleMobile = async () => {
@@ -69,4 +71,6 @@ export const testDeviceSectionsContentMobile = async () => {
   await checkSafetyBasalSectionMobile()
   await checkParametersHistorySectionMobile()
   await checkDevicesHistorySectionMobile()
+  await checkDevicesHistorySectionOpensAtTopMobile()
+  await checkSwitchToDailyTabOpensAtTopMobile()
 }

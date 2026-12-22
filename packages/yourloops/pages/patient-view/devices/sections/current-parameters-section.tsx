@@ -76,9 +76,8 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
   return (
     <DeviceSectionContainer
       title={t('devices-and-current-parameters')}
-      mobileTitle={t('current-parameters')}
       subheader={`${t('last-upload:')} ${lastUploadDate}`}
-      action={isMobile ? undefined : (
+      action={
         <Box sx={{ marginTop: theme.spacing(3), display: 'flex', flexDirection: 'column',
           gap: theme.spacing(2), mx: theme.spacing(1) }}>
           {ifuDocumentName &&
@@ -103,15 +102,18 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
             </Button>
           </Tooltip>
         </Box>
-      )}
+      }
       testId="current-parameters-section"
     >
       <Grid
         container
-          spacing={isMobile ? 0 : 4}
+        spacing={isMobile ? 0 : 4}
         rowSpacing={isMobile ? 2 : 4}
       >
-        <Grid size={{ xs: 12, sm: 6 }} sx={{ minWidth: 0 }}>
+        <Grid
+          size={{ xs: 12, sm: 6 }}
+          sx={{ minWidth: 0, ...(isMobile && { display: 'flex', flexDirection: 'column', gap: 2 }) }}
+        >
           {device.name == DeviceSystem.Dblg1
             && <DeviceInfoTable device={device} />
           }

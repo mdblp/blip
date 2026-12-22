@@ -43,12 +43,12 @@ export const ParametersChangeHistorySection: FC<ParametersChangeHistorySectionPr
   const timezone = pumpSettings.timezone
 
   return (
-    <DeviceSectionContainer title={t('change-history')} mobileTitle={t('settings-change-history-short')} testId="change-history-section">
-        <ParametersChangeHistory
-          goToDailySpecificDate={goToDailySpecificDate}
-          history={history}
-          timezone={timezone}
-        />
+    <DeviceSectionContainer title={t('change-history')} testId="change-history-section">
+      <ParametersChangeHistory
+        goToDailySpecificDate={goToDailySpecificDate}
+        history={history}
+        timezone={timezone}
+      />
     </DeviceSectionContainer>
   )
 }

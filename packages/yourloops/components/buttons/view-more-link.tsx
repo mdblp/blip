@@ -27,7 +27,7 @@
 
 import React, { FC, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { NavigationType, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { Link } from '@mui/material'
 import { AppUserRoute } from '../../models/enums/routes.enum'
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight'
@@ -49,32 +49,40 @@ export const linkStyle = makeStyles()(() => {
   }
 })
 
-const SCROLL_TO_TOP_STATE_KEY = 'scrollToTop'
+export const SCROLL_TO_TOP_STATE_KEY = 'scrollToTop'
+const SCROLL_POSITION_STORAGE_PREFIX = 'scroll-position-'
 
 /**
- * Opens a section reached through a ViewMoreLink at its top: the window keeps the overview's scroll position otherwise.
- * It runs as a layout effect, after the section is in the DOM and before the browser paints, so the overview never
- * visibly jumps to the top first.
+ * Opens a page reached through a ViewMoreLink or a patient tab at its top: the window keeps the previous page's scroll
+ * position otherwise. Going back to a page left through a ViewMoreLink restores its scroll position instead.
+ * It runs as a layout effect, after the page is in the DOM and before the browser paints, so the previous page never
+ * visibly jumps first.
  */
-export const useScrollToTopAfterViewMore = (): void => {
+export const useScrollAfterNavigation = (): void => {
   const location = useLocation()
+  const navigationType = useNavigationType()
   const shouldScrollToTop = (location.state as Record<string, unknown> | null)?.[SCROLL_TO_TOP_STATE_KEY] === true
 
   useLayoutEffect(() => {
-    if (shouldScrollToTop) {
+    const savedPosition = sessionStorage.getItem(`${SCROLL_POSITION_STORAGE_PREFIX}${location.key}`)
+    if (navigationType === NavigationType.Pop && savedPosition !== null) {
+      window.scrollTo(0, Number(savedPosition))
+    } else if (shouldScrollToTop) {
       window.scrollTo(0, 0)
     }
-  }, [location.key, shouldScrollToTop])
+  }, [location.key, navigationType, shouldScrollToTop])
 }
 
 export const ViewMoreLink: FC<ViewMoreLinkProps> = (props) => {
   const { dataTestId, targetRoute } = props
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
   const { classes } = linkStyle()
 
-  // The scroll itself happens once the section is rendered, see useScrollToTopAfterViewMore
+  // The scroll itself happens once the section is rendered, see useScrollAfterNavigation
   const onClick = (): void => {
+    sessionStorage.setItem(`${SCROLL_POSITION_STORAGE_PREFIX}${location.key}`, String(window.scrollY))
     navigate(targetRoute, { state: { [SCROLL_TO_TOP_STATE_KEY]: true } })
   }
 

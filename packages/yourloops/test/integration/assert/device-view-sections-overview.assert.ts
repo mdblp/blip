@@ -25,7 +25,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event/dist/cjs/index.js'
 
 export const checkDeviceSectionsOverviewVisible = (): void => {
@@ -65,7 +65,7 @@ export const checkDeviceSectionCardForDevicesHistory = async () => {
 export const checkClickViewMoreCurrentSettings = async () => {
   const viewMoreCurrentSettings = within(screen.getByTestId('device-view-overview-card-current-settings'))
   await userEvent.click(viewMoreCurrentSettings.getByText('View more'))
-  const CurrentSettingsSectionTitle = await screen.findByText('Current settings')
+  const CurrentSettingsSectionTitle = await screen.findByText('Devices and current settings')
   expect(CurrentSettingsSectionTitle).toBeInTheDocument()
   const header = within(await screen.findByTestId('bottom-part-main-header'))
   await userEvent.click(header.getByTestId('back-button'))
@@ -75,7 +75,7 @@ export const checkClickViewMoreCurrentSettings = async () => {
 export const checkClickViewMoreBasalSafety = async () => {
   const viewMoreBasalSafety = within(screen.getByTestId('device-view-overview-card-basal-safety'))
   await userEvent.click(viewMoreBasalSafety.getByText('View more'))
-  const basalSafetySectionTitle = await screen.findByText('Basal safety')
+  const basalSafetySectionTitle = await screen.findByText('Basal safety profile')
   expect(basalSafetySectionTitle).toBeInTheDocument()
   const header = within(await screen.findByTestId('bottom-part-main-header'))
   await userEvent.click(header.getByTestId('back-button'))
@@ -84,7 +84,7 @@ export const checkClickViewMoreBasalSafety = async () => {
 export const checkClickViewMoreSettingsHistory = async () => {
   const viewMoreSettingsHistory = within(screen.getByTestId('device-view-overview-card-parameters-history'))
   await userEvent.click(viewMoreSettingsHistory.getByText('View more'))
-  const settingsHistorySectionTitle = await screen.findByText('Settings history')
+  const settingsHistorySectionTitle = await screen.findByText('Settings change history')
   expect(settingsHistorySectionTitle).toBeInTheDocument()
   const header = within(await screen.findByTestId('bottom-part-main-header'))
   await userEvent.click(header.getByTestId('back-button'))
@@ -93,7 +93,7 @@ export const checkClickViewMoreSettingsHistory = async () => {
 export const checkClickViewMoreDevicesHistory = async () => {
   const viewMoreDevicesHistory = within(screen.getByTestId('device-view-overview-card-devices-history'))
   await userEvent.click(viewMoreDevicesHistory.getByText('View more'))
-  const devicesHistorySectionTitle = await screen.findByText('Devices history')
+  const devicesHistorySectionTitle = await screen.findByText('Devices change history')
   expect(devicesHistorySectionTitle).toBeInTheDocument()
   const header = within(await screen.findByTestId('bottom-part-main-header'))
   await userEvent.click(header.getByTestId('back-button'))
@@ -113,19 +113,22 @@ const backToOverviewMobile = async () => {
 }
 
 export const checkCurrentParametersSectionMobile = async () => {
-  const section = await openSectionFromOverviewMobile('device-view-overview-card-current-settings', 'current-parameters-section', 'Current settings')
+  const section = await openSectionFromOverviewMobile('device-view-overview-card-current-settings', 'current-parameters-section', 'Devices and current settings')
   expect(within(section).queryByRole('button', { name: 'Copy as text' })).not.toBeInTheDocument()
   expect(within(section).queryByText('Download user guide')).not.toBeInTheDocument()
+  expect(within(section).getByRole('columnheader', { name: 'Value and Unit' })).toBeVisible()
+  expect(within(section).queryByRole('columnheader', { name: 'Unit' })).not.toBeInTheDocument()
+  expect(within(section).getByTestId('total_insulin_for_24h-row')).toHaveTextContent('Total Daily Insulin53.0 U')
   await backToOverviewMobile()
 }
 
 export const checkSafetyBasalSectionMobile = async () => {
-  await openSectionFromOverviewMobile('device-view-overview-card-basal-safety', 'safety-basal-profile-section', 'Basal safety')
+  await openSectionFromOverviewMobile('device-view-overview-card-basal-safety', 'safety-basal-profile-section', 'Basal safety profile')
   await backToOverviewMobile()
 }
 
 export const checkParametersHistorySectionMobile = async () => {
-  const section = await openSectionFromOverviewMobile('device-view-overview-card-parameters-history', 'change-history-section', 'Settings history')
+  const section = await openSectionFromOverviewMobile('device-view-overview-card-parameters-history', 'change-history-section', 'Settings change history')
   expect(within(section).getByRole('columnheader', { name: 'Value and Unit' })).toBeVisible()
   expect(within(section).queryByRole('columnheader', { name: 'Type of change' })).not.toBeInTheDocument()
   expect(within(section).queryByRole('columnheader', { name: 'Date' })).not.toBeInTheDocument()
@@ -136,7 +139,34 @@ export const checkParametersHistorySectionMobile = async () => {
 }
 
 export const checkDevicesHistorySectionMobile = async () => {
-  const section = await openSectionFromOverviewMobile('device-view-overview-card-devices-history', 'device-history-section', 'Devices history')
+  const section = await openSectionFromOverviewMobile('device-view-overview-card-devices-history', 'device-history-section', 'Devices change history')
   expect(within(section).queryByRole('columnheader', { name: 'Date' })).not.toBeInTheDocument()
   await backToOverviewMobile()
+}
+
+export const checkDevicesHistorySectionOpensAtTopMobile = async () => {
+  // Scrolling before the section is rendered would make the overview visibly jump to the top first
+  const sectionShownAtScroll: boolean[] = []
+  const scrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => {
+    sectionShownAtScroll.push(screen.queryByTestId('device-history-section') !== null)
+  })
+  await userEvent.click(within(screen.getByTestId('device-view-overview-card-devices-history')).getByText('View more'))
+  expect(await screen.findByTestId('device-history-section')).toBeInTheDocument()
+  expect(scrollToSpy).toHaveBeenCalledWith(0, 0)
+  expect(sectionShownAtScroll).toEqual([true])
+  scrollToSpy.mockRestore()
+  await backToOverviewMobile()
+}
+
+export const checkSwitchToDailyTabOpensAtTopMobile = async () => {
+  // Scrolling before the daily view is rendered would make the devices page visibly jump to the top first
+  const devicesPageShownAtScroll: boolean[] = []
+  const scrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => {
+    devicesPageShownAtScroll.push(screen.queryByTestId('device-view-overview-card-current-settings') !== null)
+  })
+  await userEvent.click(within(screen.getByTestId('subnav-patient-info-mobile')).getByTestId('daily-tab'))
+  await waitFor(() => expect(screen.queryByTestId('device-view-overview-card-current-settings')).not.toBeInTheDocument())
+  expect(scrollToSpy).toHaveBeenCalledWith(0, 0)
+  expect(devicesPageShownAtScroll).toEqual([false])
+  scrollToSpy.mockRestore()
 }

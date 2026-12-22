@@ -66,32 +66,32 @@ export const SafetyBasalProfileSection: FC<SafetyBasalProfileSectionProps> = ({ 
   const noDataMessage = deviceSystem === DeviceSystem.Dblg1 ? t('safety-basal-profile-values-not-available-update-dblg1') : t('safety-basal-profile-values-not-available')
 
   return (
-    <DeviceSectionContainer title={t('safety-basal-profile')} mobileTitle={t('basal-safety-profile-short')} testId="safety-basal-profile-section">
-        {hasSafetyBasal
-          ? <Card variant="outlined">
-            <TableContainer data-testid="safety-basal-profile-table">
-              <Table>
-                <TableHead>
-                  <TableRow className={classes.header}>
-                    <TableCell>{t('start-time')}</TableCell>
-                    <TableCell>{t('end-time')}</TableCell>
-                    <TableCell>{t('basal-rate')}</TableCell>
+    <DeviceSectionContainer title={t('safety-basal-profile')} testId="safety-basal-profile-section">
+      {hasSafetyBasal
+        ? <Card variant="outlined">
+          <TableContainer data-testid="safety-basal-profile-table">
+            <Table>
+              <TableHead>
+                <TableRow className={classes.header}>
+                  <TableCell>{t('start-time')}</TableCell>
+                  <TableCell>{t('end-time')}</TableCell>
+                  <TableCell>{t('basal-rate')}</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {safetyBasalItems.map((item: SafetyBasalItem, index: number) => (
+                  <TableRow key={`${item.startTime}-${index}`} className={classes.tableRow}>
+                    <TableCell>{item.startTime}</TableCell>
+                    <TableCell>{item.endTime}</TableCell>
+                    <TableCell>{formatNumberForLang(item.rate)}</TableCell>
                   </TableRow>
-                </TableHead>
-                <TableBody>
-                  {safetyBasalItems.map((item: SafetyBasalItem, index: number) => (
-                    <TableRow key={`${item.startTime}-${index}`} className={classes.tableRow}>
-                      <TableCell>{item.startTime}</TableCell>
-                      <TableCell>{item.endTime}</TableCell>
-                      <TableCell>{formatNumberForLang(item.rate)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          </Card>
-          : <div>{noDataMessage}</div>
-        }
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Card>
+        : <div>{noDataMessage}</div>
+      }
     </DeviceSectionContainer>
   )
 }

@@ -31,6 +31,8 @@ import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
 import React, { type FC } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface TableLineProps {
   label: string
@@ -45,6 +47,8 @@ interface TableLineProps {
 export const TableLine: FC<TableLineProps> = (props) => {
   const { label, value, hideDivider } = props
   const { t } = useTranslation()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   return (
     <ListItem divider={!hideDivider} className="list-item">
@@ -53,10 +57,10 @@ export const TableLine: FC<TableLineProps> = (props) => {
           sx={{
             display: "flex",
             justifyContent: "space-between",
-            gap: 2
+            gap: isMobile ? 2 : undefined
           }}>
           <Typography variant="body2">{label}</Typography>
-          <Typography variant="body2" className="bold" sx={{ minWidth: 0, overflowWrap: 'anywhere', textAlign: 'right' }}>{value || t('N/A')}</Typography>
+          <Typography variant="body2" className="bold" sx={isMobile ? { minWidth: 0, overflowWrap: 'anywhere', textAlign: 'right' } : undefined}>{value || t('N/A')}</Typography>
         </Box>
       </ListItemText>
     </ListItem>

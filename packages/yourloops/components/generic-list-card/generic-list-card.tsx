@@ -72,7 +72,7 @@ export const GenericListCard: FC<GenericListCardProps> = (props) => {
   return (
     <Card
       variant="outlined"
-      sx={{ marginBottom: theme.spacing(isMobile ? 2 : 5) }}
+      sx={{ marginBottom: isMobile ? undefined : theme.spacing(5) }}
       data-testid={props['data-testid']}
       className={props['cardClassName']}
     >
