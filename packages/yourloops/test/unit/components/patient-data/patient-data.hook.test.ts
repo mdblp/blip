@@ -36,6 +36,7 @@ import { TimeService } from 'medical-domain'
 import { type ChartPrefs } from '../../../../components/dashboard-cards/models/chart-prefs.model'
 import { createPatient } from '../../common/utils'
 import { AppUserRoute } from '../../../../models/enums/routes.enum'
+import { SCROLL_TO_TOP_STATE_KEY } from '../../../../components/buttons/view-more-link'
 import { PatientDataUtils } from '../../../../components/patient-data/patient-data.utils'
 
 jest.mock('../../../../lib/auth')
@@ -87,7 +88,7 @@ describe('usePatientData hook', () => {
       })
 
       expect(result.current.msRange).toEqual(TimeService.MS_IN_DAY)
-      expect(useNavigateMock).toHaveBeenCalledWith(expect.stringContaining(AppUserRoute.Daily))
+      expect(useNavigateMock).toHaveBeenCalledWith(expect.stringContaining(AppUserRoute.Daily), { state: { [SCROLL_TO_TOP_STATE_KEY]: true } })
     })
 
     it('should change currentPatientView to Trends', async () => {
@@ -100,7 +101,7 @@ describe('usePatientData hook', () => {
       })
 
       expect(result.current.msRange).toEqual(DEFAULT_MS_RANGE)
-      expect(useNavigateMock).toHaveBeenCalledWith(expect.stringContaining(AppUserRoute.Trends))
+      expect(useNavigateMock).toHaveBeenCalledWith(expect.stringContaining(AppUserRoute.Trends), { state: { [SCROLL_TO_TOP_STATE_KEY]: true } })
     })
   })
 
