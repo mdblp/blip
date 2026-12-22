@@ -17,6 +17,7 @@ It is based on Tidepool Blip 1.27.
 - YLP-4267 Force HCP role to new users pre-invited in a medical team
 - YLP-4276 Daily view shows drawers instead of tooltips on mobile screens (bolus chart)
 - YLP-4277 Daily view shows drawers instead of tooltips on mobile screens (other charts)
+- YLP-4281 Profile Tab Content for mobile
 - YLP-4296 Bolus & carbs legend button on mobile Daily view
 
 ### Engineering

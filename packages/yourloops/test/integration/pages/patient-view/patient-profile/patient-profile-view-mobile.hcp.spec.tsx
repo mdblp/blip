@@ -33,14 +33,20 @@ import { mockUserApi } from '../../../mock/user.api.mock'
 import { mockPatientApiForHcp } from '../../../mock/patient.api.mock'
 import { mockDataAPI } from '../../../mock/data.api.mock'
 import { renderPage } from '../../../utils/render'
-import { patient1Id } from '../../../data/patient.api.data'
+import { patient1Id, patient1Info } from '../../../data/patient.api.data'
+import PatientApi from '../../../../../lib/patient/patient.api'
+import { UserInviteStatus } from '../../../../../lib/team/models/enums/user-invite-status.enum'
 import { AppUserRoute } from '../../../../../models/enums/routes.enum'
-import { act, screen } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { mockDblCommunicationApi } from '../../../mock/dbl-communication.api'
 import { mockLeadCliniciansApi } from '../../../mock/clinicians.api.mock'
 import { mockErrorApi } from '../../../mock/error.api.mock'
 import { mockAnalyticsApi } from '../../../mock/analytics.api.mock'
 import { checkHCPAndCaregiverHeaderPatientViewMobile } from '../../../assert/header-mobile.assert'
+import { testPatientInformationMobileForHcp } from '../../../use-cases/patient-information-mobile'
+import { testAlertsSectionMobile, testRangeSectionMobile } from '../../../use-cases/patient-range-alerts-mobile'
+import { testLeadCliniciansMobile } from '../../../use-cases/lead-clinicians-mobile'
 import { mockMobileScreen } from '../../../mock/mobile-screen.mock'
 import {
   testClickViewMoreAlerts,
@@ -93,13 +99,70 @@ describe('Patient profile view for HCP', () => {
     it('should render correct layout', async () => {
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
 
-      await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`)
+      await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`, 'Groby Patient1')
     })
 
     it('should render the sections overview in mobile version', async () => {
       await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
       await screen.findByTestId('patient-profile-overview-section-information')
       testPatientProfileSectionsOverviewVisibleHCP()
+    })
+
+    it('should show -- for a missing number and N/A for a missing text, in the overview and the information section', async () => {
+      const patientWithoutMeasures = {
+        ...patient1Info,
+        invitationStatus: UserInviteStatus.Accepted,
+        profile: { ...patient1Info.profile, birthdate: undefined, weight: undefined, height: undefined },
+        settings: { ...patient1Info.settings, a1c: undefined }
+      }
+      jest.spyOn(PatientApi, 'getPatientsForHcp').mockResolvedValue([patientWithoutMeasures])
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+      const informationCard = within(await screen.findByTestId('patient-profile-overview-section-information'))
+
+      expect(informationCard.getByText('Age').closest('li')).toHaveTextContent(/^Age--$/)
+      expect(informationCard.getByText('Weight').closest('li')).toHaveTextContent(/^Weight--$/)
+      expect(informationCard.getByText('Height').closest('li')).toHaveTextContent(/^Height--$/)
+      // patient1 has no medical data, so no equipment date
+      expect(informationCard.getByText('Equipment date').closest('li')).toHaveTextContent(/^Equipment dateN\/A$/)
+
+      await userEvent.click(informationCard.getByText('View more'))
+      const informationSection = within(await screen.findByTestId('patient-information-card'))
+      expect(informationSection.getByTestId('weight-value')).toHaveTextContent(/^--$/)
+      expect(informationSection.getByTestId('height-value')).toHaveTextContent(/^--$/)
+      expect(informationSection.getByTestId('hba1c-value')).toHaveTextContent(/^--$/)
+      expect(informationSection.getByTestId('date-of-birth-value')).toHaveTextContent(/^N\/A$/)
+    })
+
+    it('should render the information section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-information')
+
+      await testPatientInformationMobileForHcp()
+    })
+
+    it('should render the lead clinicians section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-lead-clinicians')
+
+      await testLeadCliniciansMobile()
+    })
+
+    it('should render the range section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-range')
+
+      await testRangeSectionMobile()
+    })
+
+    it('should render the monitoring alerts section in mobile version', async () => {
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      await screen.findByTestId('patient-profile-overview-section-alerts')
+
+      await testAlertsSectionMobile()
     })
 
     it('should be able to access the pages linked by the cards', async () => {
@@ -111,6 +174,23 @@ describe('Patient profile view for HCP', () => {
       await testClickViewMoreLeadClinicians()
       await testClickViewMoreRange()
       await testClickViewMoreAlerts()
+    })
+
+    it('should open a section at the top of the page when the overview is scrolled', async () => {
+      // Scrolling before the section is rendered would make the overview visibly jump to the top first
+      const sectionShownAtScroll: boolean[] = []
+      const scrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => {
+        sectionShownAtScroll.push(screen.queryByText('Monitoring alerts') !== null)
+      })
+      await renderPatientProfileSectionsOverviewPage(patientProfileRoute)
+
+      const alertsCard = within(await screen.findByTestId('patient-profile-overview-section-alerts'))
+      await userEvent.click(alertsCard.getByText('View more'))
+
+      expect(await screen.findByText('Monitoring alerts')).toBeInTheDocument()
+      expect(scrollToSpy).toHaveBeenCalledWith(0, 0)
+      expect(sectionShownAtScroll).toEqual([true])
+      scrollToSpy.mockRestore()
     })
 
   })

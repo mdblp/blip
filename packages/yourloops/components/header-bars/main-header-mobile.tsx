@@ -55,6 +55,7 @@ import { useTeam } from '../../lib/team'
 import { PatientView } from '../../enum/patient-view.enum'
 import { LOCAL_STORAGE_SELECTED_TEAM_ID_KEY } from '../../layout/hcp-layout'
 import { UserRole } from '../../lib/auth/models/enums/user-role.enum'
+import { useHeaderPatientName } from './header-patient-name.context'
 
 interface MainHeaderProps {
   setMainHeaderHeight: Dispatch<SetStateAction<number>>
@@ -97,6 +98,8 @@ const MainHeaderMobile: FC<MainHeaderProps> = (props) => {
   const careTeamSettingsMatch = matchPath(AppUserRoute.CareTeamSettings, pathname)
     ?? matchPath({ path: AppUserRoute.CareTeamSettingsSectionsOverview, end: false }, pathname)
   const careTeamName = careTeamSettingsMatch ? getTeam(careTeamSettingsMatch.params.teamId)?.name : undefined
+  const { patientName } = useHeaderPatientName()
+  const headerTitle = careTeamName ?? patientName
 
   const appBarRefCallback = (appMainHeaderElement: HTMLHeadElement): void => {
     if (appMainHeaderElement) {
@@ -174,9 +177,13 @@ const MainHeaderMobile: FC<MainHeaderProps> = (props) => {
               className={mobileLogo}
             />
           </Link>
-          {careTeamName &&
-            <Typography noWrap sx={{ flex: 1, minWidth: 0, textAlign: 'center', ml: 1 }} data-testid="main-header-team-name">
-              {careTeamName}
+          {headerTitle &&
+            <Typography
+              noWrap
+              sx={{ flex: 1, minWidth: 0, textAlign: 'center', ml: 1 }}
+              data-testid={careTeamName ? 'main-header-team-name' : 'main-header-patient-name'}
+            >
+              {headerTitle}
             </Typography>
           }
           <Box

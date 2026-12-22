@@ -30,6 +30,7 @@ import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
 import React, { type FC } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface TableLineProps {
   label: string
@@ -37,10 +38,13 @@ interface TableLineProps {
   hideDivider?: boolean
 }
 
-const FALLBACK_VALUE = '-'
-
+/**
+ * A missing value displays N/A: the rows using this fallback are text or dates.
+ * A numeric row passes MISSING_NUMERIC_VALUE itself.
+ */
 export const TableLine: FC<TableLineProps> = (props) => {
   const { label, value, hideDivider } = props
+  const { t } = useTranslation()
 
   return (
     <ListItem divider={!hideDivider} className="list-item">
@@ -51,7 +55,7 @@ export const TableLine: FC<TableLineProps> = (props) => {
             justifyContent: "space-between"
           }}>
           <Typography variant="body2">{label}</Typography>
-          <Typography variant="body2" className="bold">{value || FALLBACK_VALUE}</Typography>
+          <Typography variant="body2" className="bold">{value || t('N/A')}</Typography>
         </Box>
       </ListItemText>
     </ListItem>

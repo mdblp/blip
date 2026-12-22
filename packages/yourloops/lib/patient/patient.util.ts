@@ -36,10 +36,9 @@ import { Gender } from '../auth/models/enums/gender.enum'
 import { UserRole } from '../auth/models/enums/user-role.enum'
 import { type MedicalData } from '../data/models/medical-data.model'
 import { PatientMetrics } from './models/patient-metrics.model'
+import { MISSING_NUMERIC_VALUE } from '../language'
 
 const t = i18next.t.bind(i18next)
-
-const NO_GENDER_LABEL = '-'
 
 export default class PatientUtils {
 
@@ -155,12 +154,12 @@ export default class PatientUtils {
         return t('gender-m')
       case Gender.NotDefined:
       default:
-        return NO_GENDER_LABEL
+        return t('N/A')
     }
   }
 
   static formatPercentageValue(value: number): string {
-    return value || value === 0 ? `${Math.round(value * 10) / 10}%` : t('N/A')
+    return value || value === 0 ? `${Math.round(value * 10) / 10}%` : MISSING_NUMERIC_VALUE
   }
 
   static getLastUploadDate(medicalData: MedicalData): moment.Moment | null {

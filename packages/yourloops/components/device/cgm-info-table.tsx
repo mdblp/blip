@@ -36,6 +36,11 @@ interface CgmInfoProps {
   cgm: CgmConfig
 }
 
+/** A missing date is never formatted: it would display "Invalid date". TableLine shows N/A instead */
+const formatOptionalDate = (date?: string): string => {
+  return date ? formatDateWithMomentLongFormat(new Date(date)) : ''
+}
+
 export const CgmInfoTable: FC<CgmInfoProps> = ({ cgm }) => {
   const { t } = useTranslation()
 
@@ -43,13 +48,13 @@ export const CgmInfoTable: FC<CgmInfoProps> = ({ cgm }) => {
     const tableInfoLines = [
       { label: t('Manufacturer'), value: cgm.manufacturer },
       { label: t('Product'), value: cgm.name },
-      { label: t('Cgm sensor expiration date'), value: formatDateWithMomentLongFormat(new Date(cgm.expirationDate)) }
+      { label: t('Cgm sensor expiration date'), value: formatOptionalDate(cgm.expirationDate) }
     ]
 
     const g6InfoLines = [
       { label: t('Cgm transmitter software version'), value: cgm.swVersionTransmitter },
       { label: t('Cgm transmitter id'), value: cgm.transmitterId },
-      { label: t('Cgm transmitter end of life'), value: formatDateWithMomentLongFormat(new Date(cgm.endOfLifeTransmitterDate)) }
+      { label: t('Cgm transmitter end of life'), value: formatOptionalDate(cgm.endOfLifeTransmitterDate) }
     ]
 
     const g7InfoLines = [

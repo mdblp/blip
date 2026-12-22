@@ -163,10 +163,10 @@ function CaregiversTable(props: CaregiverTableProps): JSX.Element {
               </Box>}
           </TableCell>
           <TableCell id={`patient-caregivers-table-row-${userId}-lastname`}>
-            {isPending ? '-' : getUserLastName(user)}
+            {isPending ? t('N/A') : getUserLastName(user)}
           </TableCell>
           <TableCell id={`patient-caregivers-table-row-${userId}-firstname`}>
-            {isPending ? '-' : getUserFirstName(user)}
+            {isPending ? t('N/A') : getUserFirstName(user)}
           </TableCell>
           <TableCell id={`patient-caregivers-table-row-${userId}-email`}>
             <Box sx={{ display: "flex" }}>

@@ -35,6 +35,7 @@ import { PhysicalActivityName } from 'medical-domain'
 import { type PatientProfile } from '../../../../../lib/patient/models/patient-profile.model'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
+import Typography from '@mui/material/Typography'
 import { Save } from '@mui/icons-material'
 import { errorTextFromException } from '../../../../../lib/utils'
 import { logError } from '../../../../../utils/error.util'
@@ -44,6 +45,8 @@ import { makeStyles } from 'tss-react/mui'
 import { Patient } from '../../../../../lib/patient/models/patient.model'
 import { useAuth } from '../../../../../lib/auth'
 import { inputBaseClasses } from '@mui/material/InputBase'
+import { useTheme } from '@mui/material/styles'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface AdditionalInfoFormProps {
   patient: Patient
@@ -53,10 +56,16 @@ interface AdditionalInfoFormProps {
 const useStyles = makeStyles()((theme) => ({
   formField: {
     marginBottom: theme.spacing(3),
-    width: '80%'
+    width: '80%',
+    [theme.breakpoints.down('sm')]: {
+      width: '100%'
+    }
   },
   openCommentsField: {
-    width: '90%'
+    width: '90%',
+    [theme.breakpoints.down('sm')]: {
+      width: '100%'
+    }
   }
 }))
 
@@ -81,6 +90,8 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
   const alert = useAlert()
   const { updatePatientProfile } = usePatient()
   const { classes } = useStyles()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const [additionalPatientProfileForm, setAdditionalPatientProfileForm] = useState<PatientProfile>(patient.profile)
   const [errors, setErrors] = useState<Partial<Record<PatientProfileAdditionalInfoFormKey, string>>>({})
   const [saveInProgress, setSaveInProgress] = useState<boolean>(false)
@@ -137,149 +148,188 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
       setSaveInProgress(false)
     }
   }
+  const drugTreatmentField = (
+    <TextField
+      data-testid="additional-patient-profile-drug-treatment"
+      label={t('drug-treatment-other-than-insulin')}
+      variant="outlined"
+      className={classes.formField}
+      value={additionalPatientProfileForm.drugTreatment || ''}
+      onChange={(e) => {
+        onFieldChange(PatientProfileAdditionalInfoFormKey.DrugTreatment, e.target.value)
+        validateDrugTreatment(e.target.value)
+      }}
+      slotProps={{
+        input: {
+          readOnly: !user.isUserPatient()
+        }
+      }}
+      error={!!errors.drugTreatment}
+      helperText={errors.drugTreatment}
+    />
+  )
+
+  const dietField = (
+    <Autocomplete
+      multiple
+      data-testid="additional-patient-profile-diet"
+      options={dietOptions}
+      getOptionLabel={(option) => t(option)}
+      limitTags={2}
+      freeSolo
+      className={classes.formField}
+      value={additionalPatientProfileForm.diet || []} // to prevent MUI error when no value is selected (controlled component)
+      onChange={(e, value) => onFieldChange(PatientProfileAdditionalInfoFormKey.Diet, value)}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          variant="outlined"
+          label={t('diet')}
+        />
+      )}
+      readOnly={!user.isUserPatient()}
+    />
+  )
+
+  const professionField = (
+    <TextField
+      data-testid="additional-patient-profile-profession"
+      label={t('profession')}
+      variant="outlined"
+      className={classes.formField}
+      value={additionalPatientProfileForm.profession || ''}
+      onChange={(e) => {
+        onFieldChange(PatientProfileAdditionalInfoFormKey.Profession, e.target.value)
+        validateProfession(e.target.value)
+      }}
+      slotProps={{
+        input: {
+          readOnly: !user.isUserPatient()
+        }
+      }}
+      error={!!errors.profession}
+      helperText={errors.profession}
+    />
+  )
+
+  const hobbyField = (
+    <TextField
+      data-testid="additional-patient-profile-hobby"
+      label={t('hobby')}
+      variant="outlined"
+      className={classes.formField}
+      value={additionalPatientProfileForm.hobbies || ''}
+      onChange={(e) => {
+        onFieldChange(PatientProfileAdditionalInfoFormKey.Hobbies, e.target.value)
+        validateHobbies(e.target.value)
+      }}
+      slotProps={{
+        input: {
+          readOnly: !user.isUserPatient()
+        }
+      }}
+      error={!!errors.hobbies}
+      helperText={errors.hobbies}
+    />
+  )
+
+  const physicalActivityField = (
+    <Autocomplete
+      multiple
+      data-testid="additional-patient-profile-physical-activity"
+      options={physicalActivityNameList}
+      limitTags={3}
+      getOptionLabel={(option: string) => t(`params|${option}`)}
+      freeSolo
+      className={classes.formField}
+      value={additionalPatientProfileForm.physicalActivities || []} // to prevent MUI error when no value is selected (controlled component)
+      onChange={(e, value) => onFieldChange(PatientProfileAdditionalInfoFormKey.PhysicalActivities, value)}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          variant="outlined"
+          label={t('physical-activity')}
+        />
+      )}
+      readOnly={!user.isUserPatient()}
+    />
+  )
+
+  const physicalActivityDurationField = (
+    <TextField
+      data-testid="additional-patient-profile-physical-activity-duration"
+      label={t('duration-per-week')}
+      variant="outlined"
+      className={classes.formField}
+      type="number"
+      value={additionalPatientProfileForm.hoursSpentOnPhysicalActivitiesPerWeek || ''}
+      onChange={(e) => {
+        onFieldChange(PatientProfileAdditionalInfoFormKey.HoursSpentOnPhysicalActivitiesPerWeek, +e.target.value)
+        validateHoursPerWeek(+e.target.value)
+      }} // the + allow conversion into number
+      error={!!errors.hoursSpentOnPhysicalActivitiesPerWeek}
+      helperText={errors.hoursSpentOnPhysicalActivitiesPerWeek}
+      slotProps={{
+        input: {
+          readOnly: !user.isUserPatient(),
+          // Show the "hours" adornment only when there is a value
+          endAdornment: (
+            <InputAdornment
+              position="end"
+              sx={{
+                opacity: 0,
+                pointerEvents: 'none',
+                [`[data-shrink=true] ~ .${inputBaseClasses.root} > &`]: {
+                  opacity: 1
+                }
+              }}
+            >
+              {t('hours')}
+            </InputAdornment>
+          )
+        }
+      }}
+    />
+  )
+
   return (
     <>
-      <Grid container spacing={3}>
-        <Grid size={6}>
-          <TextField
-            data-testid="additional-patient-profile-drug-treatment"
-            label={t('drug-treatment-other-than-insulin')}
-            variant="outlined"
-            className={classes.formField}
-            value={additionalPatientProfileForm.drugTreatment || ''}
-            onChange={(e) => {
-              onFieldChange(PatientProfileAdditionalInfoFormKey.DrugTreatment, e.target.value)
-              validateDrugTreatment(e.target.value)
-            }}
-            slotProps={{
-              input: {
-                readOnly: !user.isUserPatient()
-              }
-            }}
-            error={!!errors.drugTreatment}
-            helperText={errors.drugTreatment}
-          />
+      {isMobile
+        ? (
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            {drugTreatmentField}
+            {dietField}
+            {professionField}
+            {hobbyField}
+            {physicalActivityField}
+            {physicalActivityDurationField}
+          </Box>
+        )
+        : (
+          <Grid container spacing={3}>
+            <Grid size={6}>
+              {drugTreatmentField}
+              {professionField}
+              {physicalActivityField}
+            </Grid>
+            <Grid size={6}>
+              {dietField}
+              {hobbyField}
+              {physicalActivityDurationField}
+            </Grid>
+          </Grid>
+        )
+      }
 
-          <TextField
-            data-testid="additional-patient-profile-profession"
-            label={t('profession')}
-            variant="outlined"
-            className={classes.formField}
-            value={additionalPatientProfileForm.profession || ''}
-            onChange={(e) => {
-              onFieldChange(PatientProfileAdditionalInfoFormKey.Profession, e.target.value)
-              validateProfession(e.target.value)
-            }}
-            slotProps={{
-              input: {
-                readOnly: !user.isUserPatient()
-              }
-            }}
-            error={!!errors.profession}
-            helperText={errors.profession}
-          />
-
-          <Autocomplete
-            multiple
-            data-testid="additional-patient-profile-physical-activity"
-            options={physicalActivityNameList}
-            limitTags={3}
-            getOptionLabel={(option: string) => t(`params|${option}`)}
-            freeSolo
-            className={classes.formField}
-            value={additionalPatientProfileForm.physicalActivities || []} // to prevent MUI error when no value is selected (controlled component)
-            onChange={(e, value) => onFieldChange(PatientProfileAdditionalInfoFormKey.PhysicalActivities, value)}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                variant="outlined"
-                label={t('physical-activity')}
-              />
-            )}
-            readOnly={!user.isUserPatient()}
-          />
-        </Grid>
-
-        <Grid size={6}>
-          <Autocomplete
-            multiple
-            data-testid="additional-patient-profile-diet"
-            options={dietOptions}
-            getOptionLabel={(option) => t(option)}
-            limitTags={2}
-            freeSolo
-            className={classes.formField}
-            value={additionalPatientProfileForm.diet || []} // to prevent MUI error when no value is selected (controlled component)
-            onChange={(e, value) => onFieldChange(PatientProfileAdditionalInfoFormKey.Diet, value)}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                variant="outlined"
-                label={t('diet')}
-              />
-            )}
-            readOnly={!user.isUserPatient()}
-          />
-
-          <TextField
-            data-testid="additional-patient-profile-hobby"
-            label={t('hobby')}
-            variant="outlined"
-            className={classes.formField}
-            value={additionalPatientProfileForm.hobbies || ''}
-            onChange={(e) => {
-              onFieldChange(PatientProfileAdditionalInfoFormKey.Hobbies, e.target.value)
-              validateHobbies(e.target.value)
-            }}
-            slotProps={{
-              input: {
-                readOnly: !user.isUserPatient()
-              }
-            }}
-            error={!!errors.hobbies}
-            helperText={errors.hobbies}
-          />
-
-          <TextField
-            data-testid="additional-patient-profile-physical-activity-duration"
-            label={t('duration-per-week')}
-            variant="outlined"
-            className={classes.formField}
-            type="number"
-            value={additionalPatientProfileForm.hoursSpentOnPhysicalActivitiesPerWeek || ''}
-            onChange={(e) => {
-              onFieldChange(PatientProfileAdditionalInfoFormKey.HoursSpentOnPhysicalActivitiesPerWeek, +e.target.value)
-              validateHoursPerWeek(+e.target.value)
-            }} // the + allow conversion into number
-            error={!!errors.hoursSpentOnPhysicalActivitiesPerWeek}
-            helperText={errors.hoursSpentOnPhysicalActivitiesPerWeek}
-            slotProps={{
-              input: {
-                readOnly: !user.isUserPatient(),
-                // Show the "hours" adornment only when there is a value
-                endAdornment: (
-                  <InputAdornment
-                    position="end"
-                    sx={{
-                      opacity: 0,
-                      pointerEvents: 'none',
-                      [`[data-shrink=true] ~ .${inputBaseClasses.root} > &`]: {
-                        opacity: 1
-                      }
-                    }}
-                  >
-                    {t('hours')}
-                  </InputAdornment>
-                )
-              }
-            }}
-          />
-        </Grid>
-      </Grid>
-
+      {isMobile &&
+        <Typography variant="body2" component="label" htmlFor="open-comments-field" className="bold" sx={{ display: 'block', mb: 1 }}>
+          {t('open-comments')}
+        </Typography>
+      }
       <TextField
+        id="open-comments-field"
         data-testid="additional-patient-profile-open-comments"
-        label={t('open-comments')}
+        label={isMobile ? undefined : t('open-comments')}
         variant="outlined"
         multiline
         className={classes.openCommentsField}
@@ -313,7 +363,8 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
             disabled={saveButtonDisabled}
             onClick={save}
             data-testid="additional-patient-profile-save"
-            sx={{ minWidth: 120 }}
+            fullWidth={isMobile}
+            sx={isMobile ? { borderRadius: 4 } : { minWidth: 120 }}
           >
             {t('button-save')}
           </Button>

@@ -67,7 +67,7 @@ export const checkPatientStatisticsWithTwoWeeksOldData = async () => {
 export const checkPatientStatisticsNoData = async () => {
   const devicesColumn = within(await screen.findByTestId('devices-column', {}, { timeout: 3000 }))
   checkTooltip(devicesColumn, 'Time In Loop Mode')
-  expect(devicesColumn.getByTestId('loop-mode-stat')).toHaveTextContent('Time In Loop ModeONOFFN/AN/A')
+  expect(devicesColumn.getByTestId('loop-mode-stat')).toHaveTextContent('Time In Loop ModeONOFF----')
 
   const glucoseColumn = within(await screen.findByTestId('glucose-column', {}, { timeout: 3000 }))
   checkTooltip(glucoseColumn, 'Time In Range')

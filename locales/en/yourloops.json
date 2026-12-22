@@ -340,6 +340,7 @@
   "difference": "Difference",
   "drug-treatment-other-than-insulin": "Drug treatment (other than insulin)",
   "duration-per-week": "Number of physical activity hours per week",
+  "duration-per-week-mobile": "Duration per week",
   "edit-medical-report": "Edit medical report {{number}}",
   "email": "Email",
   "email-change-dialog-text-part1": "You will receive a code on your new e-mail address.",

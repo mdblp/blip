@@ -30,11 +30,17 @@ import i18next from 'i18next'
 import PatientUtils from '../../../../../lib/patient/patient.util'
 import { InsulinType } from '../../../../../models/enums/insulin-type.enum'
 import { getInitials } from '../../../../../lib/auth/user.util'
+import { MISSING_NUMERIC_VALUE } from '../../../../../lib/language'
 
 const t = i18next.t.bind(i18next)
 
+/** The value with its unit, or -- without unit when it is missing */
+const formatMeasure = (measure?: { value?: number, unit?: string }): string => {
+  return measure?.value ? `${measure.value} ${measure.unit ?? ''}`.trim() : MISSING_NUMERIC_VALUE
+}
+
 const getPatientAge = (birthdate?: string): string => {
-  if (!birthdate) return t('N/A')
+  if (!birthdate) return MISSING_NUMERIC_VALUE
 
   const birthDate = new Date(birthdate)
   const today = new Date()
@@ -52,7 +58,7 @@ const getPatientHbA1c = (patient: Patient): string => {
   const a1c = patient?.settings?.a1c?.value
   const a1cDate = patient?.settings?.a1c?.date
 
-  if (!a1c || !a1cDate) return t('N/A')
+  if (!a1c || !a1cDate) return MISSING_NUMERIC_VALUE
 
   return `${a1c}% (${formatDate(a1cDate)})`
 }
@@ -87,8 +93,8 @@ export const getPatientDisplayInfo = (patient: Patient) => ({
   gender: PatientUtils.getGenderLabel(patient.profile.sex),
   hba1c: getPatientHbA1c(patient),
   dbUnits: patient.settings.units?.bg || t('N/A'),
-  weight: `${patient.profile.weight?.value || t('N/A')} ${patient.profile.weight?.unit || ''}`,
-  height: `${patient.profile.height?.value || t('N/A')} ${patient.profile.height?.unit || ''}`,
+  weight: formatMeasure(patient.profile.weight),
+  height: formatMeasure(patient.profile.height),
   equipmentDate: formatDate(patient.medicalData?.range?.startDate) || t('N/A'),
   insulinType: getPatientInsulinType(patient.settings.insulinType)
 })

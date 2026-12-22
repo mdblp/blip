@@ -37,6 +37,8 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import AnalyticsApi, { ElementType } from '../../lib/analytics/analytics.api'
 import { useAuth } from '../../lib/auth'
+import { getUserName } from '../../lib/auth/user.util'
+import { useHeaderPatientName } from '../header-bars/header-patient-name.context'
 import { ConfigService } from '../../lib/config/config.service'
 import { validatePartner } from '../../lib/external-consents/external-consents.util'
 import { PartnerName } from '../../lib/external-consents/models/enum/partner-name.enum'
@@ -90,6 +92,18 @@ export const PatientData: FunctionComponent<PatientDataProps> = ({ patient }: Pa
   const { getAndClearAppState, user } = useAuth()
   const [appState, setAppState] = useState<AppState | null>(null)
   const dateOfBirthHidden = ConfigService.getDateOfBirthHidden()
+  const { setPatientName } = useHeaderPatientName()
+  // Undefined until the patient info is fetched, e.g. right after a page reload
+  const profile = patient.profile
+
+  // A patient sees their own data, so their name is only shown to HCPs and caregivers
+  useEffect(() => {
+    if (user.isUserPatient() || !profile) {
+      return
+    }
+    setPatientName(getUserName(profile.firstName, profile.lastName, profile.fullName))
+    return () => setPatientName(undefined)
+  }, [profile, setPatientName, user])
 
   useEffect(() => {
     const appStateFromAuth = getAndClearAppState()

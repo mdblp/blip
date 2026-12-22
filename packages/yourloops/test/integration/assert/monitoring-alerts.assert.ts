@@ -36,5 +36,5 @@ export const checkMonitoringAlertsCard = async () => {
 export const checkMonitoringAlertsCardNoData = async () => {
   const monitoringAlertsCard = screen.getByTestId('monitoring-alerts-card')
   expect(monitoringAlertsCard).toBeVisible()
-  expect(monitoringAlertsCard).toHaveTextContent('Monitoring alerts (+1)Time spent out of the target rangeN/AHyperglycemia alertN/ASevere hypoglycemia alertN/AData not transmitted100%')
+  expect(monitoringAlertsCard).toHaveTextContent('Monitoring alerts (+1)Time spent out of the target range--Hyperglycemia alert--Severe hypoglycemia alert--Data not transmitted100%')
 }

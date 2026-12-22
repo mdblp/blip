@@ -75,7 +75,7 @@ describe('Devices view for Caregiver', () => {
 
   it('should render correct layout', async () => {
     await renderDeviceSectionsOverviewPage(deviceSectionsOverviewRoute)
-    await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`)
+    await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`, 'Groby Patient1')
   })
 
   it('should display the section overview page in mobile version', async () => {

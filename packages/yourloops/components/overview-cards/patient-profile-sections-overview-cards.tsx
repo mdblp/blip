@@ -11,7 +11,7 @@ import { Patient } from '../../lib/patient/models/patient.model'
 import {
   getPatientDisplayInfo
 } from '../../pages/patient-view/patient-profile/sections/personal-information/patient-personal-information.util'
-import { formatNumberForLang } from '../../lib/language'
+import { formatNumberForLang, MISSING_NUMERIC_VALUE } from '../../lib/language'
 import Box from '@mui/material/Box'
 import { formatDateWithMomentShortFormat } from '../../lib/utils'
 import { useLocation } from 'react-router-dom'
@@ -29,31 +29,31 @@ export const PatientProfileSectionsOverviewCards: FC<PatientProfileSectionsOverv
   const { pathname } = useLocation()
   const urlPrefix = pathname.substring(0, pathname.lastIndexOf('/'))
 
-  const formattedDate =
-    formatDateWithMomentShortFormat(
-      patientInfo.equipmentDate,
-      t('short-date')
-    )
-
   const isNA = (formattedString: string): boolean => !formattedString || /n\/?a/i.test(formattedString)
+
+  // equipmentDate is already N/A when missing: formatting it would display "Invalid date"
+  const formattedDate = isNA(patientInfo.equipmentDate)
+    ? ''
+    : formatDateWithMomentShortFormat(patientInfo.equipmentDate, t('short-date'))
+
+  // Same placeholders as the information section: -- for a missing number, N/A for a missing text
+  const valueOrNA = (formattedString: string): string => isNA(formattedString) ? t('N/A') : formattedString
+  const { birthdate, weight, height } = patient.profile
 
   const getTableProfileInformation = (): { value: string, label: string }[] => {
 
     return [
-      { label: t('age'), value: isNA(patientInfo.age) ? '' : patientInfo.age },
+      { label: t('age'), value: birthdate ? patientInfo.age : MISSING_NUMERIC_VALUE },
       {
         label: t(`params|${DblParameter.Weight}`),
-        value: isNA(formatNumberForLang(patientInfo.weight)) ? '' : formatNumberForLang(patientInfo.weight)
+        value: weight?.value ? formatNumberForLang(patientInfo.weight) : MISSING_NUMERIC_VALUE
       },
       {
         label: t(`params|${DblParameter.Height}`),
-        value: isNA(formatNumberForLang(patientInfo.height)) ? '' : formatNumberForLang(patientInfo.height)
+        value: height?.value ? formatNumberForLang(patientInfo.height) : MISSING_NUMERIC_VALUE
       },
-      { label: t('equipment-date'), value: isNA(formattedDate) ? '' : formattedDate },
-      {
-        label: t(`params|${DblParameter.InsulinType}`),
-        value: isNA(patientInfo.insulinType) ? '' : patientInfo.insulinType
-      }
+      { label: t('equipment-date'), value: valueOrNA(formattedDate) },
+      { label: t(`params|${DblParameter.InsulinType}`), value: valueOrNA(patientInfo.insulinType) }
     ]
   }
 

@@ -42,6 +42,7 @@ import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
 import { DataCard } from '../data-card/data-card'
 import { buildSimpleValueProps } from 'dumb/dist/src/components/stats/simple/simple-stat.util'
 import { SimpleValue, StatFormats } from 'dumb'
+import { MISSING_NUMERIC_VALUE } from '../../lib/language'
 
 const monitoringAlertsCardStyles = makeStyles()((theme) => {
   return {
@@ -128,7 +129,7 @@ function MonitoringAlertsCard(props: MonitoringAlertsCardProps): JSX.Element {
             {patient.monitoringAlerts.timeSpentAwayFromTargetRate
               ? <SimpleValue {...timeSpentAwayFromTargetRateProps} />
               : <Typography sx={{ fontWeight: 'bold' }}>
-                {t('N/A')}
+                {MISSING_NUMERIC_VALUE}
               </Typography>
             }
           </Box>
@@ -143,7 +144,7 @@ function MonitoringAlertsCard(props: MonitoringAlertsCardProps): JSX.Element {
             {patient.monitoringAlerts.frequencyOfSevereHyperglycemiaRate
               ? <SimpleValue {...frequencyOfHyperglycemiaRateProps} />
               : <Typography sx={{ fontWeight: 'bold' }}>
-                {t('N/A')}
+                {MISSING_NUMERIC_VALUE}
               </Typography>
             }
           </Box>
@@ -158,7 +159,7 @@ function MonitoringAlertsCard(props: MonitoringAlertsCardProps): JSX.Element {
             {patient.monitoringAlerts.frequencyOfSevereHypoglycemiaRate
               ? <SimpleValue {...frequencyOfHypoglycemiaRateProps} />
               : <Typography sx={{ fontWeight: 'bold' }}>
-                {t('N/A')}
+                {MISSING_NUMERIC_VALUE}
               </Typography>
             }
           </Box>
@@ -173,7 +174,7 @@ function MonitoringAlertsCard(props: MonitoringAlertsCardProps): JSX.Element {
             {patient.monitoringAlerts.nonDataTransmissionRate
               ? <SimpleValue {...nonDataTransmissionRateProps} />
               : <Typography sx={{ fontWeight: 'bold' }}>
-                {t('N/A')}
+                {MISSING_NUMERIC_VALUE}
               </Typography>
             }
           </Box>

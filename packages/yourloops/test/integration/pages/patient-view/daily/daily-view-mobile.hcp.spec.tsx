@@ -77,9 +77,9 @@ describe('Daily view for HCP', () => {
       renderPage(dailyRoute)
     })
 
-    checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`)
     expect(await screen.findByTestId('patient-nav-bar', {}, { timeout: 3000 })).toBeVisible()
     checkPatientNavBarAsHcpMobile()
+    await checkHCPAndCaregiverHeaderPatientViewMobile(`${lastName} ${firstName}`, 'Rouis Patient2')
   })
 
 

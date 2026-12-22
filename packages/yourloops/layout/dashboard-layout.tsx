@@ -30,6 +30,7 @@ import { makeStyles } from 'tss-react/mui'
 import Box from '@mui/material/Box'
 import Container from '@mui/material/Container'
 import { MainHeaderMemoized as MainHeader } from '../components/header-bars/main-header'
+import { HeaderPatientNameProvider } from '../components/header-bars/header-patient-name.context'
 
 const dashboardLayoutStyle = makeStyles()(() => ({
   container: {
@@ -42,12 +43,14 @@ export const DashboardLayout: FC<PropsWithChildren> = ({ children }) => {
   const [mainHeaderHeight, setMainHeaderHeight] = useState<number>(0)
 
   return (
-    <Box display="flex">
-      <MainHeader setMainHeaderHeight={setMainHeaderHeight} />
-      <Container maxWidth={false} className={classes.container}>
-        <Box sx={{ minHeight: mainHeaderHeight }} />
-        {children}
-      </Container>
-    </Box>
+    <HeaderPatientNameProvider>
+      <Box display="flex">
+        <MainHeader setMainHeaderHeight={setMainHeaderHeight} />
+        <Container maxWidth={false} className={classes.container}>
+          <Box sx={{ minHeight: mainHeaderHeight }} />
+          {children}
+        </Container>
+      </Box>
+    </HeaderPatientNameProvider>
   )
 }

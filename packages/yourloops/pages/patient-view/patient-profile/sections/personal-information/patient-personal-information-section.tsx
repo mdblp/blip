@@ -37,6 +37,10 @@ import { PatientInformation } from './patient-information'
 import { PatientTitle } from './patient-title'
 import { PatientLeadClinicians } from './clinicians/patient-lead-clinicians'
 import useMediaQuery from '@mui/material/useMediaQuery'
+import Divider from '@mui/material/Divider'
+import { useAuth } from '../../../../../lib/auth'
+import { PatientInformationCard } from './patient-information-card'
+import { PatientAdditionalInformationCard } from './patient-additional-information-card'
 
 interface InformationSectionProps {
   patient: Patient
@@ -65,7 +69,36 @@ export const PatientPersonalInformationSection: FC<InformationSectionProps> = (p
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { classes } = useStyles()
+  const { user } = useAuth()
 
+  if (isMobile && isInformationSection) {
+    return (
+      <Box data-testid="information-section">
+        <PatientInformationCard patient={patient} dateOfBirthHidden={dateOfBirthHidden} />
+        {user.isUserPatient()
+          ? (
+            <Box sx={{ px: 2, pb: 2 }}>
+              <Divider sx={{ mt: 1, mb: 3 }} />
+              <PatientAdditionalInformation patient={patient} />
+            </Box>
+          )
+          : <PatientAdditionalInformationCard patient={patient} />
+        }
+      </Box>
+    )
+  }
+
+  if (isMobile && isLeadCliniciansSection) {
+    return (
+      <Box sx={{ p: 2 }} data-testid="information-section">
+        <PatientLeadClinicians
+          patientId={patient.userid}
+          patientProfile={patient.profile}
+          leadClinicians={patient.leadClinicians}
+        />
+      </Box>
+    )
+  }
 
   return (
     <Card variant="outlined" sx={{ padding: theme.spacing(2) }} data-testid="information-section">
@@ -97,7 +130,7 @@ export const PatientPersonalInformationSection: FC<InformationSectionProps> = (p
 
           {isInformationSection &&
             <>
-              {!isMobile && <div className={classes.separator} />}
+              <div className={classes.separator} />
 
               <PatientAdditionalInformation patient={patient} />
             </>
