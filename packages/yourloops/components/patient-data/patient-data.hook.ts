@@ -38,7 +38,6 @@ import { convertIfNeeded, type DateRange, isValidDateQueryParam, PatientDataUtil
 import DataUtil from 'tidepool-viz/src/utils/data'
 import { type DailyChartRef } from './models/daily-chart-ref.model'
 import { AppUserRoute } from '../../models/enums/routes.enum'
-import { SCROLL_TO_TOP_STATE_KEY } from '../buttons/view-more-link'
 
 export interface usePatientDataResult {
   bgPrefs: BgPrefs
@@ -208,7 +207,7 @@ export const usePatientData = ({ patient, dailyVisibleDuration }: UsePatientData
     const route = getRouteByPatientView(patientView)
 
     const urlPrefix = getBasePrefix(pathname)
-    navigate(`${urlPrefix}${route}`, { state: { [SCROLL_TO_TOP_STATE_KEY]: true } })
+    navigate(`${urlPrefix}${route}`)
   }
 
   const updateChartPrefs = (chartPrefs: ChartPrefs): void => {

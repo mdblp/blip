@@ -74,7 +74,7 @@ export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { user } = useAuth()
-  const isHcp = user.isUserHcp() && !isMobile
+  const isHcpOnDesktop = user.isUserHcp() && !isMobile
 
   const [selectedParameter, setSelectedParameter] = React.useState<ParameterConfig | null>(null)
 
@@ -106,7 +106,7 @@ export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
                     <TableCell align="right">{t('Unit')}</TableCell>
                   </>
                 }
-                {isHcp &&
+                {isHcpOnDesktop &&
                   <TableCell></TableCell>
                 }
               </TableRow>
@@ -140,7 +140,7 @@ export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
                       <TableCell align="right">{parameter.unit}</TableCell>
                     </>
                   }
-                  {isHcp &&
+                  {isHcpOnDesktop &&
                     <TableCell align="center" padding="none">
                       {hasMemo(parameter.name) &&
                         <IconButton
@@ -161,7 +161,7 @@ export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
         </TableContainer>
       </Card>
 
-      {isHcp && !!selectedParameter &&
+      {isHcpOnDesktop && !!selectedParameter &&
         <ParameterMemoDialog parameterName={selectedParameter.name} onDialogClose={handleClose} />
       }
     </>

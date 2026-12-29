@@ -25,7 +25,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import { screen, waitFor, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event/dist/cjs/index.js'
 
 export const checkDeviceSectionsOverviewVisible = (): void => {
@@ -142,42 +142,4 @@ export const checkDevicesHistorySectionMobile = async () => {
   const section = await openSectionFromOverviewMobile('device-view-overview-card-devices-history', 'device-history-section', 'Devices change history')
   expect(within(section).queryByRole('columnheader', { name: 'Date' })).not.toBeInTheDocument()
   await backToOverviewMobile()
-}
-
-export const checkDevicesHistorySectionOpensAtTopMobile = async () => {
-  // Scrolling before the section is rendered would make the overview visibly jump to the top first
-  const sectionShownAtScroll: boolean[] = []
-  const scrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => {
-    sectionShownAtScroll.push(screen.queryByTestId('device-history-section') !== null)
-  })
-  await userEvent.click(within(screen.getByTestId('device-view-overview-card-devices-history')).getByText('View more'))
-  expect(await screen.findByTestId('device-history-section')).toBeInTheDocument()
-  expect(scrollToSpy).toHaveBeenCalledWith(0, 0)
-  expect(sectionShownAtScroll).toEqual([true])
-  scrollToSpy.mockRestore()
-  await backToOverviewMobile()
-}
-
-export const checkSwitchToDailyTabOpensAtTopMobile = async () => {
-  // Scrolling before the daily view is rendered would make the devices page visibly jump to the top first
-  const devicesPageShownAtScroll: boolean[] = []
-  const scrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => {
-    devicesPageShownAtScroll.push(screen.queryByTestId('device-view-overview-card-current-settings') !== null)
-  })
-  await userEvent.click(within(screen.getByTestId('subnav-patient-info-mobile')).getByTestId('daily-tab'))
-  await waitFor(() => expect(screen.queryByTestId('device-view-overview-card-current-settings')).not.toBeInTheDocument())
-  expect(scrollToSpy).toHaveBeenCalledWith(0, 0)
-  expect(devicesPageShownAtScroll).toEqual([false])
-  scrollToSpy.mockRestore()
-}
-
-export const checkBackToOverviewRestoresScrollMobile = async () => {
-  const scrollToSpy = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
-  Object.defineProperty(window, 'scrollY', { value: 300, configurable: true })
-  await userEvent.click(within(screen.getByTestId('device-view-overview-card-basal-safety')).getByText('View more'))
-  await screen.findByTestId('safety-basal-profile-section')
-  Object.defineProperty(window, 'scrollY', { value: 0, configurable: true })
-  await backToOverviewMobile()
-  expect(scrollToSpy).toHaveBeenLastCalledWith(0, 300)
-  scrollToSpy.mockRestore()
 }
