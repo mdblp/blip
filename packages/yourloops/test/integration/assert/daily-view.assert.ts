@@ -107,7 +107,7 @@ import {
   ZEN_MODE_ID,
   ZEN_MODE_ID_WITH_GLY
 } from '../mock/data.api.mock'
-import { checkStatTooltip, checkTotalInsulinStatWidget } from './stats.assert'
+import { checkStatTooltip, checkStatTooltipOnTap, checkTotalInsulinStatWidget } from './stats.assert'
 import { resizeElement } from '../mock/window-resizer.mock'
 
 const TIME_IN_RANGE_TOOLTIP = 'Time In Range: Time spent in range, based on CGM readings.How we calculate this: (%) is the number of readings in range divided by all readings for this time period. (time) is 24 hours multiplied by % in range.'
@@ -374,6 +374,14 @@ export const checkDailyViewChartMobileLayout = async () => {
   expect(screen.getByTestId('poolBG-chart-label').getAttribute('transform')).toMatch(/^translate\(8,/)
   const chartWidth = Number(chartContainer.querySelector('svg').getAttribute('width'))
   expect(screen.getByTestId('poolBG_legend_bg').getAttribute('transform')).toMatch(new RegExp(String.raw`^translate\(${chartWidth - 8},`))
+
+  // Stats centered below the chart
+  expect(screen.getByTestId('patient-statistics').closest('.patient-data-sidebar')).toHaveStyle({ paddingLeft: '16px', paddingRight: '16px' })
+}
+
+export const checkDailyViewMobileStatTooltipOnTap = async () => {
+  const patientStatistics = within(await screen.findByTestId('patient-statistics', {}, { timeout: 3000 }))
+  await checkStatTooltipOnTap(patientStatistics, 'Time In Range', TIME_IN_RANGE_TOOLTIP)
 }
 
 export const checkDailyViewChartFooterIsNotDisplayed = () => {
