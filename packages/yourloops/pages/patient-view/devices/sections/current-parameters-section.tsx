@@ -111,7 +111,7 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
         rowSpacing={isMobile ? 2 : 4}
       >
         <Grid
-          size={{ xs: 12, sm: 6 }}
+          size={isMobile ? 12 : 6}
           sx={{ minWidth: 0, ...(isMobile && { display: 'flex', flexDirection: 'column', gap: 2 }) }}
         >
           {device.name == DeviceSystem.Dblg1
@@ -125,7 +125,7 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
         </Grid>
         <Grid
           data-testid="parameters-container"
-          size={{ xs: 12, sm: 6 }}>
+          size={isMobile ? 12 : 6}>
           <ParameterList parameters={parameters} />
         </Grid>
       </Grid>
