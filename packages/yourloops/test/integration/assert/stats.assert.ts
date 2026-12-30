@@ -26,7 +26,7 @@
  */
 
 import userEvent from '@testing-library/user-event'
-import { type BoundFunctions, type queries, screen, waitFor, within } from '@testing-library/react'
+import { type BoundFunctions, fireEvent, type queries, screen, waitFor, within } from '@testing-library/react'
 
 export const checkStatTooltip = async (patientStatistics: BoundFunctions<typeof queries>, infoIconLabel: string, expectedTextContent: string) => {
   const element = patientStatistics.getByText(infoIconLabel)
@@ -36,6 +36,20 @@ export const checkStatTooltip = async (patientStatistics: BoundFunctions<typeof 
   expect(tooltip).toHaveTextContent(expectedTextContent)
   await userEvent.unhover(infoIcon)
 
+  await waitFor(() => {
+    expect(screen.queryByTestId('stat-tooltip-content')).not.toBeInTheDocument()
+  }, { timeout: 3000 })
+}
+
+export const checkStatTooltipOnTap = async (patientStatistics: BoundFunctions<typeof queries>, infoIconLabel: string, expectedTextContent: string) => {
+  const element = patientStatistics.getByText(infoIconLabel)
+  // A tap is a click without hover
+  fireEvent.click(within(element).getByTestId('info-icon'))
+  const tooltip = await screen.findByTestId('stat-tooltip-content')
+  expect(tooltip).toHaveTextContent(expectedTextContent)
+
+  // A tap elsewhere closes it
+  fireEvent.click(document.body)
   await waitFor(() => {
     expect(screen.queryByTestId('stat-tooltip-content')).not.toBeInTheDocument()
   }, { timeout: 3000 })
