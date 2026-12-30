@@ -26,7 +26,16 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+const fs = require('fs')
+const path = require('path')
 const buildConfig = require('./server/config.app')
+
+// Declare each file so webpack rebuilds (and invalidates its cache) when a translation changes
+function readLocale(locale, file) {
+  const filePath = path.resolve(__dirname, 'locales', locale, file)
+  this.addDependency(filePath)
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'))
+}
 
 function localesLoader(source) {
   if (buildConfig.TEST) {
@@ -37,12 +46,9 @@ function localesLoader(source) {
   for (const locale in localesParams.resources) {
     if (Object.prototype.hasOwnProperty.call(localesParams.resources, locale)) {
       console.log(`Loading locale ${locale}`)
-      const main = require(`./locales/${locale}/translation.json`)
-      const params = require(`./locales/${locale}/parameter.json`)
-      const yourloops = require(`./locales/${locale}/yourloops.json`)
-      localesParams.resources[locale].main = main
-      localesParams.resources[locale].params = params
-      localesParams.resources[locale].yourloops = yourloops
+      localesParams.resources[locale].main = readLocale.call(this, locale, 'translation.json')
+      localesParams.resources[locale].params = readLocale.call(this, locale, 'parameter.json')
+      localesParams.resources[locale].yourloops = readLocale.call(this, locale, 'yourloops.json')
     }
   }
 
