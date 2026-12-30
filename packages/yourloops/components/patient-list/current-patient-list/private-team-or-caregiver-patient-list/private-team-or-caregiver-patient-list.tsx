@@ -39,8 +39,7 @@ import { useWindowDimensions } from '../../../../lib/custom-hooks/use-window-dim
 import { PatientListColumn } from '../../models/enums/patient-list.enum'
 import RemovePatientDialog from '../../../patient/remove-patient-dialog/remove-patient-dialog'
 import AnalyticsApi, { ElementType } from '../../../../lib/analytics/analytics.api'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface PrivateTeamOrCaregiverPatientListProps {
   patients: Patient[]
@@ -64,8 +63,7 @@ export const PrivateTeamOrCaregiverPatientList: FunctionComponent<PrivateTeamOrC
   const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({ pageSize: 10, page: 0 })
   const [sortModel, setSortModel] = useState<GridSortModel>([{ field: PatientListColumn.Patient, sort: 'asc' }])
 
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
 
   const handleSortChange = (model: GridSortModel) => {

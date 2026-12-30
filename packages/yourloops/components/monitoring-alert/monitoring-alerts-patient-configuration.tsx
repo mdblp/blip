@@ -37,8 +37,8 @@ import { useMonitoringAlertsPatientConfiguration } from './monitoring-alerts-pat
 import { MonitoringAlertsContentConfiguration } from './monitoring-alerts-content-configuration'
 import Chip from '@mui/material/Chip'
 import Alert from '@mui/material/Alert'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../buttons/mobile-button.styles'
 
 const useMonitoringAlertConfigurationStyles = makeStyles()((theme) => ({
   cancelButton: {
@@ -98,8 +98,7 @@ export const MonitoringAlertsPatientConfiguration: FC<MonitoringAlertsPatientCon
   const { classes } = useMonitoringAlertConfigurationStyles()
   const { t } = useTranslation()
   const { user } = useAuth()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const userBgUnit = user.settings?.units?.bg ?? Unit.MilligramPerDeciliter
 
@@ -152,7 +151,7 @@ export const MonitoringAlertsPatientConfiguration: FC<MonitoringAlertsPatientCon
             className={classes.cancelButton}
             variant="outlined"
             fullWidth={isMobile}
-            sx={isMobile ? { borderRadius: 4 } : undefined}
+            sx={isMobile ? mobileButtonSx : undefined}
             onClick={discardChanges}
             data-testid="monitoring-alert-config-cancel"
           >
@@ -169,7 +168,7 @@ export const MonitoringAlertsPatientConfiguration: FC<MonitoringAlertsPatientCon
             startIcon={<Save />}
             disabled={saveButtonDisabled}
             fullWidth={isMobile}
-            sx={isMobile ? { borderRadius: 4 } : undefined}
+            sx={isMobile ? mobileButtonSx : undefined}
             onClick={useTeamValues ? onResetToTeamParameters : save}
             data-testid="monitoring-alert-config-save"
           >
@@ -190,8 +189,7 @@ const MonitoringAlertsPatientApplyTeamButton: FC<MonitoringAlertsPatientApplyTea
 ) => {
   const { classes } = useApplyTeamButtonStyles()
   const { t } = useTranslation()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const applyCareTeamValuesChipLabel = useMemo(() => {
     if (!useTeamValues) {

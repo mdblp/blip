@@ -45,8 +45,8 @@ import { makeStyles } from 'tss-react/mui'
 import { Patient } from '../../../../../lib/patient/models/patient.model'
 import { useAuth } from '../../../../../lib/auth'
 import { inputBaseClasses } from '@mui/material/InputBase'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../../../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../../../../../components/buttons/mobile-button.styles'
 
 interface AdditionalInfoFormProps {
   patient: Patient
@@ -90,8 +90,7 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
   const alert = useAlert()
   const { updatePatientProfile } = usePatient()
   const { classes } = useStyles()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const [additionalPatientProfileForm, setAdditionalPatientProfileForm] = useState<PatientProfile>(patient.profile)
   const [errors, setErrors] = useState<Partial<Record<PatientProfileAdditionalInfoFormKey, string>>>({})
   const [saveInProgress, setSaveInProgress] = useState<boolean>(false)
@@ -364,7 +363,7 @@ export const AdditionalInfoForm: FC<AdditionalInfoFormProps> = (props) => {
             onClick={save}
             data-testid="additional-patient-profile-save"
             fullWidth={isMobile}
-            sx={isMobile ? { borderRadius: 4 } : { minWidth: 120 }}
+            sx={isMobile ? mobileButtonSx : { minWidth: 120 }}
           >
             {t('button-save')}
           </Button>

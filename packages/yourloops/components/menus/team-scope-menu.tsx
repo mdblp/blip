@@ -28,7 +28,6 @@
 import React, { type FunctionComponent, useState } from 'react'
 import Box from '@mui/material/Box'
 import { makeStyles } from 'tss-react/mui'
-import { useTheme } from '@mui/material/styles'
 import { type Team, useTeam } from '../../lib/team'
 import PersonIcon from '@mui/icons-material/Person'
 import { TeamType } from '../../lib/team/models/enums/team-type.enum'
@@ -37,7 +36,6 @@ import { useAlert } from '../utils/snackbar'
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined'
 import { useNavigate } from 'react-router-dom'
 import TeamUtils from '../../lib/team/team.util'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import Button from '@mui/material/Button'
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown'
 import Typography from '@mui/material/Typography'
@@ -53,6 +51,7 @@ import { logError } from '../../utils/error.util'
 import { errorTextFromException } from '../../lib/utils'
 import { TeamCreateDialog } from '../team/team-create-dialog'
 import { useMenuStyles } from './menu-style';
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 const classes = makeStyles()((theme) => ({
   sectionTitle: {
@@ -83,8 +82,7 @@ export const TeamScopeMenu: FunctionComponent = () => {
   const [showTeamCreationDialog, setShowTeamCreationDialog] = React.useState<boolean>(false)
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
   const isMenuOpen = !!anchorEl
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useIsMobile()
 
   const privateTeam = getPrivateTeam()
   const sortedMedicalTeams = TeamUtils.sortTeamsByName(getMedicalTeams())

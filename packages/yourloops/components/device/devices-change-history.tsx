@@ -49,7 +49,7 @@ import { formatDateWithMomentLongFormat, isEllipsisActive } from '../../lib/util
 import classes from './device.css'
 import Tooltip from '@mui/material/Tooltip'
 import { ChangeValue } from './change-value'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface DevicesChangeHistoryProps {
   goToDailySpecificDate: (date: number) => void
@@ -60,7 +60,7 @@ interface DevicesChangeHistoryProps {
 export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, goToDailySpecificDate, timezone }) => {
   const theme = useTheme()
   const { t } = useTranslation()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const onClickChangeDate = (date: number): void => {
     goToDailySpecificDate(date)

@@ -31,8 +31,7 @@ import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
 import React, { type FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface TableLineProps {
   label: string
@@ -47,8 +46,7 @@ interface TableLineProps {
 export const TableLine: FC<TableLineProps> = (props) => {
   const { label, value, hideDivider } = props
   const { t } = useTranslation()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <ListItem divider={!hideDivider} className="list-item">

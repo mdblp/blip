@@ -28,14 +28,13 @@
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import React, { type FC } from 'react'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { GenericListCard } from '../../../../../components/generic-list-card/generic-list-card'
 import { cardStyle } from '../../../../../components/overview-cards/card-style'
 import { type Patient } from '../../../../../lib/patient/models/patient.model'
 import { MISSING_NUMERIC_VALUE } from '../../../../../lib/language'
 import { PatientProfileCardLine } from '../../box/patient-profile-card-line'
+import { useIsMobile } from '../../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface PatientAdditionalInformationCardProps {
   patient: Patient
@@ -45,8 +44,7 @@ export const PatientAdditionalInformationCard: FC<PatientAdditionalInformationCa
   const { t } = useTranslation()
   const { classes: { cards, cardsHeader } } = cardStyle()
   const { profile } = patient
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
 
   const diet = profile.diet?.map((option) => t(option)).join(', ')

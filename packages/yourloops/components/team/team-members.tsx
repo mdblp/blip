@@ -34,8 +34,6 @@ import Table from '@mui/material/Table'
 import TableContainer from '@mui/material/TableContainer'
 import TableHead from '@mui/material/TableHead'
 import Button from '@mui/material/Button'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import TableBody from '@mui/material/TableBody'
 import GroupAddIcon from '@mui/icons-material/GroupAdd'
 
@@ -56,6 +54,8 @@ import Card from '@mui/material/Card'
 import TableCell from '@mui/material/TableCell'
 import TableRow from '@mui/material/TableRow'
 import { AddMemberDialog } from './team-member-add-dialog'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
+import { LANDSCAPE_MEDIA_QUERY, mobileButtonSx } from '../buttons/mobile-button.styles'
 
 const useStyles = makeStyles()((theme) => ({
   checkboxTableCellHeader: {
@@ -81,8 +81,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
   const { team } = props
   const teamHook = useTeam()
   const { classes } = useStyles()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const authContext = useAuth()
   const alert = useAlert()
   const loggedInUserId = authContext.user?.id
@@ -128,7 +127,14 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
   return (
     <>
       <div className={commonTeamClasses.root} data-testid="team-members">
-        <Box sx={isMobile ? { flexDirection: 'column', alignItems: 'flex-start' } : undefined}>
+        <Box
+          sx={isMobile ? {
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            // Title left, buttons right; both blocks keep the same bottom margin so their centers line up
+            [LANDSCAPE_MEDIA_QUERY]: { display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }
+          } : undefined}
+        >
           <Box className={commonTeamClasses.categoryHeader}
                sx={{ display: 'contents' }}>
             <CardHeader
@@ -152,7 +158,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
                 data-testid="add-member-button"
                 variant="contained"
                 color="primary"
-                sx={isMobile ? { flex: 1, borderRadius: 4 } : undefined}
+                sx={isMobile ? { ...mobileButtonSx, flex: 1 } : undefined}
                 startIcon={<GroupAddIcon />}
                 disableElevation
                 onClick={openInviteMemberDialog}

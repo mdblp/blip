@@ -28,12 +28,11 @@
 import Box from '@mui/material/Box'
 import { BgUnit } from 'medical-domain'
 import React, { FC } from 'react'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { DropdownWithLabel } from './dropdown-with-label'
 import { MonitoringAlertSubtitle } from './monitoring-alert-subtitle'
 import { MonitoringAlertTitle } from './monitoring-alert-title'
 import { TextNumberValueWithLabel } from './text-number-value-with-label'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface SingleAlertConfigurationProps {
   title: string
@@ -84,8 +83,7 @@ export const SingleAlertConfiguration: FC<SingleAlertConfigurationProps> = (prop
   } = props
 
   const hasTextFields = !!textFieldParams
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <>

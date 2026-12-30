@@ -28,7 +28,6 @@
 import React, { type FunctionComponent, useState } from 'react'
 import Box from '@mui/material/Box'
 import { useAuth } from '../../../lib/auth'
-import { useTheme } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { type Patient } from '../../../lib/patient/models/patient.model'
 import { TimeSpentOufOfRangeIcon } from '../../icons/diabeloop/time-spent-ouf-of-range-icon'
@@ -42,10 +41,10 @@ import {
   MonitoringAlertType
 } from '../ack-monitoring-alert-dialog/ack-monitoring-alert-dialog'
 import AnalyticsApi, { ElementType } from '../../../lib/analytics/analytics.api'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { makeStyles } from 'tss-react/mui'
 import Tooltip from '@mui/material/Tooltip'
 import { NoDataIcon } from '../../icons/diabeloop/no-data-icon'
+import { useIsMobile } from '../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface MonitoringAlertsCellProps {
   patient: Patient
@@ -72,10 +71,9 @@ const useStyles = makeStyles()((theme) => {
 
 export const MonitoringAlertsCell: FunctionComponent<MonitoringAlertsCellProps> = ({ patient }) => {
   const { t } = useTranslation()
-  const theme = useTheme()
   const { user } = useAuth()
   const { classes } = useStyles()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const isWeb = !isMobile
 
   const { monitoringAlerts, monitoringAlertsParameters } = patient

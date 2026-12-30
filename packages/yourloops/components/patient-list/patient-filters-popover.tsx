@@ -47,7 +47,7 @@ import { NoDataIcon } from '../icons/diabeloop/no-data-icon'
 import { MessageIcon } from '../icons/diabeloop/message-icon'
 import AnalyticsApi, { ElementType } from '../../lib/analytics/analytics.api'
 import { HyperglycemiaIcon } from '../icons/diabeloop/hyperglycemia-icon'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface PatientsFiltersDialogProps {
   anchorEl: Element
@@ -67,7 +67,7 @@ export const PatientFiltersPopover: FunctionComponent<PatientsFiltersDialogProps
   const { t } = useTranslation()
   const { filters: patientsFiltersContext, updatePatientsFilters } = usePatientListContext()
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const isWeb = !isMobile
   const { classes } = useStyles()
 

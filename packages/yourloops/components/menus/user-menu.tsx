@@ -37,9 +37,7 @@ import PermContactCalendarIcon from '@mui/icons-material/PermContactCalendar'
 import StethoscopeIcon from '../icons/stethoscope-icon'
 import AccountCircleIcon from '@mui/icons-material/AccountCircle'
 
-import { useTheme } from '@mui/material/styles'
 import { makeStyles } from 'tss-react/mui'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import Box from '@mui/material/Box'
 import Divider from '@mui/material/Divider'
 import ListItemIcon from '@mui/material/ListItemIcon'
@@ -60,6 +58,7 @@ import { AppUserRoute } from '../../models/enums/routes.enum'
 import { getUserName } from '../../lib/auth/user.util'
 import { useMenuStyles } from './menu-style';
 import { CountryCode } from '../../lib/auth/models/country.model'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 const classes = makeStyles()(() => ({
   typography: {
@@ -77,8 +76,7 @@ function UserMenu(): JSX.Element {
   const { classes: { typography } } = classes()
   const { classes: { dividerDesktop, dividerMobile, menu, menuItemMobile } } = useMenuStyles()
   const navigate = useNavigate()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useIsMobile()
   const [tooltipText, setTooltipText] = useState<string>('')
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
   const opened = !!anchorEl

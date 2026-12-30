@@ -41,14 +41,14 @@ import {
 } from './current-patient-list/private-team-or-caregiver-patient-list/private-team-or-caregiver-patient-list'
 import { useParams } from 'react-router-dom'
 import TeamUtils from '../../lib/team/team.util'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 export const PatientListPage: FunctionComponent = () => {
   const theme = useTheme()
   const { t } = useTranslation('yourloops')
   const paramHook = useParams()
   const { teamId } = paramHook as { teamId: string }
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const {
     selectedTab,

@@ -27,18 +27,16 @@
 
 import React, { type FC } from 'react'
 import { Patient } from '../../../lib/patient/models/patient.model'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { PatientProfileViewDesktop } from './patient-profile-view-desktop'
 import { PatientProfileSectionsOverview } from './patient-profile-sections-overview'
+import { useIsMobile } from '../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface PatientProfileViewProps {
   patient: Patient
 }
 
 export const PatientProfileView: FC<PatientProfileViewProps> = ({ patient }) => {
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <>

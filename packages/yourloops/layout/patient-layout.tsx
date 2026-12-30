@@ -39,17 +39,15 @@ import { AppUserRoute } from '../models/enums/routes.enum'
 import usePatient from '../lib/patient/patient.hook'
 import { useAuth } from '../lib/auth'
 import { PatientProvider } from '../lib/patient/patient.provider'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { UserAccountSectionsOverview } from '../pages/user-account/user-account-sections-overview'
 import { AccountSection } from '../pages/user-account/sections/account-section/account-section'
 import { DataSharingSection } from '../pages/user-account/sections/data-sharing-section/data-sharing-section'
 import { CountryCode } from '../lib/auth/models/country.model'
+import { useIsMobile } from '../lib/custom-hooks/use-is-mobile.hook'
 
 export const PatientLayout: FC = () => {
   const { patient } = usePatient()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { user } = useAuth()
   const shouldDisplayUserAccountSectionsOverview = isMobile && user.isUserPatient() && user.settings.country === CountryCode.France
 

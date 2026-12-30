@@ -27,7 +27,6 @@
 
 import React, { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { useTheme } from '@mui/material/styles'
 import { makeStyles } from 'tss-react/mui'
 
 import Box from '@mui/material/Box'
@@ -42,11 +41,11 @@ import InputLabel from '@mui/material/InputLabel'
 import Link from '@mui/material/Link'
 import Select from '@mui/material/Select'
 import TextField from '@mui/material/TextField'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { type Team } from '../../lib/team'
 import { PhonePrefixCode } from '../../lib/utils'
 import { ExternalFilesService } from '../../lib/external-files/external-files.service'
 import { useTeamCreateEdit } from './team-create-edit.hook'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 export interface TeamCreateDialogProps {
   onSaveTeam: (createdTeam: Partial<Team> | null) => void
@@ -69,9 +68,8 @@ const modalStyles = makeStyles()((theme) => {
 export const TeamCreateDialog: FC<TeamCreateDialogProps> = (props: TeamCreateDialogProps) => {
   const { onSaveTeam } = props
   const { classes } = modalStyles()
-  const theme = useTheme()
   const { t } = useTranslation('yourloops')
-  const isXSBreakpoint: boolean = useMediaQuery(theme.breakpoints.only('xs'))
+  const isXSBreakpoint: boolean = useIsMobile()
 
   const termsOfUseUrl = ExternalFilesService.getTermsOfUseUrl()
 

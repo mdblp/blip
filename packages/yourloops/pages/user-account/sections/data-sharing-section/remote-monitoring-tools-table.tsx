@@ -44,8 +44,7 @@ import { formatDate } from 'dumb'
 import moment from 'moment-timezone'
 import { RemoteMonitoringAvatar } from '../../remote-monitoring-avatar'
 import { useDataSharingHook } from './data-sharing.hook'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface RemoteMonitoringToolsTableProps {
   consents: ExternalConsent[]
@@ -71,8 +70,7 @@ export const RemoteMonitoringToolsTable: FC<RemoteMonitoringToolsTableProps> = (
   const { consents, patientId, refresh } = props
   const { t } = useTranslation()
   const { classes } = useStyles()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { getRemoteMonitoringToolLabel } = useDataSharingHook()
 
   const [consentToRevoke, setConsentToRevoke] = React.useState<ExternalConsent>(null)

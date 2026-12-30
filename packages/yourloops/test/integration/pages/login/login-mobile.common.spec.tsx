@@ -35,10 +35,7 @@ import {
   testLoginWithAppStateWithoutPartnerState,
   testLoginWithoutAppState
 } from '../../use-cases/login'
-
-jest.mock('@mui/material/useMediaQuery', () => {
-  return () => true
-})
+import { mockMobileLandscapeScreen, mockMobileScreen, mockTabletLandscapeScreen } from '../../mock/mobile-screen.mock'
 
 describe('Login page mobile view', () => {
   const loginWithRedirectMock = jest.fn()
@@ -49,6 +46,7 @@ describe('Login page mobile view', () => {
       user: undefined,
       loginWithRedirect: loginWithRedirectMock
     })
+    mockMobileScreen()
   })
 
   it('should render entire page with correct elements', async () => {
@@ -117,5 +115,23 @@ describe('Login page mobile view', () => {
     renderPage('/login?test=test')
 
     await testLoginWithoutAppState(loginWithRedirectMock)
+  })
+
+  it('should keep the mobile layout when the phone is in landscape', async () => {
+    mockMobileLandscapeScreen()
+    renderPage('/login')
+
+    await waitFor(() => {
+      checkFooterForUserNotLoggedIn(true, false)
+    })
+  })
+
+  it('should display the desktop layout on a tablet in landscape', async () => {
+    mockTabletLandscapeScreen()
+    renderPage('/login')
+
+    await waitFor(() => {
+      checkFooterForUserNotLoggedIn(false, false)
+    })
   })
 })

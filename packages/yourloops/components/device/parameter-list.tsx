@@ -46,8 +46,7 @@ import { ParameterMemoDialog } from '../dialogs/parameter-memo-dialog'
 import { useAuth } from '../../lib/auth'
 import metrics from '../../lib/metrics'
 import { formatNumberForLang } from '../../lib/language'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface ParameterListProps {
   parameters: ParameterConfig[]
@@ -71,8 +70,7 @@ const PARAMETERS_WITH_MEMO = new Set([
 
 export const ParameterList: FC<ParameterListProps> = ({ parameters }) => {
   const { t } = useTranslation()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { user } = useAuth()
   const isHcpOnDesktop = user.isUserHcp() && !isMobile
 

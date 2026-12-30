@@ -40,8 +40,7 @@ import { MonitoringAlertsSection } from './sections/monitoring-alerts-section'
 import Card from '@mui/material/Card'
 import SpinningLoader from '../../components/loaders/spinning-loader'
 import { TeamInformation } from '../../components/team/team-information'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 export const CareTeamSettingsPage: FC = () => {
   const { getTeam } = useTeam()
@@ -52,8 +51,7 @@ export const CareTeamSettingsPage: FC = () => {
   const isUserHcp = user?.isUserHcp()
 
   const { t } = useTranslation('yourloops')
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   setPageTitle(t('header-tab-care-team-settings'))
 

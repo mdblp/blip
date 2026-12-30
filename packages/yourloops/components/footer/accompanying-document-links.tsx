@@ -34,18 +34,16 @@ import { type User } from '../../lib/auth'
 import { footerWebStyle } from './footer'
 import { footerMobileStyle } from './footer-mobile'
 import { ExternalFilesService } from '../../lib/external-files/external-files.service'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material/styles'
 import { commonStyleFooter } from './shared/footer-style'
 import { FooterLink } from './footer-link'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 const AccompanyingDocumentLinks: FunctionComponent<{ user: User }> = ({ user }) => {
   const { t } = useTranslation('yourloops')
-  const themeMobile = useTheme()
   const { classes: { separator } } = footerWebStyle()
   const { classes: { separatorMobile } } = footerMobileStyle({})
   const { classes: { commonLink } } = commonStyleFooter()
-  const isMobile = useMediaQuery(themeMobile.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const trainingUrl = ExternalFilesService.getTrainingUrl(user?.role)
 

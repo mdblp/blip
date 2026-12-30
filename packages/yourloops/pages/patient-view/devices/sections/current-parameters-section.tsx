@@ -48,8 +48,8 @@ import { DownloadDocumentButton } from '../../../../components/buttons/download-
 import { getIfuDocumentName } from '../../../../lib/medical-files/medical-files.utils'
 import Tooltip from '@mui/material/Tooltip'
 import { useAuth } from '../../../../lib/auth'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { DeviceSectionContainer } from './device-section-container'
+import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface CurrentParametersSectionProps {
   pumpSettings: PumpSettings
@@ -57,7 +57,7 @@ interface CurrentParametersSectionProps {
 
 export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pumpSettings }) => {
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { t, i18n } = useTranslation()
   const { device, pump, cgm, parameters, mobileApplication } = pumpSettings.payload
   const { user } = useAuth()
@@ -111,7 +111,7 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
         rowSpacing={isMobile ? 2 : 4}
       >
         <Grid
-          size={{ xs: 12, sm: 6 }}
+          size={isMobile ? 12 : 6}
           sx={{ minWidth: 0, ...(isMobile && { display: 'flex', flexDirection: 'column', gap: 2 }) }}
         >
           {device.name == DeviceSystem.Dblg1
@@ -125,7 +125,7 @@ export const CurrentParametersSection: FC<CurrentParametersSectionProps> = ({ pu
         </Grid>
         <Grid
           data-testid="parameters-container"
-          size={{ xs: 12, sm: 6 }}>
+          size={isMobile ? 12 : 6}>
           <ParameterList parameters={parameters} />
         </Grid>
       </Grid>

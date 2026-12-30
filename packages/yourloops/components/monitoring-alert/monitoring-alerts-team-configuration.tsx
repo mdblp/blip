@@ -34,8 +34,8 @@ import { type MonitoringAlertsParameters, Unit } from 'medical-domain'
 import { Save } from '@mui/icons-material'
 import { MonitoringAlertsContentConfiguration } from './monitoring-alerts-content-configuration'
 import { useMonitoringAlertsContentConfiguration } from './monitoring-alerts-content-configuration.hook'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../buttons/mobile-button.styles'
 
 export interface MonitoringAlertsTeamConfigurationProps {
   displayInReadonly: boolean
@@ -54,8 +54,7 @@ export const MonitoringAlertsTeamConfiguration: FC<MonitoringAlertsTeamConfigura
 ) => {
   const { t } = useTranslation()
   const { user } = useAuth()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const userBgUnit = user.settings?.units?.bg ?? Unit.MilligramPerDeciliter
 
@@ -94,7 +93,7 @@ export const MonitoringAlertsTeamConfiguration: FC<MonitoringAlertsTeamConfigura
             color="primary"
             disableElevation
             fullWidth={isMobile}
-            sx={isMobile ? { borderRadius: 4 } : undefined}
+            sx={isMobile ? mobileButtonSx : undefined}
             startIcon={<Save />}
             disabled={saveButtonDisabled}
             onClick={save}

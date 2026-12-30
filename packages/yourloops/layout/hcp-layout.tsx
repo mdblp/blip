@@ -36,12 +36,11 @@ import { PatientListPage } from '../components/patient-list/patient-list-page'
 import { Team, TeamContextProvider, useTeam } from '../lib/team'
 import { ScopedPatientData } from '../components/patient-data/scoped-patient-data'
 import { ScopedDashboardLayout } from './scoped-dashboard-layout'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material/styles'
 import { CareTeamSettingsSectionsOverview } from '../pages/care-team-settings/care-team-settings-sections-overview'
 import { TeamInformation } from '../components/team/team-information'
 import TeamMembers from '../components/team/team-members'
 import { MonitoringAlertsSection } from '../pages/care-team-settings/sections/monitoring-alerts-section'
+import { useIsMobile } from '../lib/custom-hooks/use-is-mobile.hook'
 
 export const LOCAL_STORAGE_SELECTED_TEAM_ID_KEY = 'selectedTeamId'
 
@@ -81,8 +80,7 @@ const HcpLayout: FunctionComponent = () => {
     return getFallbackTeamId()
   }, [getFallbackTeamId])
   const team = getTeam(teamId)
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <Routes>

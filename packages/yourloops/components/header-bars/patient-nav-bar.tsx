@@ -29,10 +29,9 @@ import React, { type FunctionComponent, memo } from 'react'
 import { type Patient } from '../../lib/patient/models/patient.model'
 import Box from '@mui/material/Box'
 import { type PatientView } from '../../enum/patient-view.enum'
-import useMediaQuery from '@mui/material/useMediaQuery';
 import { PatientNavBarTabs } from './patient-nav-bar-tabs'
-import { useTheme } from '@mui/material/styles'
 import { PatientNavBarMobile } from './patient-nav-bar-mobile'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface PatientNavBarProps {
   currentPatientView: PatientView
@@ -52,8 +51,7 @@ const PatientNavBar: FunctionComponent<PatientNavBarProps> = (props) => {
     onClickPrint
   } = props
 
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <Box

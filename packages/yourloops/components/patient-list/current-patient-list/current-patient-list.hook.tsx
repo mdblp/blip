@@ -58,8 +58,7 @@ import {
   sortByMonitoringAlertsCount,
   sortByUserName
 } from '../utils/sort-comparators.util'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface CurrentPatientListProps {
   patients: Patient[]
@@ -84,8 +83,7 @@ export const useCurrentPatientListHook = (props: CurrentPatientListProps): Curre
   const { getFlagPatients } = useAuth()
   const navigate = useNavigate()
   const noDataLabel = t('N/A')
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const flaggedPatients = getFlagPatients()
   const sortedPatients = PatientUtils.computeFlaggedPatients(patients, flaggedPatients).sort(sortByUserName)
