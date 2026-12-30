@@ -5,12 +5,12 @@ const DEFAULT_MOBILE_HEIGHT_PX = 800
 
 // Use hover = 'hover' for a narrow window on a computer with a mouse
 export const mockMobileScreen = (hover: 'none' | 'hover' = 'none') => {
-  mockScreen({ width: DEFAULT_MOBILE_WIDTH_PX, hover })
+  mockScreen({ width: DEFAULT_MOBILE_WIDTH_PX, height: DEFAULT_MOBILE_HEIGHT_PX, orientation: 'portrait', hover })
 }
 
-// A phone turned to landscape: its width is above the mobile breakpoint
+// A phone turned to landscape
 export const mockMobileLandscapeScreen = () => {
-  mockScreen({ width: DEFAULT_MOBILE_HEIGHT_PX, height: DEFAULT_MOBILE_WIDTH_PX, orientation: 'landscape', hover: 'none', pointer: 'coarse' })
+  mockScreen({ width: DEFAULT_MOBILE_HEIGHT_PX, height: DEFAULT_MOBILE_WIDTH_PX, orientation: 'landscape', hover: 'none' })
 }
 
 const mockScreen = (values: Record<string, string | number>) => {

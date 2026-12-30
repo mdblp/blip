@@ -36,7 +36,6 @@ import {
   testLoginWithoutAppState
 } from '../../use-cases/login'
 import { mockMobileLandscapeScreen, mockMobileScreen } from '../../mock/mobile-screen.mock'
-import { checkRotateDeviceOverlay } from '../../assert/rotate-device-overlay.assert'
 
 describe('Login page mobile view', () => {
   const loginWithRedirectMock = jest.fn()
@@ -69,7 +68,6 @@ describe('Login page mobile view', () => {
     expect(languageSelector).toBeVisible()
 
     checkFooterForUserNotLoggedIn(true, false)
-    await checkRotateDeviceOverlay(false)
 
     // More info link should disappear if language is french
     fireEvent.mouseDown(within(languageSelector).getByRole('combobox', { hidden: true }))
@@ -119,11 +117,12 @@ describe('Login page mobile view', () => {
     await testLoginWithoutAppState(loginWithRedirectMock)
   })
 
-  it('should keep the mobile layout and ask to turn the phone to portrait when it is in landscape', async () => {
+  it('should display the desktop layout when the phone is in landscape', async () => {
     mockMobileLandscapeScreen()
     renderPage('/login')
 
-    await checkRotateDeviceOverlay(true)
-    checkFooterForUserNotLoggedIn(true, false)
+    await waitFor(() => {
+      checkFooterForUserNotLoggedIn(false, false)
+    })
   })
 })

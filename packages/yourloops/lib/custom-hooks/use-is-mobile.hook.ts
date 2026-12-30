@@ -28,24 +28,9 @@
 import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTheme } from '@mui/material/styles'
 
-// A phone turned to landscape: its height is below the mobile breakpoint.
-// The touch screen check keeps a short desktop window out of it.
-const getPhoneLandscapeQuery = (maxSizePx: number): string => {
-  return `(orientation: landscape) and (max-height: ${maxSizePx}px) and (pointer: coarse)`
-}
-
-// Same value as theme.breakpoints.down('sm')
-const getMobileMaxSizePx = (smBreakpointPx: number): number => smBreakpointPx - 0.05
-
-// True on a phone, whatever its orientation, so the mobile layout stays in place when the phone is turned
+// Mobile view on a narrow screen in portrait only: a phone turned to landscape gets the desktop view
 // noSsr: get the right value on first render, e.g. the initial daily date depends on it
 export const useIsMobile = (): boolean => {
   const theme = useTheme()
-  const maxSizePx = getMobileMaxSizePx(theme.breakpoints.values.sm)
-  return useMediaQuery(`(max-width: ${maxSizePx}px), ${getPhoneLandscapeQuery(maxSizePx)}`, { noSsr: true })
-}
-
-export const useIsPhoneLandscape = (): boolean => {
-  const theme = useTheme()
-  return useMediaQuery(getPhoneLandscapeQuery(getMobileMaxSizePx(theme.breakpoints.values.sm)), { noSsr: true })
+  return useMediaQuery(`${theme.breakpoints.down('sm')} and (orientation: portrait)`, { noSsr: true })
 }

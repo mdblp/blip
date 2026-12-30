@@ -59,7 +59,6 @@ import { SignupInformationPage } from '../pages/signup-information/signup-inform
 import { DblCommunicationPage } from '../pages/dbl-communication/dbl-communication'
 import { useQueryParams } from '../lib/custom-hooks/query-params.hook'
 import { useIsMobile } from '../lib/custom-hooks/use-is-mobile.hook'
-import { RotateDeviceOverlay } from '../components/rotate-device-overlay'
 
 const muiCache = createCache({
   key: 'mui',
@@ -211,7 +210,6 @@ export const MainLobby: FC = () => {
                 </Box>
               </SnackbarContextProvider>
               {isMobile ? <FooterMobile /> : <Footer />}
-              <RotateDeviceOverlay />
             </ThemeProvider>
           </TssCacheProvider>
         </CacheProvider>

@@ -653,7 +653,6 @@
   "revoke-consent": "Revoke consent",
   "revoke-consent-consequences": "Your data will no longer be transmitted to {{appName}}.",
   "revoke-consent-question": "Do you want to revoke the access of the application <strong>{{appName}}</strong> to your data?",
-  "rotate-device-to-portrait": "Please turn your phone to portrait mode to use YourLoops.",
   "safety-basal-profile": "Basal safety profile",
   "safety-basal-profile-values-not-available": "The basal safety profile values are not available.",
   "safety-basal-profile-values-not-available-update-dblg1": "The basal safety profile values are not available due to an outdated software version of the DBLG1. Updating the software version may resolve the issue.",
