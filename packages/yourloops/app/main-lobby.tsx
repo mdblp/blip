@@ -29,12 +29,11 @@ import React, { type FC, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth0 } from '@auth0/auth0-react'
 
-import { ThemeProvider, useTheme } from '@mui/material/styles'
+import { ThemeProvider } from '@mui/material/styles'
 import { CacheProvider } from '@emotion/react'
 import { GlobalStyles, TssCacheProvider } from 'tss-react'
 import createCache from '@emotion/cache'
 import CssBaseline from '@mui/material/CssBaseline'
-import useMediaQuery from '@mui/material/useMediaQuery'
 
 import { useAuth, type User } from '../lib/auth'
 import { getTheme } from '../components/theme'
@@ -59,6 +58,8 @@ import { useScrollToTopAfterViewMore } from '../components/buttons/view-more-lin
 import { SignupInformationPage } from '../pages/signup-information/signup-information-page'
 import { DblCommunicationPage } from '../pages/dbl-communication/dbl-communication'
 import { useQueryParams } from '../lib/custom-hooks/query-params.hook'
+import { useIsMobile } from '../lib/custom-hooks/use-is-mobile.hook'
+import { RotateDeviceOverlay } from '../components/rotate-device-overlay'
 
 const muiCache = createCache({
   key: 'mui',
@@ -150,8 +151,7 @@ export const MainLobby: FC = () => {
   const { fetchingUser, isLoggedIn, logout, setAppStateJson, user } = useAuth()
   const location = useLocation()
   const queryParams = useQueryParams()
-  const themeMobile = useTheme()
-  const isMobile = useMediaQuery(themeMobile.breakpoints.down('sm'));
+  const isMobile = useIsMobile()
   const language = getCurrentLang()
 
   const currentRoute = location.pathname
@@ -211,6 +211,7 @@ export const MainLobby: FC = () => {
                 </Box>
               </SnackbarContextProvider>
               {isMobile ? <FooterMobile /> : <Footer />}
+              <RotateDeviceOverlay />
             </ThemeProvider>
           </TssCacheProvider>
         </CacheProvider>

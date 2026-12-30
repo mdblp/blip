@@ -32,8 +32,7 @@ import { PatientListColumn } from '../../components/patient-list/models/enums/pa
 import { type GridColumnVisibilityModel } from '@mui/x-data-grid'
 import { useAuth } from '../auth'
 import { ConfigService } from '../config/config.service'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material/styles'
+import { useIsMobile } from '../custom-hooks/use-is-mobile.hook'
 
 const DEFAULT_FILTERS = {
   pendingEnabled: false,
@@ -76,8 +75,7 @@ export const usePatientListProviderHook = (): PatientListContextResult => {
   const { user, updatePreferences } = useAuth()
   const isUserHcp = user.isUserHcp()
 
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const getColumnPreference = (columnName: PatientListColumn): boolean => {
     const userPreferredColumns = user.preferences?.patientsListSortedOptionalColumns

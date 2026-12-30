@@ -35,7 +35,6 @@ import Box from '@mui/material/Box'
 import TextField from '@mui/material/TextField'
 import Grid from '@mui/material/Grid'
 import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTranslation } from 'react-i18next'
 import { InputAdornment } from "@mui/material"
 import Button from '@mui/material/Button'
@@ -54,6 +53,7 @@ import { AdaptAlertsDialog } from '../dialog/adapt-alerts-dialog'
 import { RangeVisualizationChart } from '../charts/range-visualization-chart'
 import { Gender } from '../../../../lib/auth/models/enums/gender.enum'
 import AnalyticsApi, { ElementType } from '../../../../lib/analytics/analytics.api'
+import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface RangeSectionProps {
   patient: Patient
@@ -113,7 +113,7 @@ const CLOSING_DIALOG_DELAY_MS = 300
 export const RangeSection: FC<RangeSectionProps> = (props) => {
   const { patient } = props
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { t } = useTranslation('yourloops')
   const alert = useAlert()
   const { user } = useAuth()

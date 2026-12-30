@@ -35,10 +35,8 @@ import {
   testLoginWithAppStateWithoutPartnerState,
   testLoginWithoutAppState
 } from '../../use-cases/login'
-
-jest.mock('@mui/material/useMediaQuery', () => {
-  return () => true
-})
+import { mockMobileLandscapeScreen, mockMobileScreen } from '../../mock/mobile-screen.mock'
+import { checkRotateDeviceOverlay } from '../../assert/rotate-device-overlay.assert'
 
 describe('Login page mobile view', () => {
   const loginWithRedirectMock = jest.fn()
@@ -49,6 +47,7 @@ describe('Login page mobile view', () => {
       user: undefined,
       loginWithRedirect: loginWithRedirectMock
     })
+    mockMobileScreen()
   })
 
   it('should render entire page with correct elements', async () => {
@@ -70,6 +69,7 @@ describe('Login page mobile view', () => {
     expect(languageSelector).toBeVisible()
 
     checkFooterForUserNotLoggedIn(true, false)
+    await checkRotateDeviceOverlay(false)
 
     // More info link should disappear if language is french
     fireEvent.mouseDown(within(languageSelector).getByRole('combobox', { hidden: true }))
@@ -117,5 +117,13 @@ describe('Login page mobile view', () => {
     renderPage('/login?test=test')
 
     await testLoginWithoutAppState(loginWithRedirectMock)
+  })
+
+  it('should keep the mobile layout and ask to turn the phone to portrait when it is in landscape', async () => {
+    mockMobileLandscapeScreen()
+    renderPage('/login')
+
+    await checkRotateDeviceOverlay(true)
+    checkFooterForUserNotLoggedIn(true, false)
   })
 })

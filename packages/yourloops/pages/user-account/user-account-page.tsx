@@ -35,16 +35,14 @@ import { UserAccountSection } from './models/enums/user-account-section.enum'
 import { AccountSection } from './sections/account-section/account-section'
 import { DataSharingSection } from './sections/data-sharing-section/data-sharing-section'
 import Grid from '@mui/material/Grid'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { UserAccountMenu } from './user-account-menu'
 import { CountryCode } from '../../lib/auth/models/country.model'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 export const UserAccountPage: FunctionComponent = () => {
   const { t } = useTranslation('yourloops')
   const { user } = useAuth()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const shouldDisplayMenu = user.isUserPatient() && user.settings.country === CountryCode.France
 

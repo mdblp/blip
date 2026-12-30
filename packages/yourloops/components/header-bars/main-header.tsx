@@ -26,10 +26,9 @@
  */
 
 import React, { Dispatch, type FC, SetStateAction } from 'react'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery';
 import { MainHeaderMobileMemoized } from './main-header-mobile'
 import { MainHeaderDesktopMemoized } from './main-header-desktop'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface MainHeaderProps {
   setMainHeaderHeight: Dispatch<SetStateAction<number>>
@@ -37,8 +36,7 @@ interface MainHeaderProps {
 
 const MainHeader: FC<MainHeaderProps> = (props) => {
   const { setMainHeaderHeight } = props
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <>

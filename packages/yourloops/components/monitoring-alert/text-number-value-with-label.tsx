@@ -31,8 +31,7 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { Unit } from 'medical-domain'
 import React, { FC } from 'react'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface TextNumberValueWithLabelProps {
   dataTestId: string
@@ -64,8 +63,7 @@ export const TextNumberValueWithLabel: FC<TextNumberValueWithLabelProps> = (prop
     onChange
   } = props
 
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const hasError = !!errorMessage
   const inputStep = unit === Unit.MilligramPerDeciliter ? INPUT_STEP_MGDL : INPUT_STEP_MMOLL
 

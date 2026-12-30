@@ -34,14 +34,12 @@ import { useAuth } from '../../../../lib/auth'
 import SpinningLoader from '../../../../components/loaders/spinning-loader'
 import { RemoteMonitoringTools } from './remote-monitoring-tools'
 import { useDataSharingHook } from './data-sharing.hook'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
 
 export const DataSharingSection: FC = () => {
   const { t } = useTranslation()
   const { user } = useAuth()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const userId = user.id
 

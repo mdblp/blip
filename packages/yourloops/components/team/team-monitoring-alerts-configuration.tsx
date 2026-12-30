@@ -42,8 +42,7 @@ import { useParams } from 'react-router-dom'
 import { logError } from '../../utils/error.util'
 import { errorTextFromException } from '../../lib/utils'
 import CardHeader from '@mui/material/CardHeader'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 export interface TeamMonitoringAlertsConfigurationProps {
   team: Team
@@ -52,8 +51,7 @@ export interface TeamMonitoringAlertsConfigurationProps {
 function TeamMonitoringAlertsConfiguration(props: TeamMonitoringAlertsConfigurationProps): JSX.Element {
   const { team } = props
   const { classes: commonTeamClasses } = commonComponentStyles()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { t } = useTranslation('yourloops')
   const { refresh } = usePatientsContext()
   const alert = useAlert()

@@ -34,8 +34,8 @@ import { useTheme } from '@mui/material/styles'
 import React, { type FC, PropsWithChildren } from 'react'
 import { makeStyles } from 'tss-react/mui'
 import { TableLine } from './table-line'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { TableLineWithChildren } from './table-line-with-children'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface GenericListCardProps extends PropsWithChildren {
   title: string,
@@ -67,7 +67,7 @@ export const GenericListCard: FC<GenericListCardProps> = (props) => {
   const { title, tableLines = [], headerAction, children } = props
   const childrenCount = React.Children.count(children)
   const isCustom = childrenCount > 0
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <Card

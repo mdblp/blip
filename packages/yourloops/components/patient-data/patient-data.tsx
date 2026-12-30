@@ -64,7 +64,6 @@ import 'tideline/css/tideline.less'
 import { getDailyVisibleDuration } from 'tideline'
 import 'blip/app/style.less'
 import { getPageTitleByPatientView } from './patient-data.utils'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { CurrentParametersSection } from '../../pages/patient-view/devices/sections/current-parameters-section'
 import { SafetyBasalProfileSection } from '../../pages/patient-view/devices/sections/safety-basal-profile-section'
 import {
@@ -76,6 +75,7 @@ import { RangeSection } from '../../pages/patient-view/patient-profile/sections/
 import {
   PatientPersonalInformationSection
 } from '../../pages/patient-view/patient-profile/sections/personal-information/patient-personal-information-section'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface PatientDataProps {
   patient: Patient
@@ -86,8 +86,7 @@ export const PatientData: FunctionComponent<PatientDataProps> = ({ patient }: Pa
   const theme = useTheme()
   const { t } = useTranslation()
   const patientIdForWhichDataHasBeenFetched = useRef(null)
-  // noSsr: get the right value on first render, the initial daily date depends on it
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'), { noSsr: true })
+  const isMobile = useIsMobile()
   const { teamId } = useParams()
   const { getAndClearAppState, user } = useAuth()
   const [appState, setAppState] = useState<AppState | null>(null)

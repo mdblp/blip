@@ -59,13 +59,12 @@ import {
   SaveRounded
 } from '@mui/icons-material'
 import Button from '@mui/material/Button'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import Alert from '@mui/material/Alert'
 import { Chip } from '@mui/material'
 import IconActionButton from '../buttons/icon-action'
 import { formatCode } from '../../utils/format.utils'
 import { useTeamCreateEdit } from './team-create-edit.hook'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 const useStyles = makeStyles()((theme) => ({
   fieldItem: {
@@ -88,8 +87,7 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
   const teamHook = useTeam()
   const alert = useAlert()
   const { classes } = useStyles()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const authContext = useAuth()
   const loggedInUserId = authContext.user?.id
   const isUserPatient = authContext.user?.isUserPatient()

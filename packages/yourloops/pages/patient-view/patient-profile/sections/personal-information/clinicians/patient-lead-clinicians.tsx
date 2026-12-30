@@ -52,9 +52,8 @@ import { usePatientsContext } from '../../../../../../lib/patient/patients.provi
 import SpinningLoader from '../../../../../../components/loaders/spinning-loader'
 import { usePatient } from '../../../../../../lib/patient/patient.provider'
 import AnalyticsApi, { ElementType } from '../../../../../../lib/analytics/analytics.api'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { PersonCard, PersonCardLine } from '../../../../../../components/person-card/person-card'
+import { useIsMobile } from '../../../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface PatientLeadCliniciansProps {
   patientId: string
@@ -79,8 +78,7 @@ export const PatientLeadClinicians: FC<PatientLeadCliniciansProps> = (props) => 
   const { patientId, patientProfile, leadClinicians } = props
   const { t } = useTranslation()
   const { classes } = useStyles()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { user } = useAuth()
   const { refresh: refreshHcp, refreshInProgress: refreshInProgressHcp } = usePatientsContext()
   const { refresh: refreshPatient, refreshInProgress: refreshInProgressPatient } = usePatient()

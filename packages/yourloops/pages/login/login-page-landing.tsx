@@ -26,8 +26,6 @@
  */
 
 import React, { type FunctionComponent, useEffect } from 'react'
-import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material'
 import { AppState, useAuth0 } from '@auth0/auth0-react'
 import { useNavigate } from 'react-router-dom'
 import { useAlert } from '../../components/utils/snackbar'
@@ -41,14 +39,14 @@ import { setPageTitle } from '../../lib/utils'
 import { Auth0Error } from '../../lib/auth/models/enums/auth0-error.enum'
 import { LoginQueryParam } from '../../lib/auth/models/enums/login-query-param.enum'
 import { useLogin } from './login.hook'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 export const LoginPageLanding: FunctionComponent = () => {
   const { t } = useTranslation('yourloops')
   const { error } = useAuth0()
   const navigate = useNavigate()
   const alert = useAlert()
-  const theme = useTheme()
-  const isMobileView: boolean = useMediaQuery(theme.breakpoints.only('xs'))
+  const isMobileView: boolean = useIsMobile()
   const queryParams = useQueryParams()
   const { loginWithState } = useLogin()
 

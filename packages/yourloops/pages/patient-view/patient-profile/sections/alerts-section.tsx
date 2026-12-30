@@ -34,7 +34,6 @@ import { useAlert } from '../../../../components/utils/snackbar'
 import { useTranslation } from 'react-i18next'
 import Card from '@mui/material/Card'
 import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import CardHeader from '@mui/material/CardHeader'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
@@ -43,6 +42,7 @@ import {
 } from '../../../../components/monitoring-alert/monitoring-alerts-patient-configuration'
 import { logError } from '../../../../utils/error.util'
 import { errorTextFromException } from '../../../../lib/utils'
+import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface AlertsSectionProps {
   patient: Patient
@@ -54,7 +54,7 @@ export const MONITORING_ALERTS_SECTION_ID = 'monitoring-alerts'
 export const AlertsSection: FC<AlertsSectionProps> = (props) => {
   const { patient, onUnsavedChangesChange } = props
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { t } = useTranslation('yourloops')
   const { deletePatientMonitoringAlertsParameters, updatePatientMonitoringAlertsParameters } = usePatientsContext()
   const alert = useAlert()

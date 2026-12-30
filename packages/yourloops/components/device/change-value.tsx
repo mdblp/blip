@@ -30,7 +30,7 @@ import Box from '@mui/material/Box'
 import { formatNumberForLang } from '../../lib/language'
 import TrendingFlatIcon from '@mui/icons-material/TrendingFlat'
 import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface ChangeValueProps {
   previousValue?: string
@@ -42,7 +42,7 @@ interface ChangeValueProps {
 export const ChangeValue: FC<ChangeValueProps> = (props) => {
   const { previousValue, currentValue, withFormatting, isMobileLayout } = props
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <Box

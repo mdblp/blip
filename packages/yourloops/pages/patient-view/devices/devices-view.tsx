@@ -27,10 +27,9 @@
 
 import React, { type FC } from 'react'
 import MedicalDataService, { PumpSettings } from 'medical-domain'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { DevicesViewDesktop } from './devices-view-desktop'
 import { DeviceViewSectionsOverview } from './devices-view-sections-overview'
+import { useIsMobile } from '../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface DeviceViewProps {
   goToDailySpecificDate: (date: number) => void
@@ -41,8 +40,7 @@ interface DeviceViewProps {
 export const DevicesView: FC<DeviceViewProps> = (props) => {
 
   const { medicalData, goToDailySpecificDate, pumpSettings } = props
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <>

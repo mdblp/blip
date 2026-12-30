@@ -40,16 +40,14 @@ import TextField from '@mui/material/TextField'
 import { userAccountFormCommonClasses } from '../css-classes'
 import ConfirmDialog from '../../../components/dialogs/confirm-dialog'
 import { ChangeEmailModal } from '../modals/change-email-modal'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../../lib/custom-hooks/use-is-mobile.hook'
 
 export const SecurityForm: FC = () => {
   const { t } = useTranslation('yourloops')
   const { user } = useAuth()
   const alert = useAlert()
   const { classes } = userAccountFormCommonClasses()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const [showUpdatePasswordDialog, setShowUpdatePasswordDialog] = React.useState<boolean>(false)
   const [showChangeEmailModal, setShowChangeEmailModal] = React.useState<boolean>(false)
 

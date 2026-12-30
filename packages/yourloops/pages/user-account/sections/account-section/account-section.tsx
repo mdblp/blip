@@ -33,14 +33,12 @@ import { UserAccountForm } from '../../forms/user-account-form'
 import { SecurityForm } from '../../forms/security-form'
 import { useAuth } from '../../../../lib/auth'
 import { useTranslation } from 'react-i18next'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
 
 export const AccountSection: FC = () => {
   const { t } = useTranslation()
   const { user } = useAuth()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <>

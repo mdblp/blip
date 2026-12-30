@@ -28,10 +28,9 @@
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import React, { FC } from 'react'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import BasicDropdown from '../dropdown/basic-dropdown'
 import { MonitoringAlertSubtitle } from './monitoring-alert-subtitle'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface DropdownWithLabelProps {
   title: string
@@ -47,8 +46,7 @@ interface DropdownWithLabelProps {
 
 export const DropdownWithLabel: FC<DropdownWithLabelProps> = (props) => {
   const { title, isReadonly, label, id, dataTestId, value, values, error, onSelect } = props
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <>

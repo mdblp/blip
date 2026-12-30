@@ -31,7 +31,7 @@ import CardContent from '@mui/material/CardContent'
 import CardHeader from '@mui/material/CardHeader'
 import Box from '@mui/material/Box'
 import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface DeviceSectionContainerProps {
   title: string
@@ -44,7 +44,7 @@ interface DeviceSectionContainerProps {
 export const DeviceSectionContainer: FC<DeviceSectionContainerProps> = (props) => {
   const { title, subheader, action, testId, children } = props
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   if (isMobile) {
     return (

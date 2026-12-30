@@ -31,21 +31,19 @@ import { Link as LinkRedirect } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import SaveIcon from '@mui/icons-material/Save'
-import { useTheme } from '@mui/material/styles'
-import useMediaQuery from '@mui/material/useMediaQuery'
 
 import { PersonalInfoForm } from './personal-info-form'
 import { PreferencesForm } from './preferences-form'
 import { useTranslation } from 'react-i18next'
 import { useUserAccountPageState } from '../user-account-page-context'
 import { userAccountFormCommonClasses } from '../css-classes'
+import { useIsMobile } from '../../../lib/custom-hooks/use-is-mobile.hook'
 
 export const UserAccountForm: FunctionComponent = () => {
   const { t } = useTranslation('yourloops')
   const { canSave, saving, saveUserAccount } = useUserAccountPageState()
   const { classes } = userAccountFormCommonClasses()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   return (
     <React.Fragment>

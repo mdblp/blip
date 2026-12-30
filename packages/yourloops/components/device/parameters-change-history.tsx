@@ -46,7 +46,7 @@ import { CustomChangeChip } from './custom-change-chip'
 import classes from './device.css'
 import Tooltip from '@mui/material/Tooltip'
 import { ChangeValue } from './change-value'
-import useMediaQuery from '@mui/material/useMediaQuery'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface ParametersChangeHistoryProps {
   goToDailySpecificDate: (date: number) => void
@@ -57,7 +57,7 @@ interface ParametersChangeHistoryProps {
 export const ParametersChangeHistory: FC<ParametersChangeHistoryProps> = ({ history, goToDailySpecificDate, timezone }) => {
   const theme = useTheme()
   const { t } = useTranslation()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
 
   const onClickChangeDate = (date: number): void => {
     goToDailySpecificDate(date)

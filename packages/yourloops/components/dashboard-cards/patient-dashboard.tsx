@@ -27,7 +27,6 @@
 
 import Alert from '@mui/material/Alert'
 import Grid from '@mui/material/Grid'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { type BgPrefs } from 'dumb'
 import type MedicalDataService from 'medical-domain'
 import { type DateFilter, type MedicalData } from 'medical-domain'
@@ -45,6 +44,7 @@ import { CommunicationColumn } from './communication-column/communication-column
 import { DevicesColumn } from './devices-column/devices-column'
 import { GlucoseColumn } from './glucose-column/glucose-column'
 import { InsulinTherapyColumn } from './insulin-therapy-column/insulin-therapy-column'
+import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
 
 interface PatientDashboardProps {
   bgPrefs: BgPrefs
@@ -73,9 +73,9 @@ export const PatientDashboard: FunctionComponent<PatientDashboardProps> = (props
   const { getMedicalTeams } = useTeam()
   const { medicalData } = medicalDataService
   const { t } = useTranslation()
-  const { classes, theme } = useStyle()
+  const { classes } = useStyle()
 
-  const isMobileBreakpoint: boolean = useMediaQuery(theme.breakpoints.only('xs'))
+  const isMobileBreakpoint: boolean = useIsMobile()
 
   /** Compute the date filter to be applied to the statistics and devices cards.
    *

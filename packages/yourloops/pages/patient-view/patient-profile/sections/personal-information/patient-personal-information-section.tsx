@@ -36,11 +36,11 @@ import { PatientAdditionalInformation } from './patient-additional-information'
 import { PatientInformation } from './patient-information'
 import { PatientTitle } from './patient-title'
 import { PatientLeadClinicians } from './clinicians/patient-lead-clinicians'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import Divider from '@mui/material/Divider'
 import { useAuth } from '../../../../../lib/auth'
 import { PatientInformationCard } from './patient-information-card'
 import { PatientAdditionalInformationCard } from './patient-additional-information-card'
+import { useIsMobile } from '../../../../../lib/custom-hooks/use-is-mobile.hook'
 
 interface InformationSectionProps {
   patient: Patient
@@ -67,7 +67,7 @@ const useStyles = makeStyles()((theme) => ({
 export const PatientPersonalInformationSection: FC<InformationSectionProps> = (props) => {
   const { patient, dateOfBirthHidden, isInformationSection = true, isLeadCliniciansSection = true } = props
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isMobile = useIsMobile()
   const { classes } = useStyles()
   const { user } = useAuth()
 
