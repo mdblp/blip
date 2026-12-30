@@ -49,6 +49,7 @@ import { formatDateWithMomentLongFormat, isEllipsisActive } from '../../lib/util
 import classes from './device.css'
 import Tooltip from '@mui/material/Tooltip'
 import { ChangeValue } from './change-value'
+import useMediaQuery from '@mui/material/useMediaQuery'
 
 interface DevicesChangeHistoryProps {
   goToDailySpecificDate: (date: number) => void
@@ -59,6 +60,7 @@ interface DevicesChangeHistoryProps {
 export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, goToDailySpecificDate, timezone }) => {
   const theme = useTheme()
   const { t } = useTranslation()
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
 
   const onClickChangeDate = (date: number): void => {
     goToDailySpecificDate(date)
@@ -67,22 +69,24 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
 
   sortDeviceChangeHistory(history)
 
+  const mobileCellSx = isMobile ? { borderBottom: 'none', py: 1 } : undefined
+
   return (
     <Card variant="outlined" data-testid="device-history-table">
       <TableContainer>
-        <Table>
+        <Table sx={{ tableLayout: isMobile ? 'fixed' : undefined }}>
           <TableHead>
             <TableRow>
-              <TableCell>{t('device-history-title')}</TableCell>
-              <TableCell>{t('Value')}</TableCell>
-              <TableCell align="right">{t('date')}</TableCell>
+              <TableCell sx={{ width: isMobile ? '40%' : undefined }}>{t('device-history-title')}</TableCell>
+              <TableCell align={isMobile ? 'right' : 'left'}>{t('Value')}</TableCell>
+              {!isMobile && <TableCell align="right">{t('date')}</TableCell>}
             </TableRow>
           </TableHead>
           <TableBody>
             {history?.map((devicesChange, historyCurrentIndex) => (
               <React.Fragment key={`${devicesChange.changeDate}-${historyCurrentIndex}`}>
                 <TableRow sx={{ backgroundColor: 'var(--primary-color-background)' }} className="change-date-row">
-                  <TableCell colSpan={5}>
+                  <TableCell colSpan={isMobile ? 2 : 3} sx={{ py: isMobile ? 1 : undefined }}>
                     <Box
                       sx={{
                         display: "flex",
@@ -116,26 +120,28 @@ export const DevicesChangeHistory: FC<DevicesChangeHistoryProps> = ({ history, g
                     data-testid={`devices-group-${devicesChange.changeDate.substring(0, 10)}-${historyCurrentIndex}-rows-${index}`}
                     className={`${classes.parameterRow} parameter-change-row`}
                   >
-                    <TableCell>
+                    <TableCell sx={mobileCellSx}>
                       <Tooltip title={isEllipsisActive(document.getElementById(`${device.name}-${index}`)) ? device.name : ''}>
                         <Typography
-                          className="is-ellipsis"
+                          className={isMobile ? undefined : 'is-ellipsis'}
                           variant="body2"
                           id={`${device.name}-${index}`}
                           sx={{
-                            maxWidth: PARAMETER_STRING_MAX_WIDTH
+                            maxWidth: isMobile ? '100%' : PARAMETER_STRING_MAX_WIDTH
                           }}
                         >
                           {t(`${getTranslationKeyForDeviceChange(device.name)}`)}
                         </Typography>
                       </Tooltip>
                     </TableCell>
-                    <TableCell>
-                      <ChangeValue previousValue={device.previousValue} currentValue={device.value} withFormatting={false} />
+                    <TableCell align={isMobile ? 'right' : 'left'} sx={mobileCellSx}>
+                      <ChangeValue previousValue={device.previousValue} currentValue={device.value} withFormatting={false} isMobileLayout={isMobile} />
                     </TableCell>
-                    <TableCell align="right">
-                      {formatDateWithMomentLongFormat(new Date(device.effectiveDate), 'llll', timezone)}
-                    </TableCell>
+                    {!isMobile &&
+                      <TableCell align="right">
+                        {formatDateWithMomentLongFormat(new Date(device.effectiveDate), 'llll', timezone)}
+                      </TableCell>
+                    }
                   </TableRow>
                 ))}
               </React.Fragment>
