@@ -186,7 +186,14 @@ const webpackConfig = {
   stats: 'minimal', // See https://webpack.js.org/configuration/stats/
 
   // Enable sourcemaps for debugging webpack's output.
-  devtool: isTest || isDev ? 'inline-source-map' : false,
+  devtool: isTest ? 'inline-source-map' : isDev ? 'eval-cheap-module-source-map' : false,
+  // Keep compiled modules on disk between dev runs
+  cache: isDev && !isTest ? {
+    type: 'filesystem',
+    buildDependencies: {
+      config: [__filename, path.resolve(__dirname, 'webpack.config.blip.js'), path.resolve(__dirname, '../../webpack.locales-loader.js')]
+    }
+  } : false,
   // todo: enhance this part
   devServer: {
     allowedHosts: 'auto',
@@ -313,7 +320,11 @@ const webpackConfig = {
         exclude: /node_modules/,
         options: {
           projectReferences: true,
-          configFile: 'tsconfig.json'
+          configFile: 'tsconfig.json',
+          // Type checking is left to the IDE and the production build
+          transpileOnly: isDev && !isTest,
+          // TS 6 asks for an explicit rootDir in transpileOnly mode (TS5011)
+          compilerOptions: isDev && !isTest ? { rootDir: path.resolve(__dirname, '../..') } : {}
         }
       },
       blipWebpack.babelLoaderConfiguration,
@@ -323,7 +334,7 @@ const webpackConfig = {
       blipWebpack.fontLoaderConfiguration,
 
       // All output '.js' files will have any sourcemaps re-processed by 'source-map-loader'.
-      { enforce: 'pre', test: reJTSX, loader: 'source-map-loader' },
+      { enforce: 'pre', test: reJTSX, loader: 'source-map-loader', exclude: isDev && !isTest ? /node_modules/ : undefined },
       { test: /locales\/languages\.json$/, loader: '../../webpack.locales-loader.js' }
     ]
   },
