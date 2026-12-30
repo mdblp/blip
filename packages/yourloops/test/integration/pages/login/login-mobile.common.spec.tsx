@@ -35,7 +35,7 @@ import {
   testLoginWithAppStateWithoutPartnerState,
   testLoginWithoutAppState
 } from '../../use-cases/login'
-import { mockMobileLandscapeScreen, mockMobileScreen } from '../../mock/mobile-screen.mock'
+import { mockMobileLandscapeScreen, mockMobileScreen, mockTabletLandscapeScreen } from '../../mock/mobile-screen.mock'
 
 describe('Login page mobile view', () => {
   const loginWithRedirectMock = jest.fn()
@@ -117,8 +117,17 @@ describe('Login page mobile view', () => {
     await testLoginWithoutAppState(loginWithRedirectMock)
   })
 
-  it('should display the desktop layout when the phone is in landscape', async () => {
+  it('should keep the mobile layout when the phone is in landscape', async () => {
     mockMobileLandscapeScreen()
+    renderPage('/login')
+
+    await waitFor(() => {
+      checkFooterForUserNotLoggedIn(true, false)
+    })
+  })
+
+  it('should display the desktop layout on a tablet in landscape', async () => {
+    mockTabletLandscapeScreen()
     renderPage('/login')
 
     await waitFor(() => {

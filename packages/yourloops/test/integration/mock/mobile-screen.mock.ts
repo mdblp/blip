@@ -10,7 +10,12 @@ export const mockMobileScreen = (hover: 'none' | 'hover' = 'none') => {
 
 // A phone turned to landscape
 export const mockMobileLandscapeScreen = () => {
-  mockScreen({ width: DEFAULT_MOBILE_HEIGHT_PX, height: DEFAULT_MOBILE_WIDTH_PX, orientation: 'landscape', hover: 'none' })
+  mockScreen({ width: DEFAULT_MOBILE_HEIGHT_PX, height: DEFAULT_MOBILE_WIDTH_PX, orientation: 'landscape', hover: 'none', pointer: 'coarse' })
+}
+
+// A tablet in landscape: both sides are above the mobile breakpoint
+export const mockTabletLandscapeScreen = () => {
+  mockScreen({ width: 1024, height: 768, orientation: 'landscape', hover: 'none', pointer: 'coarse' })
 }
 
 const mockScreen = (values: Record<string, string | number>) => {

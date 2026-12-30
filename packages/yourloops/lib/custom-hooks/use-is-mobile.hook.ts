@@ -28,9 +28,14 @@
 import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTheme } from '@mui/material/styles'
 
-// Mobile view on a narrow screen in portrait only: a phone turned to landscape gets the desktop view
+// Mobile view on a phone, in portrait (narrow screen) and in landscape (short touch screen).
+// A tablet is at least 600px on both sides, so it keeps the desktop view; the touch check keeps a short desktop window out.
 // noSsr: get the right value on first render, e.g. the initial daily date depends on it
 export const useIsMobile = (): boolean => {
   const theme = useTheme()
-  return useMediaQuery(`${theme.breakpoints.down('sm')} and (orientation: portrait)`, { noSsr: true })
+  const maxSizePx = theme.breakpoints.values.sm - 0.05 // same limit as theme.breakpoints.down('sm')
+  return useMediaQuery(
+    `(max-width: ${maxSizePx}px), (orientation: landscape) and (max-height: ${maxSizePx}px) and (pointer: coarse)`,
+    { noSsr: true }
+  )
 }
