@@ -54,6 +54,7 @@ import { RangeVisualizationChart } from '../charts/range-visualization-chart'
 import { Gender } from '../../../../lib/auth/models/enums/gender.enum'
 import AnalyticsApi, { ElementType } from '../../../../lib/analytics/analytics.api'
 import { useIsMobile } from '../../../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../../../../components/buttons/mobile-button.styles'
 
 interface RangeSectionProps {
   patient: Patient
@@ -523,7 +524,7 @@ export const RangeSection: FC<RangeSectionProps> = (props) => {
                 disabled={saveButtonDisabled}
                 onClick={save}
                 fullWidth={isMobile}
-                sx={isMobile ? { borderRadius: 4 } : undefined}
+                sx={isMobile ? mobileButtonSx : undefined}
                 data-testid="range-config-save"
               >
                 {t('button-save')}

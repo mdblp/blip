@@ -38,6 +38,7 @@ import { useTranslation } from 'react-i18next'
 import { useUserAccountPageState } from '../user-account-page-context'
 import { userAccountFormCommonClasses } from '../css-classes'
 import { useIsMobile } from '../../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../../../components/buttons/mobile-button.styles'
 
 export const UserAccountForm: FunctionComponent = () => {
   const { t } = useTranslation('yourloops')
@@ -72,7 +73,7 @@ export const UserAccountForm: FunctionComponent = () => {
           className={isMobile ? undefined : classes.button}
           fullWidth={isMobile}
           startIcon={isMobile ? <SaveIcon /> : undefined}
-          sx={isMobile ? { borderRadius: 4 } : undefined}
+          sx={isMobile ? mobileButtonSx : undefined}
           onClick={saveUserAccount}
         >
           {t('button-save')}

@@ -35,6 +35,7 @@ import { Save } from '@mui/icons-material'
 import { MonitoringAlertsContentConfiguration } from './monitoring-alerts-content-configuration'
 import { useMonitoringAlertsContentConfiguration } from './monitoring-alerts-content-configuration.hook'
 import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../buttons/mobile-button.styles'
 
 export interface MonitoringAlertsTeamConfigurationProps {
   displayInReadonly: boolean
@@ -92,7 +93,7 @@ export const MonitoringAlertsTeamConfiguration: FC<MonitoringAlertsTeamConfigura
             color="primary"
             disableElevation
             fullWidth={isMobile}
-            sx={isMobile ? { borderRadius: 4 } : undefined}
+            sx={isMobile ? mobileButtonSx : undefined}
             startIcon={<Save />}
             disabled={saveButtonDisabled}
             onClick={save}

@@ -65,6 +65,7 @@ import IconActionButton from '../buttons/icon-action'
 import { formatCode } from '../../utils/format.utils'
 import { useTeamCreateEdit } from './team-create-edit.hook'
 import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../buttons/mobile-button.styles'
 
 const useStyles = makeStyles()((theme) => ({
   fieldItem: {
@@ -382,7 +383,7 @@ export const TeamInformation: FC<TeamInformationProps> = (props) => {
             disableElevation
             onClick={handleValidateModal}
             fullWidth={isMobile}
-            sx={isMobile ? { borderRadius: 4 } : undefined}
+            sx={isMobile ? mobileButtonSx : undefined}
             startIcon={<SaveRounded />}
           >
             {t('button-save')}

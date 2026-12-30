@@ -38,6 +38,7 @@ import { MonitoringAlertsContentConfiguration } from './monitoring-alerts-conten
 import Chip from '@mui/material/Chip'
 import Alert from '@mui/material/Alert'
 import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../buttons/mobile-button.styles'
 
 const useMonitoringAlertConfigurationStyles = makeStyles()((theme) => ({
   cancelButton: {
@@ -150,7 +151,7 @@ export const MonitoringAlertsPatientConfiguration: FC<MonitoringAlertsPatientCon
             className={classes.cancelButton}
             variant="outlined"
             fullWidth={isMobile}
-            sx={isMobile ? { borderRadius: 4 } : undefined}
+            sx={isMobile ? mobileButtonSx : undefined}
             onClick={discardChanges}
             data-testid="monitoring-alert-config-cancel"
           >
@@ -167,7 +168,7 @@ export const MonitoringAlertsPatientConfiguration: FC<MonitoringAlertsPatientCon
             startIcon={<Save />}
             disabled={saveButtonDisabled}
             fullWidth={isMobile}
-            sx={isMobile ? { borderRadius: 4 } : undefined}
+            sx={isMobile ? mobileButtonSx : undefined}
             onClick={useTeamValues ? onResetToTeamParameters : save}
             data-testid="monitoring-alert-config-save"
           >

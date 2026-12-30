@@ -55,6 +55,7 @@ import TableCell from '@mui/material/TableCell'
 import TableRow from '@mui/material/TableRow'
 import { AddMemberDialog } from './team-member-add-dialog'
 import { useIsMobile } from '../../lib/custom-hooks/use-is-mobile.hook'
+import { LANDSCAPE_MEDIA_QUERY, mobileButtonSx } from '../buttons/mobile-button.styles'
 
 const useStyles = makeStyles()((theme) => ({
   checkboxTableCellHeader: {
@@ -126,7 +127,14 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
   return (
     <>
       <div className={commonTeamClasses.root} data-testid="team-members">
-        <Box sx={isMobile ? { flexDirection: 'column', alignItems: 'flex-start' } : undefined}>
+        <Box
+          sx={isMobile ? {
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            // Title left, buttons right; both blocks keep the same bottom margin so their centers line up
+            [LANDSCAPE_MEDIA_QUERY]: { display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }
+          } : undefined}
+        >
           <Box className={commonTeamClasses.categoryHeader}
                sx={{ display: 'contents' }}>
             <CardHeader
@@ -150,7 +158,7 @@ function TeamMembers(props: TeamMembersProps): JSX.Element {
                 data-testid="add-member-button"
                 variant="contained"
                 color="primary"
-                sx={isMobile ? { flex: 1, borderRadius: 4 } : undefined}
+                sx={isMobile ? { ...mobileButtonSx, flex: 1 } : undefined}
                 startIcon={<GroupAddIcon />}
                 disableElevation
                 onClick={openInviteMemberDialog}

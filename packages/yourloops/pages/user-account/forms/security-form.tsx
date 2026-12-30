@@ -41,6 +41,7 @@ import { userAccountFormCommonClasses } from '../css-classes'
 import ConfirmDialog from '../../../components/dialogs/confirm-dialog'
 import { ChangeEmailModal } from '../modals/change-email-modal'
 import { useIsMobile } from '../../../lib/custom-hooks/use-is-mobile.hook'
+import { mobileButtonSx } from '../../../components/buttons/mobile-button.styles'
 
 export const SecurityForm: FC = () => {
   const { t } = useTranslation('yourloops')
@@ -89,7 +90,7 @@ export const SecurityForm: FC = () => {
             }}>
             <Button
               data-testid="change-email-button"
-              sx={isMobile ? { flex: 1, borderRadius: 4 } : { marginRight: 2 }}
+              sx={isMobile ? { ...mobileButtonSx, flex: 1 } : { marginRight: 2 }}
               variant="outlined"
               color="primary"
               disableElevation
@@ -100,7 +101,7 @@ export const SecurityForm: FC = () => {
               {t('button-change-email')}
             </Button>
             <Button
-              sx={isMobile ? { flex: 1, borderRadius: 4 } : undefined}
+              sx={isMobile ? { ...mobileButtonSx, flex: 1 } : undefined}
               variant="outlined"
               color="primary"
               disableElevation
