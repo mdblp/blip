@@ -38,7 +38,8 @@ import { mockMobileScreen } from '../../../mock/mobile-screen.mock'
 import {
   testClickViewMoreBasalSafety,
   testClickViewMoreCurrentSettings, testClickViewMoreDevicesHistory, testClickViewMoreSettingsHistory,
-  testDeviceSectionsOverviewVisibleMobile
+  testDeviceSectionsOverviewVisibleMobile,
+  testDeviceSectionsContentMobile
 } from '../../../use-cases/device-settings-sections-overview-visualisation'
 
 describe('Device view for G1 Patient', () => {
@@ -82,5 +83,11 @@ describe('Device view for G1 Patient', () => {
     await testClickViewMoreSettingsHistory()
     await testClickViewMoreDevicesHistory()
 
+  })
+
+  it('should display the mobile layout of each device section', async () => {
+    await renderDeviceSectionsOverviewPage(deviceSectionsOverviewRoute)
+    await screen.findByTestId('device-view-overview-card-current-settings')
+    await testDeviceSectionsContentMobile()
   })
 })

@@ -33,7 +33,11 @@ import {
   checkClickViewMoreCurrentSettings,
   checkClickViewMoreDevicesHistory,
   checkClickViewMoreSettingsHistory,
-  checkDeviceSectionsOverviewVisible
+  checkDeviceSectionsOverviewVisible,
+  checkCurrentParametersSectionMobile,
+  checkSafetyBasalSectionMobile,
+  checkParametersHistorySectionMobile,
+  checkDevicesHistorySectionMobile
 } from '../assert/device-view-sections-overview.assert'
 
 export const testDeviceSectionsOverviewVisibleMobile = async () => {
@@ -58,4 +62,11 @@ export const testClickViewMoreSettingsHistory = async () => {
 
 export const testClickViewMoreDevicesHistory = async () => {
   await checkClickViewMoreDevicesHistory()
+}
+
+export const testDeviceSectionsContentMobile = async () => {
+  await checkCurrentParametersSectionMobile()
+  await checkSafetyBasalSectionMobile()
+  await checkParametersHistorySectionMobile()
+  await checkDevicesHistorySectionMobile()
 }

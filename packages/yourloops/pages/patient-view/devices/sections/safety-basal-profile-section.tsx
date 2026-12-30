@@ -26,10 +26,7 @@
  */
 
 import React, { FC } from 'react'
-import CardHeader from '@mui/material/CardHeader'
-import CardContent from '@mui/material/CardContent'
 import Card from '@mui/material/Card'
-import { useTheme } from '@mui/material/styles'
 import TableContainer from '@mui/material/TableContainer'
 import Table from '@mui/material/Table'
 import TableHead from '@mui/material/TableHead'
@@ -41,6 +38,7 @@ import { useTranslation } from 'react-i18next'
 import { DeviceSystem, SecurityBasalConfig } from 'medical-domain'
 import { isSafetyBasalAvailable, getSafetyBasalItems, SafetyBasalItem } from 'dumb'
 import { formatNumberForLang } from '../../../../lib/language'
+import { DeviceSectionContainer } from './device-section-container'
 
 interface SafetyBasalProfileSectionProps {
   safetyBasalConfig: SecurityBasalConfig
@@ -59,7 +57,6 @@ const useStyles = makeStyles()(() => ({
 }))
 
 export const SafetyBasalProfileSection: FC<SafetyBasalProfileSectionProps> = ({ safetyBasalConfig, deviceSystem }) => {
-  const theme = useTheme()
   const { t } = useTranslation()
   const { classes } = useStyles()
 
@@ -69,35 +66,32 @@ export const SafetyBasalProfileSection: FC<SafetyBasalProfileSectionProps> = ({ 
   const noDataMessage = deviceSystem === DeviceSystem.Dblg1 ? t('safety-basal-profile-values-not-available-update-dblg1') : t('safety-basal-profile-values-not-available')
 
   return (
-    <Card variant="outlined" sx={{ padding: theme.spacing(2) }} data-testid="safety-basal-profile-section">
-      <CardHeader title={t('safety-basal-profile')} />
-      <CardContent>
-        {hasSafetyBasal
-          ? <Card variant="outlined">
-            <TableContainer data-testid="safety-basal-profile-table">
-              <Table>
-                <TableHead>
-                  <TableRow className={classes.header}>
-                    <TableCell>{t('start-time')}</TableCell>
-                    <TableCell>{t('end-time')}</TableCell>
-                    <TableCell>{t('basal-rate')}</TableCell>
+    <DeviceSectionContainer title={t('safety-basal-profile')} testId="safety-basal-profile-section">
+      {hasSafetyBasal
+        ? <Card variant="outlined">
+          <TableContainer data-testid="safety-basal-profile-table">
+            <Table>
+              <TableHead>
+                <TableRow className={classes.header}>
+                  <TableCell>{t('start-time')}</TableCell>
+                  <TableCell>{t('end-time')}</TableCell>
+                  <TableCell>{t('basal-rate')}</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {safetyBasalItems.map((item: SafetyBasalItem, index: number) => (
+                  <TableRow key={`${item.startTime}-${index}`} className={classes.tableRow}>
+                    <TableCell>{item.startTime}</TableCell>
+                    <TableCell>{item.endTime}</TableCell>
+                    <TableCell>{formatNumberForLang(item.rate)}</TableCell>
                   </TableRow>
-                </TableHead>
-                <TableBody>
-                  {safetyBasalItems.map((item: SafetyBasalItem, index: number) => (
-                    <TableRow key={`${item.startTime}-${index}`} className={classes.tableRow}>
-                      <TableCell>{item.startTime}</TableCell>
-                      <TableCell>{item.endTime}</TableCell>
-                      <TableCell>{formatNumberForLang(item.rate)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          </Card>
-          : <div>{noDataMessage}</div>
-        }
-      </CardContent>
-    </Card>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Card>
+        : <div>{noDataMessage}</div>
+      }
+    </DeviceSectionContainer>
   )
 }
