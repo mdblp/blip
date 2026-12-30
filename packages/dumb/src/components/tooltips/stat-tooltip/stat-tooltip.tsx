@@ -30,6 +30,7 @@ import ReactMarkdown from 'react-markdown'
 import styles from './stat-tooltip.css'
 import Tooltip, { tooltipClasses, type TooltipProps } from '@mui/material/Tooltip'
 import ClickAwayListener from '@mui/material/ClickAwayListener'
+import IconButton from '@mui/material/IconButton'
 import InfoIcon from '../../stats/assets/info-outline-24-px.svg'
 import { useTranslation } from 'react-i18next'
 import { styled } from '@mui/material'
@@ -102,13 +103,19 @@ export const StatTooltip: FunctionComponent<StatTooltipProps> = (props) => {
           </div>
         }
       >
-        <span className={styles.tooltipIcon} onClick={openTooltip}>
+        <IconButton
+          className={styles.tooltipIcon}
+          onClick={openTooltip}
+          disableRipple
+          // Sized and aligned like the text around it
+          sx={{ p: 0, fontSize: 'inherit', verticalAlign: 'baseline' }}
+        >
           <img
             data-testid="info-icon"
             src={InfoIcon}
             alt={imageAlt}
           />
-        </span>
+        </IconButton>
       </StyledTooltip>
     </ClickAwayListener>
   )
