@@ -508,7 +508,7 @@ class Daily extends React.Component {
                 </Box>
               }
             </div>
-            <div className="container-box-inner patient-data-sidebar">
+            <Box className="container-box-inner patient-data-sidebar" sx={isMobile ? { px: 2 } : undefined}>
               <div className="patient-data-sidebar-inner">
                 <PatientStatistics
                   medicalData={tidelineData.medicalData}
@@ -517,7 +517,7 @@ class Daily extends React.Component {
                   diabeticProfile={this.props.patient?.diabeticProfile?.type}
                 />
               </div>
-            </div>
+            </Box>
           </Box>
         </Box>
         {tooltip}

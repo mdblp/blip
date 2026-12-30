@@ -25,10 +25,12 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-import React, { type FunctionComponent } from 'react'
+import React, { forwardRef, type FunctionComponent, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import styles from './stat-tooltip.css'
 import Tooltip, { tooltipClasses, type TooltipProps } from '@mui/material/Tooltip'
+import ClickAwayListener from '@mui/material/ClickAwayListener'
+import IconButton from '@mui/material/IconButton'
 import InfoIcon from '../../stats/assets/info-outline-24-px.svg'
 import { useTranslation } from 'react-i18next'
 import { styled } from '@mui/material'
@@ -38,9 +40,11 @@ interface StatTooltipProps {
   trackHoverFunc?: () => void,
 }
 
-const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
-  <Tooltip {...props} classes={{ popper: className }} />
-))(() => ({
+// forwardRef passes the ref from ClickAwayListener down to the Tooltip (React 18 drops it otherwise).
+// It can be removed with React 19, where ref is a normal prop.
+const StyledTooltip = styled(forwardRef<HTMLElement, TooltipProps>(function TooltipWithRef({ className, ...props }, ref) {
+  return <Tooltip {...props} ref={ref} classes={{ popper: className }} />
+}))(() => ({
   [`& .${tooltipClasses.tooltip}`]: {
     backgroundColor: 'white',
     color: 'var(--stat--default)',
@@ -56,42 +60,63 @@ export const StatTooltip: FunctionComponent<StatTooltipProps> = (props) => {
   const { annotations, trackHoverFunc } = props
   const { t } = useTranslation('main')
 
+  const [open, setOpen] = useState(false)
+
   const imageAlt = t('img-alt-hover-for-more-info')
 
+  const openTooltip = (): void => {
+    if (!open && trackHoverFunc) {
+      trackHoverFunc()
+    }
+    setOpen(true)
+  }
+
+  const closeTooltip = (): void => {
+    setOpen(false)
+  }
+
+  // Opens on hover, or on tap on touch screens (MUI only opens on a long press), and closes on a tap elsewhere
   return (
-    <StyledTooltip
-      disableFocusListener
-      placement="top"
-      onOpen={() => {
-        if(trackHoverFunc) {
-          trackHoverFunc()
+    <ClickAwayListener onClickAway={closeTooltip}>
+      <StyledTooltip
+        open={open}
+        disableFocusListener
+        disableTouchListener
+        placement="top"
+        onOpen={openTooltip}
+        onClose={closeTooltip}
+        title={
+          <div data-testid="stat-tooltip-content" className={styles.container}>
+            {annotations.map((message, index) =>
+              <div key={`message-${index}`}>
+                <ReactMarkdown className={styles.message}>
+                  {message}
+                </ReactMarkdown>
+                {index !== annotations.length - 1 &&
+                  <div
+                    key={`divider-${index}`}
+                    className={styles.divider}
+                  />
+                }
+              </div>
+            )}
+          </div>
         }
-      }}
-      title={
-        <div data-testid="stat-tooltip-content" className={styles.container}>
-          {annotations.map((message, index) =>
-            <div key={`message-${index}`}>
-              <ReactMarkdown className={styles.message}>
-                {message}
-              </ReactMarkdown>
-              {index !== annotations.length - 1 &&
-                <div
-                  key={`divider-${index}`}
-                  className={styles.divider}
-                />
-              }
-            </div>
-          )}
-        </div>
-      }
-    >
-      <span className={styles.tooltipIcon}>
-        <img
-          data-testid="info-icon"
-          src={InfoIcon}
-          alt={imageAlt}
-        />
-      </span>
-    </StyledTooltip>
+      >
+        <IconButton
+          className={styles.tooltipIcon}
+          onClick={openTooltip}
+          disableRipple
+          // Sized and aligned like the text around it
+          sx={{ p: 0, fontSize: 'inherit', verticalAlign: 'baseline' }}
+        >
+          <img
+            data-testid="info-icon"
+            src={InfoIcon}
+            alt={imageAlt}
+          />
+        </IconButton>
+      </StyledTooltip>
+    </ClickAwayListener>
   )
 }
