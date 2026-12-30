@@ -17,6 +17,7 @@ YourLoops is a medical application for diabetes management developed by Diabeloo
 - No abstractions for single-use operations.
 - No speculative features or "you might also want..."
 - Read the file before modifying it. Never edit blind.
+- Before writing new code for a problem, search how blip already solves it and reuse that pattern (e.g. MUI `IconButton` for clickable icons, not a native `<button>` with a CSS reset).
 - No docstrings or type annotations on code not being changed.
 - No error handling for scenarios that cannot happen.
 - Three similar lines is better than a premature abstraction.

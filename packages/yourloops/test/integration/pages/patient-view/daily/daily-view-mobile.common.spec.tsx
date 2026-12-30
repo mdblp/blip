@@ -103,7 +103,7 @@ describe('Daily view on mobile for anyone', () => {
     await testDailyViewMobileDateBeyondMostRecent(router)
   })
 
-  it('should open a drawer instead of a tooltip when tapping a data element', async () => {
+  it('should open a drawer instead of a tooltip when tapping a data element, and a tooltip when tapping a stat info icon', async () => {
     mockDataAPI(getCompleteDailyViewDataDblg2())
     await act(async () => {
       renderPage(dailyRoute)

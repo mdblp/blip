@@ -75,7 +75,8 @@ import {
   checkDailyViewXAxisMobileVisibleTicks,
   checkEventsSuperposition,
   checkGlucoseChartYAxis,
-  checkTotalCarbsStatContent
+  checkTotalCarbsStatContent,
+  checkDailyViewMobileStatTooltipOnTap
 } from '../assert/daily-view.assert'
 import {
   checkDeviceUsageWidget,
@@ -232,6 +233,7 @@ export const testDailyViewMobileDrawers = async () => {
   await checkDailyViewMobileNote()
   await checkDailyViewMobileConfidentialMode()
   await checkDailyViewMobileCbgTouchTooltip()
+  await checkDailyViewMobileStatTooltipOnTap()
 }
 
 export const testDailyViewNarrowWindowWithMouse = async () => {
